@@ -3,13 +3,13 @@
   "datasetName": "Z Mount Lens Database",
   "datasetVariant": "light",
   "schemaVersion": "1.0.0",
-  "dataVersion": "2026.11.14",
+  "dataVersion": "2026.12.12",
   "creator": "Katsura Iwamoto",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-  "recordCount": 618,
-  "contentHash": "sha256:11138cfea1d27fd578f456ca74144720525594accca3ddd2128e62697068920f",
+  "recordCount": 623,
+  "contentHash": "sha256:4f73961f39faed1fad4344eff58a5dda57178e9e9961eb5f89c2d296d0f85830",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -28406,6 +28406,95 @@
       }
     },
     {
+      "id": "meike-af-35mm-f1p2-mix",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "meike",
+        "brandId": "meike",
+        "productName": "AF 35mm F1.2 MIX"
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://meikeglobal.com/products/3512z"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 76,
+            "lengthMm": 92,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": [
+          {
+            "grams": 422,
+            "conditions": {
+              "attachedComponents": []
+            },
+            "approximate": true
+          }
+        ],
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 62
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 35
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 1.2,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "aps-c"
+        },
+        "focus": {
+          "autofocus": {
+            "present": true
+          },
+          "manualFocus": {
+            "present": true
+          },
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.39,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
       "id": "meike-af-35mm-f2-se",
       "productType": "lens",
       "identity": {
@@ -46356,6 +46445,109 @@
       }
     },
     {
+      "id": "thypoch-voyager-24-to-50mm-f2p8",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "thypoch",
+        "brandId": "thypoch",
+        "productName": "Voyager AF 24-50mm f/2.8"
+      },
+      "lifecycle": {
+        "announcementDate": "2026-11-30",
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://thypoch.com/en/voyager/24-50mm"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": null,
+            "lengthMm": 94.8,
+            "conditions": {}
+          },
+          {
+            "maximumDiameterMm": 73,
+            "lengthMm": 95,
+            "approximate": true,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": [
+          {
+            "grams": 445,
+            "conditions": {
+              "attachedComponents": []
+            }
+          }
+        ],
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 67
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "zoom",
+          "rangeMm": {
+            "minimum": 24,
+            "maximum": 50
+          }
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 2.8,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "full-frame"
+        },
+        "focus": {
+          "autofocus": {
+            "present": true
+          },
+          "manualFocus": {
+            "present": true
+          },
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.3,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.216,
+              "conditions": {}
+            }
+          ]
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
       "id": "tokina-sz-super-tele-500mm-f8-reflex-mf",
       "productType": "lens",
       "identity": {
@@ -47202,6 +47394,86 @@
           "present": false
         },
         "specialized": {}
+      }
+    },
+    {
+      "id": "ttartisan-24mm-f5p6-tilt-shift-asph",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "ttartisan",
+        "brandId": "ttartisan",
+        "productName": "Tilt-Shift 24mm F5.6 ASPH."
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": null
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": null,
+            "lengthMm": 111,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 67
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 24
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 5.6,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "full-frame"
+        },
+        "focus": {
+          "autofocus": {
+            "present": false
+          },
+          "manualFocus": {
+            "present": true
+          },
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.2,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {
+          "movements": {}
+        }
       }
     },
     {
@@ -48232,6 +48504,85 @@
           "minimumFocusDistances": [
             {
               "distanceM": 1,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
+      "id": "ttartisan-af-12mm-f2p8-asph",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "ttartisan",
+        "brandId": "ttartisan",
+        "productName": "TTARTISAN AF 12mm F2.8 ASPH."
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://ttartisan.store/products/ttartisan-af-12mm-f2-8-asph"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 72,
+            "lengthMm": 74,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 82
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 12
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 2.8,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "full-frame"
+        },
+        "focus": {
+          "autofocus": {
+            "present": true
+          },
+          "manualFocus": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.18,
               "conditions": {}
             }
           ],
@@ -51264,6 +51615,101 @@
             {
               "kind": "maximum",
               "value": 0.15,
+              "conditions": {}
+            }
+          ]
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
+      "id": "viltrox-af-40mm-f1p2-pro",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "viltrox",
+        "brandId": "viltrox",
+        "productName": "AF 40mm F1.2 Pro"
+      },
+      "lifecycle": {
+        "announcementDate": "2026-12-10",
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://viltrox.com/products/af-40mm-f1-2-z"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 76.3,
+            "lengthMm": 87.4,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": [
+          {
+            "grams": 535,
+            "conditions": {
+              "attachedComponents": []
+            },
+            "approximate": true
+          }
+        ],
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 67
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 40
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 1.2,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "aps-c"
+        },
+        "focus": {
+          "autofocus": {
+            "present": true
+          },
+          "manualFocus": {
+            "present": true
+          },
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.47,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.11,
               "conditions": {}
             }
           ]

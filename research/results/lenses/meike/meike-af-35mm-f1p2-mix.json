@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "meike-af-35mm-f1p2-mix",
+  "subject": {
+    "manufacturerId": "meike",
+    "brandId": "meike",
+    "name": "AF 35mm F1.2 MIX"
+  },
+  "sources": [
+    {
+      "url": "https://meikeglobal.com/products/3512z",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "decisionChecks": [
+        "availability",
+        "release-status"
+      ],
+      "checked": [
+        "productType",
+        "identity",
+        "officialProductPages",
+        "mount",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.coverage",
+        "lens.focus",
+        "lens.specialized",
+        "mount.electronicContacts",
+        "lifecycle",
+        "identity.variants",
+        "lens.stabilization"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0251/3508/7676/files/MK3512_11.jpg?v=1796887061",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.filterInterfaces",
+        "lens.focus",
+        "lens.aperture",
+        "lens.anglesOfView",
+        "lens.opticalConstruction"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0251/3508/7676/files/MK3512_08.jpg?v=1796887061",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "lens.specialElements",
+        "lens.opticalConstruction"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0251/3508/7676/files/MK3512_09.jpg?v=1796887062",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "controls",
+        "lens.focus"
+      ]
+    }
+  ],
+  "reviewedOn": "2026-12-12",
+  "decision": {
+    "status": "included",
+    "recordId": "meike-af-35mm-f1p2-mix"
+  },
+  "unresolved": [
+    "What is the official Nikon Z release-announcement date?",
+    "Can additional Nikon Z views or a manual establish the remaining exterior controls, tripod support and storage mechanism?",
+    "Which motor type, supplied accessories and firmware services are documented for Nikon Z?",
+    "Can published specifications independently confirm the absence of optical stabilization? The dataset maintainer explicitly confirmed no lens stabilization on 2026-12-12. The inspected product page does not state this explicitly."
+  ]
+}

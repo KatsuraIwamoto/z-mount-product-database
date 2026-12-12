@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "ttartisan-24mm-f5p6-tilt-shift-asph",
+  "subject": {
+    "manufacturerId": "ttartisan",
+    "brandId": "ttartisan",
+    "name": "Tilt-Shift 24mm F5.6 ASPH."
+  },
+  "sources": [
+    {
+      "url": "https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "decisionChecks": [
+        "availability",
+        "release-status"
+      ],
+      "checked": [
+        "productType",
+        "identity",
+        "officialProductPages",
+        "mount",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.coverage",
+        "lens.focus",
+        "lens.specialized",
+        "physical.filterInterfaces",
+        "lens.opticalConstruction",
+        "controls",
+        "lens.anglesOfView",
+        "lifecycle",
+        "accessories",
+        "lens.imageCircleDiameters",
+        "lens.stabilization"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0433/2224/5282/files/1_a1b66ca5-e1ca-4c81-a68a-c194e276c190.webp?v=1796697241",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "physical.dimensionMeasurements",
+        "controls"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0433/2224/5282/files/6-0_d0d2c700-5ae4-427a-9d03-4efc31d5c4cf.webp?v=1796700117",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "lens.specialElements"
+      ]
+    }
+  ],
+  "reviewedOn": "2026-12-12",
+  "decision": {
+    "status": "included",
+    "recordId": "ttartisan-24mm-f5p6-tilt-shift-asph"
+  },
+  "unresolved": [
+    "What is the official Nikon Z release-announcement date?",
+    "Can additional Nikon Z views or a manual establish the remaining exterior controls, tripod support and storage mechanism?",
+    "What are the Nikon Z diameter and weight without hood? Only a multi-mount weight range is published.",
+    "Can TTArtisan clarify why the optical diagram near the MTF chart duplicates the AF 12mm diagram while the dedicated 24mm illustration specifies one aspherical and eight high-index elements?",
+    "Can the approximately 66 mm image circle be represented without losing the qualification? The current field lacks an approximation flag.",
+    "Can published specifications independently confirm the absence of optical stabilization? The dataset maintainer explicitly confirmed no lens stabilization on 2026-12-12. The inspected product page does not state this explicitly."
+  ]
+}

@@ -6,7 +6,7 @@
     "brandId": "ttartisan",
     "name": "TTArtisan AF 24mm F3.8 mini"
   },
-  "reviewedOn": "2026-10-19",
+  "reviewedOn": "2026-11-21",
   "decision": {
     "status": "needs-review"
   },
@@ -27,5 +27,8 @@
   ],
   "unresolved": [
     "Has TTArtisan officially announced the Nikon Z version for release or confirmed its sale, beyond the unavailable Nikon Z option on the official store?"
+  ],
+  "notes": [
+    "The official store labels the Nikon Z option as sold out or unavailable."
   ]
 }

@@ -4,11 +4,12 @@
   "subject": {
     "manufacturerId": "thypoch",
     "brandId": "thypoch",
-    "name": "Voyager 24-50mm f/2.8"
+    "name": "Voyager AF 24-50mm f/2.8"
   },
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-12",
   "decision": {
-    "status": "needs-review"
+    "status": "included",
+    "recordId": "thypoch-voyager-24-to-50mm-f2p8"
   },
   "sources": [
     {
@@ -28,15 +29,96 @@
       "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "product-page",
       "checked": [
+        "productType",
         "identity",
-        "mount"
+        "officialProductPages",
+        "mount",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.coverage",
+        "lens.focus",
+        "lens.specialized",
+        "mount.electronicContacts",
+        "physical.filterInterfaces",
+        "lens.opticalConstruction",
+        "physical.dimensionMeasurements",
+        "lens.imageCircleDiameters",
+        "lens.coatings",
+        "physical.weightMeasurements"
       ],
       "decisionChecks": [
-        "availability"
+        "availability",
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://thypoch.com/en/newsroom/128",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "announcement",
+      "decisionChecks": [
+        "release-status"
+      ],
+      "checked": [
+        "identity",
+        "mount",
+        "lifecycle",
+        "lens.specialElements",
+        "lens.focus",
+        "lens.aperture",
+        "lens.zoom",
+        "physical.dimensionMeasurements",
+        "physical.externalLengthDuringZoom",
+        "physical.officialEnvironmentalProtectionClaims",
+        "physical.weightMeasurements"
+      ]
+    },
+    {
+      "url": "https://stkb.co.jp/info/p60432/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "announcement",
+      "checked": [
+        "controls",
+        "accessories",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.officialEnvironmentalProtectionClaims"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/2016744-REG/thypoch_tp_v2450z_blk_af_voyager_24_50mm_f_2_8.html",
+      "publisherRelationship": "authorized-retailer",
+      "sourceType": "product-page",
+      "checked": [
+        "identity.modelNumberOptions",
+        "controls",
+        "lens.focus",
+        "lens.stabilization",
+        "accessories"
+      ]
+    },
+    {
+      "url": "https://thypoch.com/en/voyager/24-50mm",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "officialProductPages",
+        "mount",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.filterInterfaces",
+        "lens.anglesOfView",
+        "lens.focus",
+        "accessories"
       ]
     }
   ],
   "unresolved": [
-    "Has the manufacturer officially announced the release or confirmed sale of the Nikon Z configuration?"
+    "Can additional Nikon Z views or a manual establish the remaining exterior controls, tripod support and storage mechanism?",
+    "Does the manufacturer confirm its H and V labels, which put the smaller angle on the horizontal axis at both endpoints?",
+    "Why does the Japanese distributor report approximately 454 g instead of the manufacturer’s 445 g for Nikon Z?"
+  ],
+  "notes": [
+    "Thypoch specifies a 70 mm front diameter and measures length from the lens front to the flange plane. A cleaning cloth is supplied."
   ]
 }

@@ -6,7 +6,7 @@
     "brandId": "rafcamera",
     "name": "Leica L Lens to Nikon Z Camera Mount Adapter"
   },
-  "reviewedOn": "2026-09-19",
+  "reviewedOn": "2026-11-28",
   "decision": {
     "status": "included",
     "recordId": "rafcamera-leica-l-nikon-z"
@@ -24,6 +24,9 @@
         "mechanisms",
         "electronics",
         "officialProductPages"
+      ],
+      "decisionChecks": [
+        "availability"
       ]
     },
     {
@@ -58,5 +61,8 @@
         "conversionOptics"
       ]
     }
+  ],
+  "notes": [
+    "The adapter is secured to the original Leica L lens mount by four set screws before attachment to the Nikon Z camera. The manufacturer warns that the screws can damage the lens mount."
   ]
 }

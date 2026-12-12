@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "meike-af-50mm-f1p4",
+  "subject": {
+    "manufacturerId": "meike",
+    "brandId": "meike",
+    "name": "Meike AF 50mm F1.4"
+  },
+  "reviewedOn": "2026-11-28",
+  "decision": {
+    "status": "needs-review"
+  },
+  "sources": [
+    {
+      "url": "https://photorumors.com/2026/11/03/more-new-upcoming-lenses-from-meike-siriu-yongnuo-brightin-star-and-mr-ding/",
+      "publisherRelationship": "independent-publication",
+      "sourceType": "news-report",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://meikeglobal.com/collections/nikon",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "catalog",
+      "decisionChecks": [
+        "availability"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Has Meike officially announced or offered for sale the AF 50mm F1.4 in Nikon Z mount?"
+  ]
+}
