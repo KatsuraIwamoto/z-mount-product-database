@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "ttartisan-af-12mm-f2p8-asph",
+  "subject": {
+    "manufacturerId": "ttartisan",
+    "brandId": "ttartisan",
+    "name": "TTARTISAN AF 12mm F2.8 ASPH."
+  },
+  "reviewedOn": "2026-12-12",
+  "decision": {
+    "status": "included",
+    "recordId": "ttartisan-af-12mm-f2p8-asph"
+  },
+  "sources": [
+    {
+      "url": "https://ttartisan.store/products/ttartisan-af-12mm-f2-8-asph",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "productType",
+        "lifecycle",
+        "officialProductPages",
+        "mount",
+        "controls",
+        "accessories",
+        "physical.filterInterfaces",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
+        "lens.opticalConstruction",
+        "lens.specialElements",
+        "lens.focus",
+        "lens.specialized",
+        "mount.electronicContacts"
+      ],
+      "decisionChecks": [
+        "availability",
+        "release-status"
+      ],
+      "note": "The official Nikon Z offering provides camera-driven autofocus; electronic contacts are present, but metadata transmission is not established."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0433/2224/5282/files/AF40-size_f61281ac-707e-453b-8399-59355ff4d645.webp?v=1781594274",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "physical.dimensionMeasurements"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/2013582-REG/ttartisan_af1228_z_b_af_12mm_f_2_8_lens.html",
+      "publisherRelationship": "authorized-retailer",
+      "sourceType": "product-page",
+      "checked": [
+        "identity.modelNumberOptions",
+        "lens.specialElements",
+        "lens.stabilization",
+        "physical.filterInterfaces"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://nikonrumors.com/2026/11/24/ttartisan-announced-a-new-af-12mm-f-2-8-full-frame-autofocus-ultra-wide-angle-lens-for-nikon-z-mount.aspx/",
+      "publisherRelationship": "independent-publication",
+      "sourceType": "news-report",
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0433/2224/5282/files/851.8Neo-34_6_a8a81cd7-f43b-42e6-bc27-36906307e690.webp?v=1794808664",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "lens.specialElements"
+      ]
+    }
+  ],
+  "unresolved": [
+    "What is the manufacturer-published release-announcement date for the Nikon Z version?",
+    "What is the Nikon Z weight with explicit attached-component conditions? The official store gives a multi-mount range of approximately 336-349 g, while B&H lists 349 g for Nikon Z.",
+    "Can accepted Nikon Z documentation or complete exterior views establish the remaining controls, metadata transmission, electronic services, tripod support, and focus-related barrel movement?",
+    "Which orientation does the 122-degree angle represent?"
+  ],
+  "notes": [
+    "The package list includes one metal filter holder for 82 mm filters."
+  ]
+}

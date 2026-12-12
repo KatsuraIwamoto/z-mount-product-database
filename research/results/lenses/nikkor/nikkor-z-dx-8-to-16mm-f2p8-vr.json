@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "nikkor-z-dx-8-to-16mm-f2p8-vr",
+  "subject": {
+    "manufacturerId": "nikon",
+    "brandId": "nikkor",
+    "name": "NIKKOR Z DX 8-16mm f/2.8 VR"
+  },
+  "sources": [
+    {
+      "url": "https://www.nikon.com/company/news/2026/1203_02/",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "announcement",
+      "decisionChecks": [
+        "release-status"
+      ]
+    }
+  ],
+  "reviewedOn": "2026-12-12",
+  "decision": {
+    "status": "needs-review"
+  },
+  "unresolved": [
+    "Has Nikon announced release or started selling this lens after its December 3 development announcement?"
+  ]
+}

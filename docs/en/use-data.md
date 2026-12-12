@@ -136,12 +136,12 @@ The following examples read a downloaded or deployed Lens Full file and print th
 
 ### Actual output
 
-For Lens Full data version `2026.11.14`, both examples print:
+For Lens Full data version `2026.12.12`, both examples print:
 
 ```json
 {
-  "dataVersion": "2026.11.14",
-  "recordCount": 618,
+  "dataVersion": "2026.12.12",
+  "recordCount": 623,
   "firstProduct": {
     "id": "7artisans-24mm-f1-4",
     "productType": "lens",
@@ -234,7 +234,7 @@ When a name changes, the `name` in `referenceData` changes without renaming or r
 
 Each distribution root includes metadata such as versions, record count, content hash, and license.
 The project as a whole is named "Z Mount Product Database," while `datasetName` contains the name of the individual dataset.
-The following examples omit `referenceData` and `products` or `adapters` and show the other root fields from each distribution at data version `2026.11.14`.
+The following examples omit `referenceData` and `products` or `adapters` and show the other root fields from each distribution at data version `2026.12.12`.
 
 === "Lens Full"
 
@@ -244,13 +244,13 @@ The following examples omit `referenceData` and `products` or `adapters` and sho
       "datasetName": "Z Mount Lens Database",
       "datasetVariant": "full",
       "schemaVersion": "1.0.0",
-      "dataVersion": "2026.11.14",
+      "dataVersion": "2026.12.12",
       "creator": "Katsura Iwamoto",
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-      "recordCount": 618,
-      "contentHash": "sha256:57594366cb6536895ad4635b637b404024a2d6e4a8ed5391da061711504e2c1a"
+      "recordCount": 623,
+      "contentHash": "sha256:72ee931591f293a1e0527d5bba17a39c6f753fce8ad0212b1a123afd199e9a01"
     }
     ```
 
@@ -262,13 +262,13 @@ The following examples omit `referenceData` and `products` or `adapters` and sho
       "datasetName": "Z Mount Lens Database",
       "datasetVariant": "light",
       "schemaVersion": "1.0.0",
-      "dataVersion": "2026.11.14",
+      "dataVersion": "2026.12.12",
       "creator": "Katsura Iwamoto",
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-      "recordCount": 618,
-      "contentHash": "sha256:11138cfea1d27fd578f456ca74144720525594accca3ddd2128e62697068920f"
+      "recordCount": 623,
+      "contentHash": "sha256:4f73961f39faed1fad4344eff58a5dda57178e9e9961eb5f89c2d296d0f85830"
     }
     ```
 
@@ -280,7 +280,7 @@ The following examples omit `referenceData` and `products` or `adapters` and sho
       "datasetName": "Z Mount Adapter Database",
       "datasetVariant": "full",
       "schemaVersion": "1.0.0",
-      "dataVersion": "2026.11.14",
+      "dataVersion": "2026.12.12",
       "creator": "Katsura Iwamoto",
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",

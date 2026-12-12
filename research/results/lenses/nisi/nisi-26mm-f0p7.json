@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "nisi-26mm-f0p7",
+  "subject": {
+    "manufacturerId": "nisi",
+    "brandId": "nisi",
+    "name": "26mm F0.7"
+  },
+  "reviewedOn": "2026-11-28",
+  "decision": {
+    "status": "needs-review"
+  },
+  "sources": [
+    {
+      "url": "https://www.nisioptics.com/26mm-f07",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.specialElements"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://www.nisioptics.com/wp-content/uploads/2026/09/26mmT07-31.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mount",
+        "lens.aperture",
+        "lens.imageCircleDiameters",
+        "lens.focus",
+        "lens.anglesOfView",
+        "physical"
+      ]
+    },
+    {
+      "url": "https://www.cpanet.cn/detail_news_143686.html",
+      "publisherRelationship": "independent-publication",
+      "sourceType": "news-report",
+      "checked": [
+        "identity"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Has NiSi issued a product release announcement or confirmed sale or availability of the Nikon Z 26mm F0.7, beyond its exhibition presentation and specification page?"
+  ],
+  "notes": [
+    "The official specification image identifies the mount as Z (NIKON)."
+  ]
+}

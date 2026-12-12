@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schemas/adapters/research-result.schema.json",
+  "id": "megadap-etz21-cine",
+  "subject": {
+    "manufacturerId": "megadap",
+    "brandId": "megadap",
+    "name": "ETZ21 Cine"
+  },
+  "reviewedOn": "2026-11-28",
+  "decision": {
+    "status": "needs-review"
+  },
+  "sources": [
+    {
+      "url": "https://nikonrumors.com/2026/06/30/new-megadap-etz-21-cine-adapter-coming-soon.aspx/",
+      "publisherRelationship": "independent-publication",
+      "sourceType": "news-report",
+      "checked": [
+        "identity",
+        "mountConfigurations"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://megadap.net/",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "collection",
+      "decisionChecks": [
+        "availability"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Has Megadap officially announced the release or confirmed sale of the ETZ21 Cine Sony E-to-Nikon Z adapter?"
+  ]
+}

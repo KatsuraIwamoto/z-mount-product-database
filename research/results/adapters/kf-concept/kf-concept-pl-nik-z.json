@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../../schemas/adapters/research-result.schema.json",
+  "id": "kf-concept-pl-nik-z",
+  "subject": {
+    "manufacturerId": "kf-concept",
+    "brandId": "kf-concept",
+    "name": "PL-NIK Z"
+  },
+  "reviewedOn": "2026-11-28",
+  "decision": {
+    "status": "needs-review"
+  },
+  "sources": [
+    {
+      "url": "https://www.syntex.tv/k-f-concept-pl-nik-z-pl-lens-to-nikon-z-mount-adapter-kf0601-0101-0020",
+      "publisherRelationship": "retailer",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "mountConfigurations"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Can a manufacturer or authorized-distributor source confirm the PL-to-Nikon Z product identity and release or sale?",
+    "Is KF0601.0101.0020 a manufacturer-published model number or a retailer identifier?"
+  ]
+}

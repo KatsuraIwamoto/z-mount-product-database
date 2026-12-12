@@ -3,13 +3,13 @@
   "datasetName": "Z Mount Lens Database",
   "datasetVariant": "full",
   "schemaVersion": "1.0.0",
-  "dataVersion": "2026.11.14",
+  "dataVersion": "2026.12.12",
   "creator": "Katsura Iwamoto",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-  "recordCount": 618,
-  "contentHash": "sha256:57594366cb6536895ad4635b637b404024a2d6e4a8ed5391da061711504e2c1a",
+  "recordCount": 623,
+  "contentHash": "sha256:72ee931591f293a1e0527d5bba17a39c6f753fce8ad0212b1a123afd199e9a01",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -59133,6 +59133,223 @@
       }
     },
     {
+      "id": "meike-af-35mm-f1p2-mix",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "meike",
+        "brandId": "meike",
+        "productName": "AF 35mm F1.2 MIX",
+        "modelNumberOptions": null,
+        "alternateNames": null,
+        "variants": [
+          {
+            "variantId": "black",
+            "name": "Black",
+            "color": "Black",
+            "modelNumberOptions": null
+          },
+          {
+            "variantId": "silver",
+            "name": "Silver",
+            "color": "Silver",
+            "modelNumberOptions": null
+          }
+        ]
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://meikeglobal.com/products/3512z",
+          "pageFamilies": [
+            "global"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "Meike"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 76,
+            "lengthMm": 92,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": [
+          {
+            "grams": 422,
+            "conditions": {
+              "attachedComponents": []
+            },
+            "approximate": true
+          }
+        ],
+        "officialEnvironmentalProtectionClaims": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 62,
+            "host": {
+              "kind": "product"
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null
+      },
+      "controls": [
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "switchable"
+        },
+        {
+          "type": "focus-mode-switch",
+          "quantity": 1
+        },
+        {
+          "type": "function-button",
+          "quantity": 1,
+          "officialName": "Fn"
+        },
+        {
+          "type": "aperture-ring-click-switch",
+          "quantity": 1
+        },
+        {
+          "type": "aperture-ring-lock",
+          "quantity": 1
+        }
+      ],
+      "accessories": {
+        "lensHoods": null,
+        "frontCaps": null,
+        "rearCaps": null,
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "electronicServices": null,
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 35
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 1.2,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 16,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 11,
+            "bladeShape": null
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "aps-c",
+            "orientation": "diagonal",
+            "degrees": 43.8,
+            "conditions": {}
+          },
+          {
+            "format": "aps-c",
+            "orientation": "horizontal",
+            "degrees": 37.1,
+            "conditions": {}
+          },
+          {
+            "format": "aps-c",
+            "orientation": "vertical",
+            "degrees": 25.3,
+            "conditions": {}
+          }
+        ],
+        "coverage": {
+          "format": "aps-c"
+        },
+        "opticalConstruction": {
+          "groups": 11,
+          "elements": 15
+        },
+        "specialElements": [
+          {
+            "types": [
+              "aspherical"
+            ],
+            "quantity": 1
+          },
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": 1,
+            "officialName": "ED"
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 2
+          }
+        ],
+        "coatings": null,
+        "focus": {
+          "autofocus": {
+            "present": true,
+            "motors": null
+          },
+          "manualFocus": {
+            "present": true,
+            "mechanism": null
+          },
+          "opticalFocusingSystems": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.39,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null,
+          "officialFocusBehaviorClaims": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
       "id": "meike-af-35mm-f2-se",
       "productType": "lens",
       "identity": {
@@ -104664,6 +104881,334 @@
       }
     },
     {
+      "id": "thypoch-voyager-24-to-50mm-f2p8",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "thypoch",
+        "brandId": "thypoch",
+        "productName": "Voyager AF 24-50mm f/2.8",
+        "modelNumberOptions": [
+          "TP-V2450Z-BLK"
+        ],
+        "alternateNames": null,
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": "2026-11-30",
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://thypoch.com/en/voyager/24-50mm",
+          "pageFamilies": [
+            "global"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "Thypoch"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": null,
+            "lengthMm": 94.8,
+            "conditions": {}
+          },
+          {
+            "maximumDiameterMm": 73,
+            "lengthMm": 95,
+            "approximate": true,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": [
+          {
+            "grams": 445,
+            "conditions": {
+              "attachedComponents": []
+            }
+          }
+        ],
+        "officialEnvironmentalProtectionClaims": [
+          {
+            "types": [
+              "dust-resistant",
+              "moisture-resistant"
+            ],
+            "scope": {
+              "kind": "product"
+            },
+            "conditions": {}
+          }
+        ],
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 67,
+            "host": {
+              "kind": "product"
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null,
+        "externalLengthDuringZoom": "constant"
+      },
+      "controls": [
+        {
+          "type": "focus-ring",
+          "quantity": 1
+        },
+        {
+          "type": "zoom-ring",
+          "quantity": 1
+        },
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "clicked"
+        },
+        {
+          "type": "focus-mode-switch",
+          "quantity": 1
+        },
+        {
+          "type": "function-button",
+          "quantity": 1,
+          "officialName": "Fn"
+        }
+      ],
+      "accessories": {
+        "lensHoods": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "frontCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "rearCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "electronicServices": null,
+      "lens": {
+        "focalLength": {
+          "kind": "zoom",
+          "rangeMm": {
+            "minimum": 24,
+            "maximum": 50
+          }
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 2.8,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 22,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 10,
+            "bladeShape": "rounded"
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "full-frame",
+            "orientation": "horizontal",
+            "degrees": 52,
+            "conditions": {
+              "focalLength": {
+                "kind": "point",
+                "millimeters": 24
+              }
+            }
+          },
+          {
+            "format": "full-frame",
+            "orientation": "vertical",
+            "degrees": 73,
+            "conditions": {
+              "focalLength": {
+                "kind": "point",
+                "millimeters": 24
+              }
+            }
+          },
+          {
+            "format": "full-frame",
+            "orientation": "diagonal",
+            "degrees": 83,
+            "conditions": {
+              "focalLength": {
+                "kind": "point",
+                "millimeters": 24
+              }
+            }
+          },
+          {
+            "format": "full-frame",
+            "orientation": "horizontal",
+            "degrees": 28,
+            "conditions": {
+              "focalLength": {
+                "kind": "point",
+                "millimeters": 50
+              }
+            }
+          },
+          {
+            "format": "full-frame",
+            "orientation": "vertical",
+            "degrees": 40,
+            "conditions": {
+              "focalLength": {
+                "kind": "point",
+                "millimeters": 50
+              }
+            }
+          },
+          {
+            "format": "full-frame",
+            "orientation": "diagonal",
+            "degrees": 47,
+            "conditions": {
+              "focalLength": {
+                "kind": "point",
+                "millimeters": 50
+              }
+            }
+          }
+        ],
+        "coverage": {
+          "format": "full-frame"
+        },
+        "opticalConstruction": {
+          "groups": 13,
+          "elements": 16
+        },
+        "specialElements": [
+          {
+            "types": [
+              "aspherical"
+            ],
+            "quantity": 2,
+            "officialName": "ASPH"
+          },
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": 3,
+            "officialName": "ED"
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 3,
+            "officialName": "HRI"
+          }
+        ],
+        "coatings": [
+          {
+            "types": [
+              "anti-reflective"
+            ],
+            "officialName": "nano-coatings",
+            "appliedTo": null
+          }
+        ],
+        "focus": {
+          "autofocus": {
+            "present": true,
+            "motors": [
+              {
+                "type": "stepping-motor",
+                "quantity": null,
+                "officialName": "STM"
+              }
+            ]
+          },
+          "manualFocus": {
+            "present": true,
+            "mechanism": null
+          },
+          "opticalFocusingSystems": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.3,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.216,
+              "conditions": {}
+            }
+          ],
+          "officialFocusBehaviorClaims": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {},
+        "zoom": {
+          "drive": null,
+          "opticalZoomingSystems": [
+            {
+              "type": "internal-zooming"
+            }
+          ]
+        },
+        "imageCircleDiameters": [
+          {
+            "diameterMm": 43.2,
+            "conditions": {}
+          }
+        ]
+      }
+    },
+    {
       "id": "tokina-sz-super-tele-500mm-f8-reflex-mf",
       "productType": "lens",
       "identity": {
@@ -106487,6 +107032,215 @@
           "present": false
         },
         "specialized": {}
+      }
+    },
+    {
+      "id": "ttartisan-24mm-f5p6-tilt-shift-asph",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "ttartisan",
+        "brandId": "ttartisan",
+        "productName": "Tilt-Shift 24mm F5.6 ASPH.",
+        "modelNumberOptions": null,
+        "alternateNames": null,
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://ttartisan.store/products/tilt-shift-24mm-f5-6-asph",
+          "pageFamilies": [
+            "usa"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "TTArtisan"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": null
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": null,
+            "lengthMm": 111,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 67,
+            "host": {
+              "kind": "product"
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null
+      },
+      "controls": [
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "clicked"
+        },
+        {
+          "type": "focus-distance-scale",
+          "quantity": 1
+        },
+        {
+          "type": "depth-of-field-scale",
+          "quantity": 1
+        }
+      ],
+      "accessories": {
+        "lensHoods": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "frontCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "rearCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 24
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 5.6,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 22,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 10,
+            "bladeShape": null
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "full-frame",
+            "orientation": "diagonal",
+            "degrees": 85,
+            "conditions": {}
+          }
+        ],
+        "coverage": {
+          "format": "full-frame"
+        },
+        "opticalConstruction": {
+          "groups": 12,
+          "elements": 14
+        },
+        "specialElements": [
+          {
+            "types": [
+              "aspherical"
+            ],
+            "quantity": 1
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 8
+          }
+        ],
+        "coatings": null,
+        "focus": {
+          "autofocus": {
+            "present": false
+          },
+          "manualFocus": {
+            "present": true,
+            "mechanism": null
+          },
+          "opticalFocusingSystems": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.2,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null,
+          "officialFocusBehaviorClaims": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {
+          "movements": {
+            "tiltMeasurements": [
+              {
+                "maximumFromNeutralDegrees": 8,
+                "totalRangeDegrees": 16,
+                "directionality": "bidirectional",
+                "conditions": {}
+              }
+            ],
+            "shiftMeasurements": [
+              {
+                "maximumFromNeutralMm": 8,
+                "totalRangeMm": 16,
+                "directionality": "bidirectional",
+                "conditions": {}
+              }
+            ],
+            "rotationMeasurements": [
+              {
+                "scope": "movement-assembly",
+                "maximumFromNeutralDegrees": null,
+                "totalRangeDegrees": 360,
+                "directionality": null,
+                "conditions": {}
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -108711,6 +109465,204 @@
           ],
           "reproductionMagnifications": null,
           "officialFocusBehaviorClaims": []
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
+      "id": "ttartisan-af-12mm-f2p8-asph",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "ttartisan",
+        "brandId": "ttartisan",
+        "productName": "TTARTISAN AF 12mm F2.8 ASPH.",
+        "modelNumberOptions": [
+          "AF1228-Z-B"
+        ],
+        "alternateNames": null,
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://ttartisan.store/products/ttartisan-af-12mm-f2-8-asph",
+          "pageFamilies": [
+            "usa"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "TTArtisan"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 72,
+            "lengthMm": 74,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 82,
+            "host": {
+              "kind": "accessory",
+              "category": "other",
+              "modelNumberOptions": null
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null
+      },
+      "controls": [
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "clicked"
+        }
+      ],
+      "accessories": {
+        "lensHoods": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "frontCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "rearCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "electronicServices": null,
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 12
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 2.8,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 16,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 6,
+            "bladeShape": null
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "full-frame",
+            "orientation": null,
+            "degrees": 122,
+            "conditions": {}
+          }
+        ],
+        "coverage": {
+          "format": "full-frame"
+        },
+        "opticalConstruction": {
+          "groups": 10,
+          "elements": 16
+        },
+        "specialElements": [
+          {
+            "types": [
+              "aspherical"
+            ],
+            "quantity": 2
+          },
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": 3,
+            "officialName": "ED"
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 5,
+            "officialName": "High Index"
+          }
+        ],
+        "coatings": null,
+        "focus": {
+          "autofocus": {
+            "present": true,
+            "motors": [
+              {
+                "type": "stepping-motor",
+                "quantity": null,
+                "officialName": "STM"
+              }
+            ]
+          },
+          "manualFocus": null,
+          "opticalFocusingSystems": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.18,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null,
+          "officialFocusBehaviorClaims": [
+            {
+              "type": "focus-breathing-suppressed",
+              "conditions": {}
+            }
+          ]
         },
         "stabilization": {
           "present": false
@@ -116205,6 +117157,253 @@
             }
           ],
           "officialFocusBehaviorClaims": []
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
+      "id": "viltrox-af-40mm-f1p2-pro",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "viltrox",
+        "brandId": "viltrox",
+        "productName": "AF 40mm F1.2 Pro",
+        "modelNumberOptions": null,
+        "alternateNames": null,
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": "2026-12-10",
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://viltrox.com/products/af-40mm-f1-2-z",
+          "pageFamilies": [
+            "global"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "Viltrox"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": "fixed",
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 76.3,
+            "lengthMm": 87.4,
+            "conditions": {}
+          }
+        ],
+        "weightMeasurements": [
+          {
+            "grams": 535,
+            "conditions": {
+              "attachedComponents": []
+            },
+            "approximate": true
+          }
+        ],
+        "officialEnvironmentalProtectionClaims": [
+          {
+            "types": [
+              "dust-resistant",
+              "splash-resistant",
+              "moisture-resistant"
+            ],
+            "scope": {
+              "kind": "product"
+            },
+            "conditions": {}
+          }
+        ],
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 67,
+            "host": {
+              "kind": "product"
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": "constant",
+        "isRetractableForStorage": null
+      },
+      "controls": [
+        {
+          "type": "focus-ring",
+          "quantity": 1
+        },
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "switchable"
+        },
+        {
+          "type": "focus-mode-switch",
+          "quantity": 1
+        },
+        {
+          "type": "function-button",
+          "quantity": 1,
+          "officialName": "Fn"
+        },
+        {
+          "type": "aperture-ring-click-switch",
+          "quantity": 1
+        }
+      ],
+      "accessories": {
+        "lensHoods": null,
+        "frontCaps": null,
+        "rearCaps": null,
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "electronicServices": {
+        "hasPublishedFirmwareUpdate": null,
+        "connections": [
+          {
+            "method": "direct-usb",
+            "purposes": [
+              "firmware-update"
+            ],
+            "connectorType": "usb-c"
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 40
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 1.2,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 16,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 11,
+            "bladeShape": null
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "aps-c",
+            "orientation": null,
+            "degrees": 38.26,
+            "conditions": {}
+          }
+        ],
+        "coverage": {
+          "format": "aps-c"
+        },
+        "opticalConstruction": {
+          "groups": 12,
+          "elements": 16
+        },
+        "specialElements": [
+          {
+            "types": [
+              "aspherical"
+            ],
+            "quantity": 1,
+            "officialName": "UA"
+          },
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": 1,
+            "officialName": "ED"
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 8,
+            "officialName": "HR"
+          }
+        ],
+        "coatings": [
+          {
+            "types": [
+              "surface-protective"
+            ],
+            "appliedTo": [
+              "front-element"
+            ]
+          }
+        ],
+        "focus": {
+          "autofocus": {
+            "present": true,
+            "motors": [
+              {
+                "type": "stepping-motor",
+                "quantity": null,
+                "officialName": "STM+Lead screw"
+              }
+            ]
+          },
+          "manualFocus": {
+            "present": true,
+            "mechanism": null
+          },
+          "opticalFocusingSystems": [
+            {
+              "type": "internal-focusing"
+            }
+          ],
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.47,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.11,
+              "conditions": {}
+            }
+          ],
+          "officialFocusBehaviorClaims": [
+            {
+              "type": "focus-breathing-suppressed",
+              "conditions": {}
+            }
+          ]
         },
         "stabilization": {
           "present": false
