@@ -1,6 +1,7 @@
 # adapters/research-result.schema.json
 
-Validates one research result stored at `research/results/adapters/<brand-id>/<result-id>.json`.
+Validates one research result stored at `research/results/adapters/<brand-directory>/<result-id>.json`.
+Use `subject.brandId` as `<brand-directory>`, or `unattributed` when that field is `null`.
 It records the current inclusion decision, the sources checked, and unresolved questions for one mount adapter candidate.
 
 ## Three inclusion decision states
@@ -119,19 +120,23 @@ When `decision.status` is `included`, repository validation checks the following
 | Identity | The manufacturer ID, brand ID, and product name in `subject` match those in the canonical record's `identity` |
 | Review date | `reviewedOn` is not later than the date encoded by `dataVersion` |
 | Product dates | `lifecycle.announcementDate` and `lifecycle.officialDesignations[].observedOn` are not later than `reviewedOn` |
-| Source coverage | A `checked` entry in at least one source covers every major canonical field group that contains an established value |
+| Source coverage | For each major canonical field group with an established value, at least one accepted source lists the corresponding path in `checked` |
 
 Changing `checked` alone does not justify updating `reviewedOn`.
 When an established canonical value or its `checked` coverage changes, recheck the affected sources and record the date on which the current decision and sources were actually checked.
 
-`false` and an empty array count as established values; `null` does not.
+`false` and an empty array count as established values. `null` does not.
+For each URL in `officialProductPages`, include `officialProductPages` in the `checked` array of the source with the same URL.
+If `officialProductPages` is empty, no `checked` entry is required for that field.
 
 ## Source classifications and checked fields
 
-The following values are available for `publisherRelationship`:
+Use the following `publisherRelationship` values in this repository's research results.
 
-- `manufacturer-or-brand`, `authorized-distributor`, `authorized-retailer`
-- `retailer`, `crowdfunding-platform`, `independent-publication`, `unknown`
+- `manufacturer-or-brand`, `authorized-distributor`, `retailer`
+- `crowdfunding-platform`, `independent-publication`, `unknown`
+
+Record retailers as `retailer`. The [research guide](../../../research.md#record-sources) lists the retailers whose information can support product facts.
 
 The following values are available for `sourceType`:
 

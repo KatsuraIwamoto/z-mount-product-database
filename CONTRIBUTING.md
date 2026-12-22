@@ -18,9 +18,8 @@ Provide as much of the following information as you know in the [product additio
 You can submit a report even if you cannot determine whether the product is in scope or cannot find a source.
 A candidate whose inclusion cannot yet be decided remains a `needs-review` research result for further investigation.
 
-If the official product page is no longer available, manufacturer-run crowdfunding, corporate investor-relations materials and press releases, and authorized-distributor pages may serve as alternative evidence.
-Use an exact authorized-retailer product page only to corroborate a released mount configuration and a manufacturer-published model number.
-Treat other retailers, reviews, news reports, and forum posts only as leads for further research.
+If a tab, an image, or a footnote contains the information, tell us where you found it.
+You do not need to check other sites before filing an issue.
 
 You may use AI to help format your report.
 Do not ask it to guess facts such as URLs, product names, or numbers. Submit only information you have verified.
@@ -28,6 +27,10 @@ Do not ask it to guess facts such as URLs, product names, or numbers. Submit onl
 Report problems with distribution generation, repository validation, JSON Schemas, or the documentation site through the [bug report form](https://github.com/KatsuraIwamoto/z-mount-product-database/issues/new?template=bug-report.yml).
 
 ## Editing files directly
+
+When researching a product, follow the [product page and image checks](https://katsuraiwamoto.github.io/z-mount-product-database/research/#check-product-sources).
+If official sources and authorized distributors leave a field unresolved or a necessary view missing, check the product pages and images of the major retailers listed in the guide.
+Use retailer information only to fill those gaps. Retailer pages do not qualify as official product pages.
 
 Choose the file to edit based on the type of change:
 

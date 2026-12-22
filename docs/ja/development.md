@@ -297,7 +297,7 @@ Pythonパッケージをビルドする場合は、`uv build --out-dir build/pac
 
 リリースタグを作る前に、日英両版の文書と、公開対象のすべてのバージョン付きスキーマを、それぞれのURLで取得できる状態にします。
 リリース処理では、リポジトリ内だけで使う`schemas/internal/`を除き、スキーマの取得可否と内容の完全一致を確認します。
-`dataVersion`、Gitタグ、リリース日は、接頭辞`v`を付けず同じ`YYYY.MM.DD`の値にします。
+公開版の`dataVersion`とGitタグには、日本時間（`Asia/Tokyo`）でのリリース日を`YYYY.MM.DD`形式で使います。接頭辞`v`は付けません。
 
 ## JSON Schemaを変更する
 
