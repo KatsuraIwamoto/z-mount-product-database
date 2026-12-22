@@ -14,7 +14,17 @@ SOURCE_DIRECTORIES = ("config", "data", "research", "schemas", "tools")
 
 
 def source_json_paths(root: Path) -> list[Path]:
-    """Return source JSON paths while excluding generated distributions."""
+    """Find source JSON files in the configured directories, excluding distribution output.
+
+    Args:
+        root: Repository directory to resolve before scanning.
+
+    Returns:
+        Sorted absolute paths to regular JSON files that are not symlinks, or an empty list.
+
+    Raises:
+        OSError: The root directory could not be resolved.
+    """
     root = root.resolve()
     return sorted(
         path
@@ -25,7 +35,26 @@ def source_json_paths(root: Path) -> list[Path]:
 
 
 def format_repository_json(root: Path, *, check: bool = False) -> list[Path]:
-    """Format source JSON and return relative paths that differed."""
+    """Compare source JSON with the repository format before writing any changes.
+
+    Replacing a changed file sets its mode to 0o644. Rollback can restore the
+    original contents but leaves the new permissions in place.
+
+    Args:
+        root: Repository containing the source files.
+        check: If True, report differences without writing. Defaults to applying changes.
+
+    Returns:
+        Relative paths that differed before the run, or an empty list if already formatted.
+
+    Raises:
+        RepositoryError: Reading or decoding an input failed before any writes.
+        RecursionError: JSON nesting exceeded the decoder or encoder limit.
+        UnicodeEncodeError: A decoded string cannot be written as UTF-8.
+        GenerationError: Staging or replacement failed and rollback was attempted.
+        OSError: Resolution, byte comparison, rollback, or cleanup failed. An error during
+            rollback or cleanup can leave changed files or temporary files behind.
+    """
     root = root.resolve()
     changes: dict[Path, bytes] = {}
     for path in source_json_paths(root):
@@ -38,6 +67,14 @@ def format_repository_json(root: Path, *, check: bool = False) -> list[Path]:
 
 
 def main() -> None:
+    """Format source JSON or list the files that would change with --check.
+
+    Raises:
+        SystemExit: Argument parsing stopped, --check found differences, or a file
+            operation failed. Differences and file errors are reported on stderr.
+        RecursionError: An input exceeds the JSON nesting limit.
+        UnicodeEncodeError: A string cannot be encoded as UTF-8 before writing.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report differences without writing")
     arguments = parser.parse_args()

@@ -444,6 +444,8 @@ def _load_record_set(
 
     Raises:
         RepositoryError: A record cannot be read as a JSON object.
+        AttributeError: A null subschema for a field in a record interrupts validation
+            before the function can return records or diagnostics.
         Unresolvable: A schema reference needed for validation cannot be resolved.
         UnknownType: A schema uses an unsupported type name during validation.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.

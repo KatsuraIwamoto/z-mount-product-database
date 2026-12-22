@@ -11,6 +11,19 @@ from tools.format_json import format_repository_json
 def test_format_repository_json_includes_schemas_and_excludes_generated_files(
     tmp_path: Path,
 ) -> None:
+    """Check that formatting updates source JSON and leaves the generated JSON text unchanged.
+
+    The first check lists all three sources. Their text still matches the original
+    after newline normalization. A second check after formatting finds no differences.
+
+    Args:
+        tmp_path: Empty directory for source files and a generated distribution.
+
+    Raises:
+        OSError: Setup, comparison, or cleanup failed. Partial files may remain under tmp_path.
+        RepositoryError: A source fixture could not be read as JSON.
+        GenerationError: Staging or replacing a source fixture failed.
+    """
     source_paths = [
         tmp_path / "data/record.json",
         tmp_path / "schemas/example.schema.json",

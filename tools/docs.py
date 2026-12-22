@@ -9,7 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    """Build the site root before Japanese pages so --clean preserves site/ja/."""
+    """Build English first so cleaning the site root cannot erase the Japanese build.
+
+    With --serve, wait for the preview process on 127.0.0.1:8766 after both builds pass.
+
+    Raises:
+        SystemExit: Argument parsing stopped, a build failed, or the preview process
+            exited. A failed build can leave a partial site. Child exit codes are preserved.
+        OSError: A process could not start. Completed builds remain on disk.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serve", action="store_true", help="preview both editions on localhost")
     args = parser.parse_args()

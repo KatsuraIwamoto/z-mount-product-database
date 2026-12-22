@@ -43,6 +43,19 @@ def _metadata(
     data_version: str,
     count: int,
 ) -> JsonObject:
+    """Describe one distribution before attaching its payload and content hash.
+
+    Args:
+        variant: Full or Light edition. Only lenses have a Light edition.
+        schema_group: Dataset directory in the public schema URL.
+        dataset_name: Published name shared by the editions of this dataset.
+        schema_version: Version of the public schema.
+        data_version: Release date in YYYY.MM.DD form.
+        count: Number of records in this distribution.
+
+    Returns:
+        The schema URL, dataset identity, versions, attribution, license, and record count.
+    """
     return {
         "$schema": (
             f"{SCHEMA_BASE_URL}/{schema_version}/{schema_group}/dataset-{variant}.schema.json"
@@ -62,6 +75,18 @@ def _metadata(
 def _shortest_focus_distances(
     measurements: list[JsonObject] | None,
 ) -> list[JsonObject] | None:
+    """Select every measurement tied for the shortest focus distance.
+
+    Args:
+        measurements: Full focus measurements with distanceM in meters, or None if unknown.
+
+    Returns:
+        Matching entries in input order. None and empty input pass through unchanged.
+
+    Raises:
+        KeyError: A measurement lacks distanceM.
+        TypeError: The distances cannot be compared.
+    """
     if not measurements:
         return measurements
     shortest_distance = min(cast("int | float", item["distanceM"]) for item in measurements)
@@ -71,6 +96,19 @@ def _shortest_focus_distances(
 
 
 def _reproduction_magnification_upper_bound(measurement: JsonObject) -> int | float:
+    """Find the highest reproduction ratio represented by one measurement.
+
+    Args:
+        measurement: A single ratio, a range, or a nonempty list of ratios.
+
+    Returns:
+        The single value, the range maximum, or the largest listed ratio.
+
+    Raises:
+        KeyError: None of the supported measurement fields is present.
+        ValueError: The list of ratios is empty.
+        TypeError: The ratios cannot be iterated or compared.
+    """
     if "value" in measurement:
         return cast("int | float", measurement["value"])
     if "maximum" in measurement:
@@ -81,6 +119,19 @@ def _reproduction_magnification_upper_bound(measurement: JsonObject) -> int | fl
 def _greatest_reproduction_magnifications(
     measurements: list[JsonObject] | None,
 ) -> list[JsonObject] | None:
+    """Retain every measurement whose upper bound matches the greatest reproduction ratio.
+
+    Args:
+        measurements: Full magnification measurements, or None if unknown.
+
+    Returns:
+        Complete matching entries in input order. None and empty input pass through unchanged.
+
+    Raises:
+        KeyError: A measurement has none of the supported ratio fields.
+        ValueError: A measurement has an empty list of ratios.
+        TypeError: The ratios cannot be iterated or compared.
+    """
     if not measurements:
         return measurements
     greatest_magnification = max(
@@ -94,7 +145,20 @@ def _greatest_reproduction_magnifications(
 
 
 def _light_product(record: JsonObject) -> JsonObject:
-    """Return the existing website-compatible light projection."""
+    """Select the fields that Lens Light retains from one Full record.
+
+    Args:
+        record: A validated lens, teleconverter, or pinhole record from Lens Full.
+
+    Returns:
+        A new Light record. Retained objects and arrays may share references with
+        the input. Focus measurements keep all ties in Full order.
+
+    Raises:
+        KeyError: A required field is missing.
+        ValueError: A magnification measurement has an empty list of ratios.
+        TypeError: A field has the wrong structure or measurements cannot be compared.
+    """
     identity = cast("JsonObject", record["identity"])
     official_product_pages = cast("list[JsonObject]", record["officialProductPages"])
     physical = cast("JsonObject", record["physical"])
@@ -168,6 +232,7 @@ def _light_product(record: JsonObject) -> JsonObject:
             "coverage": lens["coverage"],
             "focus": selected_focus,
             "stabilization": selected_stabilization,
+            # Light keeps each declared specialization even when its details are omitted.
             "specialized": {key: {} for key in specialized},
         }
     elif product_type == "teleconverter":
@@ -191,6 +256,17 @@ def _light_product(record: JsonObject) -> JsonObject:
 
 
 def _content_hash(value: Any) -> str:
+    """Hash the RFC 8785 encoding so JSON whitespace and object key order do not affect the hash.
+
+    Args:
+        value: JSON payload. Distributions supply referenceData and the ordered record array.
+
+    Returns:
+        The sha256: prefix followed by the lowercase hexadecimal digest.
+
+    Raises:
+        GenerationError: The payload cannot be represented in canonical JSON.
+    """
     try:
         payload = rfc8785.dumps(value)
     except rfc8785.CanonicalizationError as error:
@@ -199,6 +275,14 @@ def _content_hash(value: Any) -> str:
 
 
 def _markdown_link_text(value: str) -> str:
+    """Escape label characters that would break a Markdown link or table cell.
+
+    Args:
+        value: Display text to insert into the product list.
+
+    Returns:
+        The text with backslashes, square brackets, and vertical bars escaped.
+    """
     return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]").replace("|", "\\|")
 
 
@@ -214,6 +298,23 @@ def _brand_inventory(
     dataset: Literal["lenses", "adapters"],
     data_version: str,
 ) -> dict[str, list[InventoryEntry]]:
+    """Group product list rows by the display name of the registered brand.
+
+    Args:
+        root: Repository containing the paired research results.
+        records: Full records in one dataset, in the order to collect them.
+        brand_names: Display names keyed by brand ID.
+        dataset: Directory name used for record and research paths.
+        data_version: Release tag to link to on GitHub.
+
+    Returns:
+        Rows per brand with the product name, ID, record URL, research URL, review
+        date, and official pages. An empty dataset produces an empty mapping.
+
+    Raises:
+        RepositoryError: A paired research result cannot be read as JSON.
+        KeyError: A required field or registered brand is missing.
+    """
     brands: dict[str, list[InventoryEntry]] = {}
     for record in records:
         identity = cast("JsonObject", record["identity"])
@@ -239,6 +340,18 @@ def _brand_inventory(
 
 
 def _official_page_links(pages: list[JsonObject]) -> str:
+    """Format the official product pages for one product list cell.
+
+    Args:
+        pages: Official pages in the order recorded for the product.
+
+    Returns:
+        Markdown links labeled by publisher, region, and language, separated by
+        line breaks. An empty list produces an em dash.
+
+    Raises:
+        KeyError: A page lacks its URL, publisher name, region, or language.
+    """
     if not pages:
         return "—"
     links = []
@@ -253,6 +366,18 @@ def _official_page_links(pages: list[JsonObject]) -> str:
 def _lifecycle_statistics(
     records: list[JsonObject],
 ) -> tuple[int, int, int, Counter[str]]:
+    """Count lifecycle details without counting a designation type twice for one product.
+
+    Args:
+        records: Full records for one dataset.
+
+    Returns:
+        Counts of records with an announcement date, with an empty designation list,
+        and with unknown designations, followed by record counts by designation type.
+
+    Raises:
+        KeyError: A lifecycle field or designation type is missing.
+    """
     published_announcement_dates = 0
     empty_designations = 0
     unknown_designations = 0
@@ -283,6 +408,22 @@ def _research_summary(
     dataset: Literal["lenses", "adapters"],
     data_version: str,
 ) -> ResearchSummary:
+    """Summarize decisions and collect unresolved questions for one dataset.
+
+    Args:
+        root: Repository containing the research results.
+        dataset: Research directory to scan.
+        data_version: Release tag used for links to the research results.
+
+    Returns:
+        Decision counts, rows with unresolved questions, the total number of questions,
+        the number of included products with questions, and the number of needs-review
+        results without sources. An empty directory yields empty collections and zero totals.
+
+    Raises:
+        RepositoryError: A research result cannot be read as JSON.
+        KeyError: A required decision, source, subject, or review date field is missing.
+    """
     status_counts: Counter[str] = Counter()
     attention: list[AttentionEntry] = []
     unresolved_question_count = 0
@@ -314,6 +455,7 @@ def _research_summary(
                 sources,
             )
         )
+    # List needs-review results first, then sort by name and use the URL to break ties.
     attention.sort(key=lambda entry: (entry[0], entry[2].casefold(), entry[3]))
     return (
         status_counts,
@@ -330,6 +472,20 @@ def _research_markdown_lines(
     *,
     legacy_attention_anchor: bool = False,
 ) -> list[str]:
+    """Render the decision counts and unresolved questions for the bilingual product list.
+
+    Args:
+        dataset: Dataset used for the section path and anchor.
+        summary: Decision counts and unresolved rows returned by _research_summary.
+        legacy_attention_anchor: Also emit the original needs-attention target for
+            older links to the lens section. Defaults to False.
+
+    Returns:
+        Markdown lines without trailing newlines, including table headings if no rows qualify.
+
+    Raises:
+        KeyError: A source in an unresolved row lacks a URL.
+    """
     (
         status_counts,
         attention,
@@ -396,6 +552,21 @@ def _products_markdown(
     adapters: list[JsonObject],
     data_version: str,
 ) -> str:
+    """Assemble the bilingual product list from the Full records and their research results.
+
+    Args:
+        root: Repository containing the registries and research results.
+        products: Lens, teleconverter, and pinhole records from Lens Full.
+        adapters: Mount adapter records from Adapter Full.
+        data_version: Published data version used as the release tag in links.
+
+    Returns:
+        The complete text of PRODUCTS.md with a final newline.
+
+    Raises:
+        RepositoryError: A registry or research result cannot be read as JSON.
+        KeyError: A required field, brand, or mount system is missing.
+    """
     registry = cast(
         "JsonObject", load_json(root / "data" / "product-manufacturer-brand-registry.json")
     )
@@ -556,6 +727,7 @@ def _products_markdown(
         )
     )
     for brand in sorted(lens_brands, key=str.casefold):
+        # Sort product names without regard to case and break ties by lens dataset ID.
         entries = sorted(lens_brands[brand], key=lambda entry: (entry[0].casefold(), entry[1]))
         lines.extend(
             (
@@ -637,6 +809,7 @@ def _products_markdown(
         )
     )
     for brand in sorted(adapter_brands, key=str.casefold):
+        # Sort product names without regard to case and break ties by adapter ID.
         entries = sorted(adapter_brands[brand], key=lambda entry: (entry[0].casefold(), entry[1]))
         lines.extend(
             (
@@ -672,10 +845,36 @@ def _products_markdown(
 
 
 def _json_bytes(value: Any) -> bytes:
+    """Encode a JSON value in the format used for source files and distributions.
+
+    Args:
+        value: JSON value with object keys already in the desired order.
+
+    Returns:
+        UTF-8 bytes with two-space indentation, unescaped non-ASCII text, and a final newline.
+
+    Raises:
+        TypeError: A value is not JSON serializable.
+        ValueError: The input contains a circular reference or an oversized integer.
+        UnicodeEncodeError: A string cannot be encoded as UTF-8.
+        RecursionError: Nesting exceeds the encoder limit.
+    """
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
 def _registry_names(document: JsonObject, field: str) -> dict[str, str]:
+    """Index the display names in one section of a registry.
+
+    Args:
+        document: Decoded product or mount registry.
+        field: Name of the array of entries to index.
+
+    Returns:
+        Names by ID, or an empty mapping for an empty array.
+
+    Raises:
+        KeyError: The named array, an ID, or a name is missing.
+    """
     return {
         cast("str", entry["id"]): cast("str", entry["name"])
         for entry in cast("list[JsonObject]", document[field])
@@ -683,6 +882,18 @@ def _registry_names(document: JsonObject, field: str) -> dict[str, str]:
 
 
 def _identity_reference_ids(records: list[JsonObject]) -> tuple[set[str], set[str]]:
+    """Collect manufacturer and brand IDs needed to interpret the product identities.
+
+    Args:
+        records: Full records for one dataset.
+
+    Returns:
+        Separate sets of manufacturer and brand IDs. The brand set includes IDs
+        referenced only by alternate product names.
+
+    Raises:
+        KeyError: An identity or a required identity field is missing.
+    """
     manufacturer_ids: set[str] = set()
     brand_ids: set[str] = set()
     for record in records:
@@ -700,6 +911,18 @@ def _identity_reference_ids(records: list[JsonObject]) -> tuple[set[str], set[st
 
 
 def _reference_map(ids: set[str], names: dict[str, str]) -> JsonObject:
+    """Select registry entries referenced by one distribution.
+
+    Args:
+        ids: Referenced IDs from a single registry section.
+        names: Display names keyed by registered ID.
+
+    Returns:
+        Name objects in ascending ID order, or an empty mapping for an empty set.
+
+    Raises:
+        KeyError: A referenced ID is absent from the registry.
+    """
     return {entry_id: {"name": names[entry_id]} for entry_id in sorted(ids)}
 
 
@@ -711,6 +934,23 @@ def _reference_data(
     *,
     adapter_dataset: bool,
 ) -> JsonObject:
+    """Include the registry entries used by a dataset's Full records.
+
+    Args:
+        records: Full records for one dataset, including alternate names.
+        manufacturer_names: Registered manufacturer names by ID.
+        brand_names: Registered brand names by ID.
+        mount_names: Registered mount system names by ID.
+        adapter_dataset: True to collect both sides of each adapter configuration.
+            False to collect lens mounts and any recorded native mounts.
+
+    Returns:
+        Manufacturer, brand, and mount system maps restricted to referenced IDs.
+        Lens Full and Light use the same maps.
+
+    Raises:
+        KeyError: A required identity or mount field is absent, or an ID is unregistered.
+    """
     manufacturer_ids, brand_ids = _identity_reference_ids(records)
     if adapter_dataset:
         mount_ids = {
@@ -735,7 +975,22 @@ def _reference_data(
 
 
 def build_artifacts(root: Path) -> dict[Path, bytes]:
-    """Build public artifact bytes without reading their current committed copies."""
+    """Build all four artifacts in memory without reading or replacing the committed copies.
+
+    Args:
+        root: Repository with validated versions, registries, records, and research results.
+
+    Returns:
+        Repository-relative paths mapped to the exact bytes of the three distributions
+        and PRODUCTS.md. Dataset schema checks and file replacement are separate steps.
+
+    Raises:
+        RepositoryError: An input cannot be read as JSON.
+        KeyError: A required field or registry entry is missing.
+        TypeError: An input has the wrong structure or measurements cannot be compared.
+        ValueError: A magnification list is empty or a value cannot be encoded as JSON.
+        GenerationError: A distribution payload cannot be canonicalized for hashing.
+    """
     versions = cast("JsonObject", load_json(root / "config" / "versions.json"))
     schema_version = cast("str", versions["schemaVersion"])
     data_version = cast("str", versions["dataVersion"])
@@ -743,6 +998,7 @@ def build_artifacts(root: Path) -> dict[Path, bytes]:
     for path in record_paths(root):
         record = cast("JsonObject", load_json(path))
         products.append({key: value for key, value in record.items() if key != "$schema"})
+    # Use the same ID order in both lens distributions to keep their hashes reproducible.
     products.sort(key=lambda product: cast("str", product["id"]))
     product_registry = cast(
         "JsonObject", load_json(root / "data" / "product-manufacturer-brand-registry.json")
@@ -792,6 +1048,7 @@ def build_artifacts(root: Path) -> dict[Path, bytes]:
     for path in adapter_record_paths(root):
         record = cast("JsonObject", load_json(path))
         adapters.append({key: value for key, value in record.items() if key != "$schema"})
+    # Use adapter ID order to keep the hash independent of brand directories.
     adapters.sort(key=lambda adapter: cast("str", adapter["id"]))
     adapter_reference_data = _reference_data(
         adapters,
@@ -823,6 +1080,23 @@ def build_artifacts(root: Path) -> dict[Path, bytes]:
 
 
 def _validate_dataset_documents(root: Path, outputs: dict[Path, bytes]) -> None:
+    """Check the three in-memory distributions against local schemas before replacing any files.
+
+    Args:
+        root: Repository containing the schema files.
+        outputs: Generated bytes keyed by relative path. PRODUCTS.md is not checked here.
+
+    Raises:
+        RepositoryError: A schema cannot be read as JSON.
+        KeyError: A required distribution or schema is absent.
+        CannotDetermineSpecification: A schema with an ID omits its dialect.
+        UnknownDialect: A schema declares an unsupported dialect.
+        Unresolvable: A required reference cannot be resolved locally.
+        UnknownType: A schema uses an unsupported type name.
+        ValueError: A distribution cannot be decoded or a schema URI cannot be parsed.
+        GenerationError: A distribution fails validation. The error identifies the
+            first failing distribution and its first error in document path order.
+    """
     resources: list[tuple[str, Resource[Any]]] = []
     schemas: dict[str, JsonObject] = {}
     for path in sorted((root / "schemas").rglob("*.schema.json")):
@@ -844,6 +1118,7 @@ def _validate_dataset_documents(root: Path, outputs: dict[Path, bytes]) -> None:
                 registry=registry,
                 format_checker=FormatChecker(),
             ).iter_errors(instance),
+            # Sort by path components so array indices retain numeric order.
             key=lambda error: list(error.absolute_path),
         )
         if errors:
@@ -851,6 +1126,27 @@ def _validate_dataset_documents(root: Path, outputs: dict[Path, bytes]) -> None:
 
 
 def _write_transaction(root: Path, outputs: dict[Path, bytes]) -> None:
+    """Stage every file before replacing destinations one at a time.
+
+    Each replacement is atomic and sets the file mode to 0o644, even for existing
+    source JSON files. Readers can see a mixture of versions between replacements.
+
+    On failure, rollback attempts to restore the previous bytes or remove new files
+    in reverse order. It stops at the first restoration error. Rollback does not
+    restore the original permissions or remove newly created directories.
+
+    Args:
+        root: Directory under which all destinations are written.
+        outputs: Relative paths and replacement bytes in the intended write order.
+
+    Raises:
+        GenerationError: Staging or replacement failed with an OS error and any
+            attempted replacements were rolled back.
+        OSError: Rollback or temporary file cleanup failed. Some new contents or
+            temporary files may remain, even if all replacements succeeded.
+        BaseException: Other failures, including interrupts, propagate after rollback
+            if restoration and cleanup succeed.
+    """
     staged: dict[Path, Path] = {}
     previous: dict[Path, bytes | None] = {}
     replaced: list[Path] = []
@@ -872,6 +1168,7 @@ def _write_transaction(root: Path, outputs: dict[Path, bytes]) -> None:
                 os.fsync(stream.fileno())
             temporary_path.chmod(0o644)
         for relative_path in outputs:
+            # Track the path first so rollback covers an interrupt just after os.replace.
             replaced.append(relative_path)
             os.replace(staged[relative_path], root / relative_path)
     except BaseException as error:
@@ -893,7 +1190,31 @@ def _write_transaction(root: Path, outputs: dict[Path, bytes]) -> None:
 
 
 def generate(root: Path) -> dict[Path, bytes]:
-    """Atomically regenerate all public files from validated sources."""
+    """Build and validate the distributions before replacing them and the product list.
+
+    Each replacement sets the file mode to 0o644, regardless of the previous mode.
+
+    Args:
+        root: Repository whose source data has already passed validation.
+
+    Returns:
+        The four repository-relative paths and the bytes written to each.
+
+    Raises:
+        RepositoryError: An input or schema cannot be read as JSON.
+        KeyError: A required field, registry entry, or schema is missing.
+        TypeError: An input has the wrong structure or contains incomparable values.
+        ValueError: A measurement is empty, a document cannot be encoded or decoded,
+            or a schema URI cannot be parsed.
+        CannotDetermineSpecification: A schema with an ID omits its dialect.
+        UnknownDialect: A schema declares an unsupported dialect.
+        Unresolvable: A schema reference cannot be resolved.
+        UnknownType: A schema uses an unsupported type name.
+        GenerationError: Hashing or validation failed before writing, or staging
+            or replacement failed and rollback was attempted.
+        OSError: Rollback or cleanup failed. Changes or temporary files may remain.
+        KeyboardInterrupt: An interruption during replacement triggers rollback.
+    """
     outputs = build_artifacts(root)
     _validate_dataset_documents(root, outputs)
     _write_transaction(root, outputs)
