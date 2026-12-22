@@ -213,7 +213,25 @@ You can report an issue without doing this research.
 3. Check official specifications and manuals. If information or images are missing, check the materials and images published by authorized distributors.
 4. If you still need confirmation of a sale, other product information, or images, you must look for the same product at the [listed major retailers](#record-sources) and check the product pages and images.
 
-If an image fails to load or no photograph shows the necessary angle, do not conclude that a component is absent.
+If an image fails to load or no photograph shows the necessary angle, do not conclude from the images alone that a component is absent.
+
+### Electronic contacts on mount adapters {#adapter-electronic-contacts}
+
+Set `electronics.electronicContacts` to `true` if [accepted sources](#record-sources) confirm contacts on either the lens side or the camera side.
+Set it to `false` if an accepted source explicitly states that the adapter has no contacts or if images showing both complete mount faces confirm their absence.
+
+For this field alone, you can establish absence from the adapter's documented functions and operation even when the sources do not mention contacts and photos do not show both mount faces.
+After completing the [product page and image checks](#check-product-sources), set the value to `false` if both conditions hold.
+
+- You have identified the exact product, generation, mount, and sales configuration and verified the adapter's functions and operation from accepted sources.
+- The product description, specifications, published manuals, and images give no indication of contacts or functions that use them.
+
+Functions that use contacts include autofocus, aperture control, Exif transmission, focus assistance, and power delivery through the adapter, as well as firmware updates through the camera.
+Neither a description of the adapter as manual nor an omission from a retailer's specifications is sufficient on its own.
+If the evidence is insufficient or conflicting information about the contacts remains unresolved, use `null` and record the open question in `unresolved`.
+
+Include `electronics` in `checked` for each source that supports the decision.
+If you set `electronicContacts` to `false`, follow the [rules for related electronic functions](reference/schemas/adapters/adapter-components.md#electronics).
 
 ## Record sources {#record-sources}
 
@@ -237,8 +255,9 @@ Sources accepted as supplemental evidence
   Retailer pages cannot be registered in `officialProductPages`.
 
 Use `retailer` for a retailer's `publisherRelationship`.
-The only major retailer currently listed in the validator's `MAJOR_RETAILER_HOSTS` is B&H (`bhphotovideo.com` and `www.bhphotovideo.com`).
-Check the hostname of each product page URL and each image URL separately against `MAJOR_RETAILER_HOSTS`.
+B&H is the only major retailer currently listed. Check the hostname of each product page and image URL against the appropriate list in the validator.
+For product pages, use `MAJOR_RETAILER_HOSTS` (`bhphotovideo.com` and `www.bhphotovideo.com`).
+For images (`sourceType: image`), use `MAJOR_RETAILER_IMAGE_HOSTS`, which includes both hosts and `static.bhphoto.com`.
 Before adding a major retailer, verify that its operator is identifiable and that it consistently publishes specialist product information. Update both the host list and this guide.
 Marketplace sellers and automated aggregators are ineligible.
 The validator checks source types and field coverage. During research, identify gaps, determine which sources take priority, and check for conflicts.
@@ -256,10 +275,10 @@ Facts checked from product images
   Record the direct image URL with `sourceType: image`, and retain the retailer page as a separate source when it establishes the product or configuration.
   Use images of multiple states or video for facts that depend on movement or a state change.
   Do not infer hidden construction, materials, dimensions, weight, electronic functions, environmental protection, compatibility, or release status from appearance.
-  When an image of the complete mount face establishes that an adapter has no electronic contacts, record the related negative electronic-function values required by the adapter data structure.
+  Specific criteria apply to [electronic contacts on mount adapters](#adapter-electronic-contacts).
 
 When inspecting exterior components in images, check at least four sides: top, bottom, left, and right. Four photographs of the same side do not provide four-sided coverage.
-Also inspect the front, mount face, covered areas, or other views relevant to the claim. If views are missing or blind spots remain, do not mark the entire exterior as checked or conclude that a component is absent.
+Also inspect the front, mount face, covered areas, or other views relevant to the claim. If views are missing or blind spots remain, do not mark the entire exterior as checked or conclude from the images alone that a component is absent.
 A clearly visible component's presence may be recorded within the area shown even when other views are unavailable.
 
 Shape, grooves, or scales alone do not establish movement, detachability, or purpose. Verify presence, movement, function, and inclusion in the package separately.

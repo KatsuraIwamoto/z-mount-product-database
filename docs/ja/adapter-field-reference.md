@@ -209,6 +209,8 @@
 ```
 
 `true`は対応を確認できた状態、`false`は対応しないことを確認できた状態です。
+`electronicContacts`に限り、接点の有無が明記されていなくても、[調査ガイドの条件](research.md#adapter-electronic-contacts)を満たせば`false`にします。
+`electronicContacts`が`false`のときは、`metadataTransmission`を`{"present": false}`、`electronics`内の残り6項目をすべて`false`にします。
 `metadataTransmission.standards`は、伝達を確認できても規格を特定できない場合に`null`になります。
 `lensPowerTransmission: null`のような項目内の`null`は、その機能への対応を採用できる公開情報で確認できない状態です。
 `electronics`全体が`null`の場合は、電子機能に関する情報をまとめて確認できない状態です。

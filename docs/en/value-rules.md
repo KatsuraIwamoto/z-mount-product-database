@@ -17,6 +17,8 @@ Field omission, `null`, an empty array, and `false` have different meanings.
 | `[]` | The collection was checked and contains no matching entries | `mechanisms` is an empty array because the adapter was confirmed to have none |
 | `false` | A negative fact has been confirmed | `conversionOptics.present` is `false` because the adapter has no conversion optics |
 
+Only a mount adapter's `electronics.electronicContacts` field allows a finding of absence based on the [research criteria](research.md#adapter-electronic-contacts) when the sources do not mention contacts.
+
 !!! note "`officialDesignations: []` does not mean currently sold"
     `lifecycle.officialDesignations: []` means that no official status designation was confirmed in the sources checked.
     It does not mean that the product is currently sold, in stock, or available.

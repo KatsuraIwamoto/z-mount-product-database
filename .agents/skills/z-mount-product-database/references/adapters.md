@@ -18,12 +18,14 @@ marketed mount-conversion adapters.
   mount configuration, keep that configuration's value unresolved.
 - An accepted photograph can establish visible mount faces, contacts, labels,
   external mechanisms, tripod support, and an unobstructed optical path for the exact
-  configuration. Absence claims require views showing the complete relevant exterior.
+  configuration. To establish absence from images alone, check the entire relevant area.
   Appearance does not establish materials, measurements, movement ranges, hidden
   construction, or electronic capabilities.
-- When absence of mount contacts is established, apply the schema's required negative
-  values for mount-mediated electronic functions. Check product-side firmware and
-  connection services independently in `electronicServices`.
+- Apply the [adapter contact rule](../../../../docs/en/research.md#adapter-electronic-contacts)
+  to `electronics.electronicContacts` only. When images are incomplete, check for
+  contact-dependent functions even if the specifications do not mention contacts.
+  When contacts are absent, apply the schema's required negative values for the other
+  seven fields in `electronics`. Check `electronicServices` independently.
 - Use `conversionOptics` for optics built into the adapter for mount conversion.
   When present, retain all applicable specification fields required by the schema,
   using the repository's unknown-value state for unestablished facts.
