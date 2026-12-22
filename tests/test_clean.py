@@ -17,6 +17,7 @@ def test_clean_removes_only_disposable_paths(tmp_path: Path) -> None:
         tmp_path / "PRODUCTS.md",
         tmp_path / ".pytest_cache/state",
         tmp_path / "src/package/__pycache__/module.pyc",
+        tmp_path / "tools/legacy.pyc",
     ]
     preserved = [
         tmp_path / "data/records/lenses/example/example.json",
@@ -26,6 +27,8 @@ def test_clean_removes_only_disposable_paths(tmp_path: Path) -> None:
         tmp_path / "schemas/lenses/example.schema.json",
         tmp_path / "schemas/adapters/example.schema.json",
         tmp_path / "schemas/shared/example.schema.json",
+        tmp_path / ".venv/lib/site-packages/package/__pycache__/module.pyc",
+        tmp_path / ".venv/lib/site-packages/package/legacy.pyc",
     ]
     for path in (*disposable, *preserved):
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -160,7 +160,7 @@ def test_browser_extension_uses_the_native_side_panel_without_extra_permissions(
 
     sidepanel = (extension / "sidepanel.html").read_text(encoding="utf-8")
     script = (extension / "sidepanel.js").read_text(encoding="utf-8")
-    assert "hatch run review" in sidepanel
+    assert "uv run --locked zproduct-review" in sidepanel
     assert "Z Product Compare" in sidepanel
     assert "--no-open" not in sidepanel
     assert '<html lang="en">' in sidepanel

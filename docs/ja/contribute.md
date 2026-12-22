@@ -70,7 +70,7 @@ AIを使って報告文を整えても構いません。
 !!! warning "生成ファイルは直接編集しません"
 
     `dist/`の配布データと`PRODUCTS.md`は、生成処理で作られます。
-    必要なファイルを修正してから`hatch run generate`を実行してください。
+    必要なファイルを修正してから`uv run --locked zproduct-generate`を実行してください。
 
 !!! tip "調査にはZ Product Compareを利用できます"
 
@@ -106,17 +106,17 @@ AIを使って報告文を整えても構いません。
 
 ## 変更を検証する
 
-Python 3.14以降とHatchが必要です。
+uv 0.14.0以降を使います。uvがPython 3.15と`uv.lock`に記録された依存パッケージを用意します。
 環境の準備は[開発と検証](development.md)を参照してください。
 
 次の順序で、JSONの整形、配布データの生成、リポジトリ検証、ドキュメントのビルドを実行します。
 
 ```bash
-hatch run format-json
-hatch run generate
+uv run --locked tools/format_json.py
+uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
-hatch run check
-hatch run docs:build
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
 生成後は、意図した変更が生成ファイルへ反映されていることを確認します。

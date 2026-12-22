@@ -36,9 +36,18 @@ If you only need to use the distributed data, see [Using the distribution data](
 
 ## Development requirements { #development-environment }
 
-Clone the repository and install Python 3.14 or later and Hatch.
-Run the commands on this page from the repository root.
-The first `hatch run` command creates the required Hatch environment automatically.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.0 or later, then run this command from the repository root.
+
+```bash
+uv sync --locked
+```
+
+uv uses the Python 3.15 interpreter specified in `.python-version` and downloads it if needed.
+It installs development and documentation dependencies in `.venv`.
+Run the remaining commands from the repository root. You do not need to activate the environment manually.
+
+With `--locked`, uv stops if `uv.lock` is missing or needs to change to match `pyproject.toml`.
+When changing dependencies, run `uv lock`, review the `uv.lock` diff, and include it in the same pull request.
 
 ## Basic change workflow { #workflow }
 
@@ -48,63 +57,64 @@ See [Edit files directly](contribute.md#direct-edit) to identify the JSON files 
 !!! warning "Do not edit generated files directly"
 
     The three distributions under `dist/` and `PRODUCTS.md` are generated from canonical records and other sources.
-    Edit the corresponding source files, then update the generated files with `hatch run generate`.
+    Edit the corresponding source files, then update the generated files with `uv run --locked zproduct-generate`.
 
 After making changes, run the following commands in order, from formatting to the documentation build.
 
 ```bash
-hatch run format-json
-hatch run generate
+uv run --locked tools/format_json.py
+uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
-hatch run check
-hatch run docs:build
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
-1. `format-json` formats the source JSON managed by the repository.
-2. `generate` builds the three distributions and product list.
+1. `format_json.py` formats the source JSON managed by the repository.
+2. `zproduct-generate` builds the three distributions and product list.
 3. `git diff` confirms that the generated files contain only the intended changes.
-4. `check` validates the code, source JSON, licenses, tests, and repository-wide consistency.
-5. `docs:build` builds the Japanese and English documentation.
+4. `check.py` validates the code, source JSON, licenses, tests, and repository-wide consistency.
+5. `docs.py` builds the Japanese and English documentation.
 
 Generation validates all inputs first and writes the three distributions and product list to temporary files before replacing their existing copies.
 If a normal error or interruption occurs, generation restores every file that it already replaced.
-If the operating system or process terminates before restoration can run, rerun `hatch run generate` to bring the generated files back into sync.
+If the operating system or process terminates before restoration can run, rerun `uv run --locked zproduct-generate` to bring the generated files back into sync.
 
 ### If a command fails
 
-`hatch run check` runs several checks in sequence and stops at the first failure.
+`uv run --locked tools/check.py` runs several checks in sequence and stops at the first failure.
 Checks listed after that failure have not run.
-Fix the reported problem, then rerun the complete `check` command.
+Fix the reported problem, then rerun the complete `check.py` script.
 
 | Stopped command | Check first |
 | --- | --- |
-| `format-json` or `generate` | The source JSON, JSON Schema, or configuration named in the error. Do not edit generated files directly. |
-| `check` | The first reported failure. If you use an individual command for diagnosis, rerun the complete `check` after the fix. |
-| `docs:build` | Changed Markdown, links, and Zensical configuration. Check both the Japanese and English editions. |
+| `format_json.py` or `zproduct-generate` | The source JSON, JSON Schema, or configuration named in the error. Do not edit generated files directly. |
+| `check.py` | The first reported failure. If you use an individual command for diagnosis, rerun the complete `check.py` after the fix. |
+| `docs.py` | Changed Markdown, links, and Zensical configuration. Check both the Japanese and English editions. |
 
 After making all fixes, repeat the five commands in the [basic change workflow](#workflow) from the beginning.
 
 ## Command reference
 
-Run `hatch run check` for a normal change.
+Run `uv run --locked tools/check.py` for a normal change.
 To rerun only a failed check during diagnosis, use the corresponding individual command.
 
 | Command | Purpose |
 | --- | --- |
-| `hatch run format-json` | Format source JSON under `config/`, `data/`, `research/`, `schemas/`, and `tools/` |
-| `hatch run check-json-format` | Check source JSON formatting without changing files |
-| `hatch run generate` | Generate Lens Full, Lens Light, Mount adapter Full, and `PRODUCTS.md` |
-| `hatch run validate` | Validate the JSON Schemas themselves, file placement, IDs, registry references, cross-file relationships, and other repository-wide rules |
-| `hatch run lint` | Check Python lint and formatting |
-| `hatch run typecheck` | Run mypy type checking on Python code |
-| `hatch run test` | Run the pytest test suite |
-| `hatch run check` | Run JSON formatting, license, Python, test, and repository validation checks |
-| `hatch run review` | Start the local server used by `Z Product Compare` |
-| `hatch run clean` | Remove generated files, build output, and caches |
-| `hatch run docs:serve` | Build both editions and start a local server |
-| `hatch run docs:serve-ja` | Start a live-reload server for the Japanese edition |
-| `hatch run docs:serve-en` | Start a live-reload server for the English edition |
-| `hatch run docs:build` | Build both editions for publication |
+| `uv run --locked tools/format_json.py` | Format source JSON under `config/`, `data/`, `research/`, `schemas/`, and `tools/` |
+| `uv run --locked tools/format_json.py --check` | Check source JSON formatting without changing files |
+| `uv run --locked zproduct-generate` | Generate Lens Full, Lens Light, Mount adapter Full, and `PRODUCTS.md` |
+| `uv run --locked zproduct-validate` | Validate the JSON Schemas themselves, file placement, IDs, registry references, cross-file relationships, and other repository-wide rules |
+| `uv run --locked ruff check .` | Lint the Python code |
+| `uv run --locked ruff format --check .` | Check Python formatting |
+| `uv run --locked mypy` | Run mypy type checking on Python code |
+| `uv run --locked pytest` | Run the pytest test suite |
+| `uv run --locked tools/check.py` | Run JSON formatting, license, Python, test, and repository validation checks |
+| `uv run --locked zproduct-review` | Start the local server used by `Z Product Compare` |
+| `uv run --locked tools/clean.py` | Remove generated files, build output, and caches |
+| `uv run --locked tools/docs.py --serve` | Build both editions and start a local server |
+| `uv run --locked zensical serve --config-file zensical.ja.toml` | Start a live-reload server for the Japanese edition |
+| `uv run --locked zensical serve --config-file zensical.en.toml` | Start a live-reload server for the English edition |
+| `uv run --locked tools/docs.py` | Build both editions for publication |
 
 The repository JSON loader rejects duplicate object keys and the non-finite values `NaN`, `Infinity`, and `-Infinity`.
 This check applies to research results, configuration, and JSON Schemas as well as canonical records.
@@ -114,7 +124,7 @@ This check applies to research results, configuration, and JSON Schemas as well 
 To preview the Japanese and English editions together, run:
 
 ```bash
-hatch run docs:serve
+uv run --locked tools/docs.py --serve
 ```
 
 This command builds both editions, placing English at `/` and Japanese at `/ja/`.
@@ -125,8 +135,8 @@ The local server starts at `http://127.0.0.1:8766/`.
 For live reload while editing, start the Zensical development server for the target language.
 
 ```bash
-hatch run docs:serve-ja
-hatch run docs:serve-en
+uv run --locked zensical serve --config-file zensical.ja.toml
+uv run --locked zensical serve --config-file zensical.en.toml
 ```
 
 Both development servers also start at `http://127.0.0.1:8766/`.
@@ -134,10 +144,10 @@ Both development servers also start at `http://127.0.0.1:8766/`.
 Build the publication version with:
 
 ```bash
-hatch run docs:build
+uv run --locked tools/docs.py
 ```
 
-`docs:build` uses the same settings as the publication workflow, treats warnings as errors, builds both editions, and writes the result to `site/`.
+`docs.py` uses the same settings as the publication workflow, treats warnings as errors, builds both editions, and writes the result to `site/`.
 
 ## Change documentation { #documentation-maintenance }
 
@@ -149,14 +159,14 @@ Update paired documents in the same pull request.
 | `README.md` and `README.ja.md`; `CONTRIBUTING.md` and `CONTRIBUTING.ja.md` | Edit English first, then update Japanese |
 
 A person must confirm that the explanations, procedures, code examples, and links match in both languages.
-`docs:build` can detect structural and link problems, but it does not confirm that the two editions have the same meaning.
+`docs.py` can detect structural and link problems, but it does not confirm that the two editions have the same meaning.
 
 In bilingual notices such as `LICENSING.md` and directory `LICENSE` files, put each English heading and paragraph before its Japanese counterpart.
 Schemas, JSON keys, and data narratives are English-first.
 
 ## Compare evidence sources and data { #z-product-compare }
 
-Start the local server for `Z Product Compare` with `hatch run review`.
+Start the local server for `Z Product Compare` with `uv run --locked zproduct-review`.
 The repository includes an extension for Chrome and Edge.
 It displays recorded data in a side panel while you keep an evidence source open in the browser.
 The panel lets you switch between research results and canonical records and also shows repository validation results.
@@ -171,14 +181,14 @@ It supports the datasets for lenses and related optical products and for mount a
 Run this command from the repository root:
 
 ```bash
-hatch run review
+uv run --locked zproduct-review
 ```
 
 The local server starts on `127.0.0.1:8765` and reads repository data.
 It does not change data or open a browser automatically.
 Keep the terminal running while you work.
 The displayed content is a snapshot from server startup.
-If you change repository files after starting the server, stop it, rerun `hatch run review`, and reconnect from the side panel.
+If you change repository files after starting the server, stop it, rerun `uv run --locked zproduct-review`, and reconnect from the side panel.
 
 ### Add the extension to Chrome or Edge
 
@@ -231,11 +241,11 @@ In data search, press Enter to move to the next result.
 To open the standalone screen in a browser, run:
 
 ```bash
-hatch run review --open
+uv run --locked zproduct-review --open
 ```
 
 In the standalone screen, copy an evidence-source URL and open it in another tab.
-You can change the server port with a command such as `hatch run review --port 9000`.
+You can change the server port with a command such as `uv run --locked zproduct-review --port 9000`.
 The extension connects to the default port `8765`.
 If you use another port, use the standalone screen instead of the extension.
 
@@ -244,29 +254,25 @@ If you use another port, use the standalone screen instead of the extension.
 To remove and rebuild generated files and documentation output, run these commands in order:
 
 ```bash
-hatch run clean
-hatch run generate
-hatch run docs:build
+uv run --locked tools/clean.py
+uv run --locked zproduct-generate
+uv run --locked tools/docs.py
 ```
 
-`clean` removes `dist/`, `PRODUCTS.md`, `site/`, `build/`, and tool caches.
+`clean.py` removes `dist/`, `PRODUCTS.md`, `site/`, `build/`, and tool caches.
 It preserves research results, canonical records, registries, JSON Schemas, and configuration.
-Immediately after `clean`, Git shows `dist/` and `PRODUCTS.md` as deleted.
-`generate` restores them from the same inputs.
+Immediately after `clean.py`, Git shows `dist/` and `PRODUCTS.md` as deleted.
+`zproduct-generate` restores them from the same inputs.
 
-To recreate the Hatch environments and their dependencies as well, run:
+`clean.py` leaves `.venv` intact.
+To reinstall the dependencies, run the following command.
 
 ```bash
-hatch run clean
-hatch env prune
-hatch run generate
-hatch run docs:build
+uv sync --locked --reinstall
 ```
 
-`hatch env prune` removes this project's Hatch environments.
-Run `clean` before `env prune`.
-If you run `hatch env prune` first, the following `hatch run clean` recreates the `default` environment.
-The next `hatch run` command recreates each required environment automatically.
+To build the Python package, use `uv build --out-dir build/packages`.
+This keeps the package files separate from the public JSON files in `dist/`.
 
 ## Generation and release constraints {#generation-and-release}
 

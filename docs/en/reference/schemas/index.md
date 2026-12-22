@@ -52,7 +52,7 @@ If an individual table specifies a narrower range, that constraint takes precede
 
 Each reference page explains the corresponding JSON Schema in prose and tables.
 Consult the JSON Schema file for the exact types, required fields, permitted values, and conditional constraints.
-When modifying repository source files, use `hatch run validate` to check rules that JSON Schema alone cannot express.
+When modifying repository source files, use `uv run --locked zproduct-validate` to check rules that JSON Schema alone cannot express.
 Repository validation covers each schema's Draft 2020-12 validity, `$id` and `$ref` values, file names and locations, ID and registry references, and relationships between files.
 
 ## Published URLs and versions {#published-schema-urls}

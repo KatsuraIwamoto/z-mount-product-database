@@ -115,7 +115,7 @@ JSONの編集は不要です。
 
 *Z Product Compareの画面例。実際の利用時は、左側に対応する公式製品ページが表示されます。*
 
-`Z Product Compare`を使用するには、`hatch run review`でローカルサーバーを起動します。
+`Z Product Compare`を使用するには、`uv run --locked zproduct-review`でローカルサーバーを起動します。
 拡張機能の追加方法と操作方法は、[Z Product Compareの使い方](https://katsuraiwamoto.github.io/z-mount-product-database/ja/development/#z-product-compare)を参照してください。
 
 ## ライセンス

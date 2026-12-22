@@ -16,7 +16,7 @@
 
 JSON SchemaはLight版で許可する構造を検証します。
 生成処理は、Full版と同じ入力からLight版を作ります。
-Full版との値、製品数、順序の対応は、`hatch run validate`でも検証します。
+Full版との値、製品数、順序の対応は、`uv run --locked zproduct-validate`でも検証します。
 
 ## ルートフィールド
 

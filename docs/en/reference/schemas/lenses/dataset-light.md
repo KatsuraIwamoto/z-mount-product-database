@@ -16,7 +16,7 @@ The distribution metadata at the root uses the same structure as Lens Full, and 
 
 JSON Schema validates the structures permitted in Lens Light.
 The generation process creates Lens Light from the same input as Lens Full.
-`hatch run validate` also checks that values, product count, and product order correspond to Lens Full.
+`uv run --locked zproduct-validate` also checks that values, product count, and product order correspond to Lens Full.
 
 ## Root fields
 

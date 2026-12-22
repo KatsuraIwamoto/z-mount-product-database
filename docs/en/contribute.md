@@ -70,7 +70,7 @@ Distribution data and the product list are generated, so do not edit them direct
 !!! warning "Do not edit generated files"
 
     The distribution data under `dist/` and `PRODUCTS.md` are generated.
-    Update the required source files, then run `hatch run generate`.
+    Update the required source files, then run `uv run --locked zproduct-generate`.
 
 !!! tip "Use Z Product Compare for research"
 
@@ -104,17 +104,17 @@ The published `dataVersion` is the release date in Asia/Tokyo.
 
 ## Validate changes
 
-Python 3.14 or later and Hatch are required.
+Use uv 0.14.0 or later. It sets up Python 3.15 and the locked dependencies.
 See [Development and validation](development.md) for environment setup.
 
 Run JSON formatting, distribution generation, repository validation, and the documentation build in this order:
 
 ```bash
-hatch run format-json
-hatch run generate
+uv run --locked tools/format_json.py
+uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
-hatch run check
-hatch run docs:build
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
 After generation, confirm that the generated files contain only the intended changes.

@@ -15,7 +15,7 @@ It uses the same top-level block names as the Full dataset and retains only the 
 
 Light does not add values of its own or calculate new ranges or representative values.
 The JSON Schema validates the structures permitted in Light.
-`hatch run validate` also checks the relationship to Full.
+`uv run --locked zproduct-validate` also checks the relationship to Full.
 
 !!! warning "Light is generated"
 
