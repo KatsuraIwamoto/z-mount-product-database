@@ -62,15 +62,17 @@ merely because they are linked here.
 
 ## Validation and completion
 
-Use Python 3.14 or later and Hatch; the project uses Ruff, strict mypy, and pytest.
+Use uv 0.14.0 or later with the Python version in `.python-version`.
+Keep `uv.lock` in Git and use `--locked` for normal work. Run `uv lock` when
+changing dependencies and review the lockfile diff. The project uses Ruff, strict mypy, and pytest.
 Before declaring work complete, run the following commands in order and review the
 generated diff. See [Development and validation](docs/en/development.md#workflow)
 for the full workflow.
 
 ```bash
-hatch run generate
-hatch run check
-hatch run docs:build
+uv run --locked zproduct-generate
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
 Complete the requested work through these checks, resolve failures caused by the

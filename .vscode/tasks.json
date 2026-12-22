@@ -2,12 +2,13 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Hatch: Check",
+      "label": "uv: Check",
       "type": "process",
-      "command": "hatch",
+      "command": "uv",
       "args": [
         "run",
-        "check"
+        "--locked",
+        "tools/check.py"
       ],
       "group": {
         "kind": "build",
@@ -16,32 +17,35 @@
       "problemMatcher": []
     },
     {
-      "label": "Hatch: Generate",
+      "label": "uv: Generate",
       "type": "process",
-      "command": "hatch",
+      "command": "uv",
       "args": [
         "run",
-        "generate"
+        "--locked",
+        "zproduct-generate"
       ],
       "problemMatcher": []
     },
     {
-      "label": "Hatch: Clean",
+      "label": "uv: Clean",
       "type": "process",
-      "command": "hatch",
+      "command": "uv",
       "args": [
         "run",
-        "clean"
+        "--locked",
+        "tools/clean.py"
       ],
       "problemMatcher": []
     },
     {
-      "label": "Hatch: Build documentation",
+      "label": "uv: Build documentation",
       "type": "process",
-      "command": "hatch",
+      "command": "uv",
       "args": [
         "run",
-        "docs:build"
+        "--locked",
+        "tools/docs.py"
       ],
       "problemMatcher": []
     }

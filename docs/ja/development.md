@@ -36,9 +36,18 @@
 
 ## 必要な開発環境 { #development-environment }
 
-リポジトリをローカルに取得し、Python 3.14以降とHatchを利用できる状態にしてください。
-このページのコマンドは、リポジトリのルートで実行してください。
-初回の`hatch run`では、Hatchが必要な実行環境を自動的に作成します。
+[uv](https://docs.astral.sh/uv/getting-started/installation/) 0.14.0以降をインストールし、リポジトリのルートで次のコマンドを実行します。
+
+```bash
+uv sync --locked
+```
+
+uvは`.python-version`で指定したPython 3.15を使い、必要に応じてダウンロードします。
+`.venv`に開発用とドキュメント用の依存パッケージをインストールします。
+以降のコマンドもリポジトリのルートで実行します。仮想環境を手動で有効にする必要はありません。
+
+`--locked`を付けると、`uv.lock`がない場合や`pyproject.toml`の変更を反映する必要がある場合に処理が止まります。
+依存関係を変更したときは`uv lock`を実行し、`uv.lock`の差分を確認して同じPull Requestに含めます。
 
 ## 変更の基本手順 { #workflow }
 
@@ -48,63 +57,64 @@
 !!! warning "生成ファイルは直接編集しません"
 
     `dist/`にある三つの配布データと`PRODUCTS.md`は、収録製品データなどから自動生成されます。
-    対応するソースファイルを修正してから、`hatch run generate`で更新してください。
+    対応するソースファイルを修正してから、`uv run --locked zproduct-generate`で更新してください。
 
 変更後は、次の順序で整形からビルドまでを実行します。
 
 ```bash
-hatch run format-json
-hatch run generate
+uv run --locked tools/format_json.py
+uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
-hatch run check
-hatch run docs:build
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
-1. `format-json`で、リポジトリが管理するソースJSONを整形します。
-2. `generate`で、三つの配布データと製品一覧を生成します。
+1. `format_json.py`で、リポジトリが管理するソースJSONを整形します。
+2. `zproduct-generate`で、三つの配布データと製品一覧を生成します。
 3. `git diff`で、生成ファイルに意図した変更だけが含まれることを確認します。
-4. `check`で、コード、ソースJSON、ライセンス、テスト、リポジトリ全体の整合性を検証します。
-5. `docs:build`で、日本語版と英語版のドキュメントをビルドします。
+4. `check.py`で、コード、ソースJSON、ライセンス、テスト、リポジトリ全体の整合性を検証します。
+5. `docs.py`で、日本語版と英語版のドキュメントをビルドします。
 
 生成処理は入力を先に検証し、三つの配布データと製品一覧を一時ファイルへ書き出してから置き換えます。
 通常のエラーや割り込みが発生した場合は、それまでに置き換えたファイルを元の内容へ戻します。
-OSやプロセスが強制終了して復元処理を実行できなかった場合は、`hatch run generate`を再実行して生成ファイルを揃えてください。
+OSやプロセスが強制終了して復元処理を実行できなかった場合は、`uv run --locked zproduct-generate`を再実行して生成ファイルを揃えてください。
 
 ### 失敗した場合
 
-`hatch run check`は複数の検証を順に実行し、最初の失敗で停止します。
+`uv run --locked tools/check.py`は複数の検証を順に実行し、最初の失敗で停止します。
 エラーが出た箇所以降の検証は実行されません。
-失敗箇所を修正した後に`check`全体を再実行してください。
+失敗箇所を修正した後に`check.py`全体を再実行してください。
 
 | 停止した処理 | 最初に確認する箇所 |
 | --- | --- |
-| `format-json`または`generate` | エラーに示されたソースJSON、JSON Schema、設定。生成ファイルは直接修正しません。 |
-| `check` | 最初に表示された失敗。個別コマンドで確認した場合も、修正後は`check`全体を再実行します。 |
-| `docs:build` | 変更したMarkdown、リンク、Zensical設定。日本語版と英語版の両方を確認します。 |
+| `format_json.py`または`zproduct-generate` | エラーに示されたソースJSON、JSON Schema、設定。生成ファイルは直接修正しません。 |
+| `check.py` | 最初に表示された失敗。個別コマンドで確認した場合も、修正後は`check.py`全体を再実行します。 |
+| `docs.py` | 変更したMarkdown、リンク、Zensical設定。日本語版と英語版の両方を確認します。 |
 
 すべての修正後に、[変更の基本手順](#workflow)の五つの操作を先頭から実行します。
 
 ## コマンド一覧
 
-通常の変更では`hatch run check`を実行します。
+通常の変更では`uv run --locked tools/check.py`を実行します。
 失敗した検証だけを再実行したい場合は、対応する個別コマンドを使えます。
 
 | コマンド | 役割 |
 | --- | --- |
-| `hatch run format-json` | `config/`、`data/`、`research/`、`schemas/`、`tools/`のソースJSONを整形する |
-| `hatch run check-json-format` | ソースJSONの書式を変更せずに検査する |
-| `hatch run generate` | レンズFull版、レンズLight版、マウントアダプターFull版、`PRODUCTS.md`を生成する |
-| `hatch run validate` | JSON Schema自体、ファイル配置、ID、レジストリ参照、ファイル間の対応などをリポジトリ全体で検証する |
-| `hatch run lint` | Pythonコードのlintと書式を検査する |
-| `hatch run typecheck` | Pythonコードをmypyで型検査する |
-| `hatch run test` | pytestのテストを実行する |
-| `hatch run check` | JSON書式、ライセンス、Pythonコード、テスト、リポジトリ検証をまとめて実行する |
-| `hatch run review` | `Z Product Compare`が使うローカルサーバーを起動する |
-| `hatch run clean` | 生成ファイル、ビルド結果、キャッシュを削除する |
-| `hatch run docs:serve` | 日本語版と英語版をまとめてビルドし、ローカルサーバーを起動する |
-| `hatch run docs:serve-ja` | 日本語版を自動更新するローカルサーバーを起動する |
-| `hatch run docs:serve-en` | 英語版を自動更新するローカルサーバーを起動する |
-| `hatch run docs:build` | 日本語版と英語版の公開用サイトをビルドする |
+| `uv run --locked tools/format_json.py` | `config/`、`data/`、`research/`、`schemas/`、`tools/`のソースJSONを整形する |
+| `uv run --locked tools/format_json.py --check` | ソースJSONの書式を変更せずに検査する |
+| `uv run --locked zproduct-generate` | レンズFull版、レンズLight版、マウントアダプターFull版、`PRODUCTS.md`を生成する |
+| `uv run --locked zproduct-validate` | JSON Schema自体、ファイル配置、ID、レジストリ参照、ファイル間の対応などをリポジトリ全体で検証する |
+| `uv run --locked ruff check .` | Pythonコードの静的解析を行う |
+| `uv run --locked ruff format --check .` | Pythonコードの書式を検査する |
+| `uv run --locked mypy` | Pythonコードをmypyで型検査する |
+| `uv run --locked pytest` | pytestのテストを実行する |
+| `uv run --locked tools/check.py` | JSON書式、ライセンス、Pythonコード、テスト、リポジトリ検証をまとめて実行する |
+| `uv run --locked zproduct-review` | `Z Product Compare`が使うローカルサーバーを起動する |
+| `uv run --locked tools/clean.py` | 生成ファイル、ビルド結果、キャッシュを削除する |
+| `uv run --locked tools/docs.py --serve` | 日本語版と英語版をまとめてビルドし、ローカルサーバーを起動する |
+| `uv run --locked zensical serve --config-file zensical.ja.toml` | 日本語版を自動更新するローカルサーバーを起動する |
+| `uv run --locked zensical serve --config-file zensical.en.toml` | 英語版を自動更新するローカルサーバーを起動する |
+| `uv run --locked tools/docs.py` | 日本語版と英語版の公開用サイトをビルドする |
 
 リポジトリのJSON読込処理は、重複したオブジェクトキーと`NaN`、`Infinity`、`-Infinity`を拒否します。
 この検査は、収録製品データだけでなく、調査結果、設定、JSON Schemaにも適用されます。
@@ -114,7 +124,7 @@ OSやプロセスが強制終了して復元処理を実行できなかった場
 日本語版と英語版をまとめて確認する場合は、次のコマンドを実行します。
 
 ```bash
-hatch run docs:serve
+uv run --locked tools/docs.py --serve
 ```
 
 このコマンドは両言語のドキュメントをビルドし、英語版を`/`、日本語版を`/ja/`に配置します。
@@ -125,8 +135,8 @@ hatch run docs:serve
 編集中のページを自動更新する場合は、対象言語のZensical開発サーバーを起動します。
 
 ```bash
-hatch run docs:serve-ja
-hatch run docs:serve-en
+uv run --locked zensical serve --config-file zensical.ja.toml
+uv run --locked zensical serve --config-file zensical.en.toml
 ```
 
 どちらの開発サーバーも`http://127.0.0.1:8766/`で起動します。
@@ -134,10 +144,10 @@ hatch run docs:serve-en
 公開用のビルドは、次のコマンドで確認します。
 
 ```bash
-hatch run docs:build
+uv run --locked tools/docs.py
 ```
 
-`docs:build`は、警告がある場合も失敗する公開環境と同じ設定で日本語版と英語版をビルドし、結果を`site/`に出力します。
+`docs.py`は、警告がある場合も失敗する公開環境と同じ設定で日本語版と英語版をビルドし、結果を`site/`に出力します。
 
 ## ドキュメントを変更する { #documentation-maintenance }
 
@@ -149,14 +159,14 @@ hatch run docs:build
 | `README.md`と`README.ja.md`、`CONTRIBUTING.md`と`CONTRIBUTING.ja.md` | 英語版を先に修正し、日本語版を更新する |
 
 両言語の説明内容、手順、コード例、リンクが一致していることを人が確認します。
-`docs:build`はページ構成やリンクの問題を検出できますが、日英の内容が一致していることまでは検証しません。
+`docs.py`はページ構成やリンクの問題を検出できますが、日英の内容が一致していることまでは検証しません。
 
 `LICENSING.md`やディレクトリ内の`LICENSE`など、日英併記の通知では各英語見出し・段落を対応する日本語の前に置きます。
 スキーマ、JSONキー、データ内の説明文は英語を基本とします。
 
 ## 情報源とデータを比較する { #z-product-compare }
 
-`Z Product Compare`は、`hatch run review`でローカルサーバーを起動して使用します。
+`Z Product Compare`は、`uv run --locked zproduct-review`でローカルサーバーを起動して使用します。
 リポジトリには、ChromeおよびEdge向けの拡張機能が含まれています。
 情報源をブラウザで開いたまま、記録済みのデータをサイドパネルに表示できます。
 サイドパネルでは、調査結果データと収録製品データを切り替え、リポジトリ検証の結果も確認できます。
@@ -171,14 +181,14 @@ hatch run docs:build
 リポジトリのルートで次のコマンドを実行します。
 
 ```bash
-hatch run review
+uv run --locked zproduct-review
 ```
 
 ローカルサーバーは`127.0.0.1:8765`で起動し、リポジトリ内のデータを読み取ります。
 データは変更せず、ブラウザも自動では開きません。
 調査中は、コマンドを実行したターミナルを開いたままにします。
 表示内容はサーバー起動時のスナップショットです。
-起動後にリポジトリ内のファイルを変更した場合は、サーバーを停止して`hatch run review`を再実行し、サイドパネルで再接続します。
+起動後にリポジトリ内のファイルを変更した場合は、サーバーを停止して`uv run --locked zproduct-review`を再実行し、サイドパネルで再接続します。
 
 ### ChromeまたはEdgeに追加する
 
@@ -231,11 +241,11 @@ macOSで`code`が見つからない場合は、VS Codeのコマンドパレッ�
 単独画面をブラウザで開く場合は、次のコマンドを実行します。
 
 ```bash
-hatch run review --open
+uv run --locked zproduct-review --open
 ```
 
 単独画面では、情報源のURLをコピーして別のタブで開きます。
-サーバーのポートは`hatch run review --port 9000`のように変更できます。
+サーバーのポートは`uv run --locked zproduct-review --port 9000`のように変更できます。
 拡張機能は既定ポート`8765`へ接続します。
 別のポートを使う場合は、拡張機能ではなく単独画面を使用してください。
 
@@ -244,29 +254,25 @@ hatch run review --open
 生成ファイルとドキュメントのビルド結果を削除して作り直す場合は、次の順序で実行します。
 
 ```bash
-hatch run clean
-hatch run generate
-hatch run docs:build
+uv run --locked tools/clean.py
+uv run --locked zproduct-generate
+uv run --locked tools/docs.py
 ```
 
-`clean`は`dist/`、`PRODUCTS.md`、`site/`、`build/`、各種キャッシュを削除します。
+`clean.py`は`dist/`、`PRODUCTS.md`、`site/`、`build/`、各種キャッシュを削除します。
 調査結果データ、収録製品データ、レジストリ、JSON Schema、設定は削除しません。
-`clean`の直後は、Git上で`dist/`と`PRODUCTS.md`が削除された状態になります。
-`generate`を実行すると、同じ入力から復元されます。
+`clean.py`の直後は、Git上で`dist/`と`PRODUCTS.md`が削除された状態になります。
+`zproduct-generate`を実行すると、同じ入力から復元されます。
 
-依存関係を含むHatch環境も作り直す場合は、次の順序で実行します。
+`clean.py`は`.venv`を変更しません。
+依存パッケージを再インストールするには、次のコマンドを実行します。
 
 ```bash
-hatch run clean
-hatch env prune
-hatch run generate
-hatch run docs:build
+uv sync --locked --reinstall
 ```
 
-`hatch env prune`は、このプロジェクトのHatch環境を削除します。
-`clean`、`env prune`の順に実行してください。
-先に`hatch env prune`を実行すると、その後の`hatch run clean`が`default`環境を再作成します。
-次の`hatch run`で、必要な環境が自動的に再作成されます。
+Pythonパッケージをビルドする場合は、`uv build --out-dir build/packages`を使います。
+配布用JSONを保存する`dist/`とは別の場所に出力します。
 
 ## 生成処理と公開の制約 {#generation-and-release}
 

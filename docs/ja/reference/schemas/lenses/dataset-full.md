@@ -28,7 +28,7 @@
 !!! info "JSON Schema以外の検証"
 
     `recordCount`は、生成処理が`products`の要素数から設定します。
-    `hatch run validate`では、配布データを再構築した結果と生成ファイルが一致することを確認します。
+    `uv run --locked zproduct-validate`では、配布データを再構築した結果と生成ファイルが一致することを確認します。
     JSON Schemaも、`products[]`内の`$schema`を拒否します。
     `contentHash`は、`referenceData`と`products`を持つオブジェクトをRFC 8785に従って正規化し、そのUTF-8バイト列から計算します。
 

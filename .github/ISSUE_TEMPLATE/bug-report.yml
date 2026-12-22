@@ -43,4 +43,4 @@ body:
     id: environment
     attributes:
       label: Environment / 環境
-      placeholder: OS, Python, Hatch
+      placeholder: OS, Python, uv

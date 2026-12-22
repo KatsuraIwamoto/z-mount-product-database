@@ -72,7 +72,7 @@ GitHub Releasesでの初回正式公開より前は、作業中のIDをレビュ
 
 1. リポジトリをフォークし、そのフォークをローカルへクローンします。
 2. 作業用ブランチを作成します。
-3. Python 3.14以降とHatchを利用できることを確認し、編集前に`hatch run check`と`hatch run docs:build`を実行して、変更前の状態に問題がないことを確認します。
+3. uv 0.14.0以降をインストールし、`uv sync --locked`で環境を準備します。編集前に`uv run --locked tools/check.py`と`uv run --locked tools/docs.py`を実行して、変更前の状態に問題がないことを確認します。
 4. 必要なファイルを編集し、後述の検証を実行して、意図したソースと生成ファイルの差分だけをコミットします。
 5. ブランチをプッシュしてPull Requestを作成し、変更内容、根拠として使った情報源のURL、未解決事項、実行した検証を記載します。
 
@@ -94,17 +94,17 @@ GitHub Releasesでの初回正式公開より前は、作業中のIDをレビュ
 
 ## 変更を検証する
 
-Python 3.14以降とHatchが必要です。
+uv 0.14.0以降を使います。uvがPython 3.15と`uv.lock`に記録された依存パッケージを用意します。
 環境の準備は、[開発と検証](https://katsuraiwamoto.github.io/z-mount-product-database/ja/development/)を参照してください。
 
 次の順序で、JSONの整形、配布データの生成、リポジトリ検証、ドキュメントのビルドを実行します。
 
 ```bash
-hatch run format-json
-hatch run generate
+uv run --locked tools/format_json.py
+uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
-hatch run check
-hatch run docs:build
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
 生成後は、意図した変更が生成ファイルへ反映されていることを確認してください。

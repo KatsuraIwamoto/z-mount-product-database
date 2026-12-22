@@ -232,7 +232,7 @@ JAN、EAN、UPC、バーコード、SKU、商品番号、カタログ番号、�
 
 群数と枚数の少なくとも一方には数値が必要です。
 片方だけが公式に公表されている場合は、もう片方に`null`を記録できます。
-両方が数値の場合は、`hatch run validate`が群数が枚数以下であることを確認します。
+両方が数値の場合は、`uv run --locked zproduct-validate`が群数が枚数以下であることを確認します。
 
 ### `specialElement`
 
@@ -381,7 +381,7 @@ JAN、EAN、UPC、バーコード、SKU、商品番号、カタログ番号、�
 
 ## リポジトリ検証
 
-`hatch run validate`では、範囲の下限が上限を超えていないことも確認します。
+`uv run --locked zproduct-validate`では、範囲の下限が上限を超えていないことも確認します。
 対象には、焦点距離、撮影倍率などの`minimum`と`maximum`が含まれます。
 光学構成では、`groups`が`elements`を超えていないことも確認します。
 

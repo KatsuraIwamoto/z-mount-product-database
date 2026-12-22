@@ -28,7 +28,7 @@ All fields below are required.
 !!! info "Validation beyond JSON Schema"
 
     The generation process sets `recordCount` from the number of elements in `adapters`.
-    `hatch run validate` verifies that the generated file matches the result of rebuilding the distribution data.
+    `uv run --locked zproduct-validate` verifies that the generated file matches the result of rebuilding the distribution data.
     The JSON Schema also rejects `$schema` within an individual `adapters[]` entry.
     `contentHash` is calculated from the UTF-8 bytes of an object containing `referenceData` and `adapters` after RFC 8785 canonicalization.
     The generation process sorts `adapters` in ascending lexicographic order by each element's `id` string.

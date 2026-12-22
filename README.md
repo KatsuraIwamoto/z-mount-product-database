@@ -115,7 +115,7 @@ The same panel also shows the current repository validation results.
 
 *Example of Z Product Compare. During use, the corresponding official product page appears on the left.*
 
-Run `hatch run review` to start the local server used by `Z Product Compare`.
+Run `uv run --locked zproduct-review` to start the local server used by `Z Product Compare`.
 See [Using Z Product Compare](https://katsuraiwamoto.github.io/z-mount-product-database/development/#z-product-compare) for installation and operating instructions.
 
 ## License

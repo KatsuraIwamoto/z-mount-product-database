@@ -232,7 +232,7 @@ Condition objects combine the following keys.
 
 At least one of the group and element counts must be numeric.
 If only one is officially published, record `null` for the other.
-When both are numeric, `hatch run validate` checks that the group count does not exceed the element count.
+When both are numeric, `uv run --locked zproduct-validate` checks that the group count does not exceed the element count.
 
 ### `specialElement`
 
@@ -381,7 +381,7 @@ When it is `accessory`, `category` and `modelNumberOptions` are also required.
 
 ## Repository validation
 
-`hatch run validate` also checks that the lower bound of a range does not exceed its upper bound.
+`uv run --locked zproduct-validate` also checks that the lower bound of a range does not exceed its upper bound.
 This applies to `minimum` and `maximum` values for focal lengths, reproduction ratios, and similar ranges.
 For optical construction, it also checks that `groups` does not exceed `elements`.
 

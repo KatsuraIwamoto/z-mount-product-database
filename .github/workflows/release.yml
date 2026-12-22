@@ -26,13 +26,15 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14"
+          python-version-file: .python-version
 
-      - name: Install Hatch
-        run: python -m pip install --disable-pip-version-check hatch==1.18.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
 
       - name: Run checks
-        run: hatch run check
+        run: uv run --locked --no-group docs tools/check.py
 
       - name: Verify release tag
         env:

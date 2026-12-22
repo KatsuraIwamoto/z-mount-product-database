@@ -28,7 +28,7 @@ All of the following fields are required.
 !!! info "Validation outside JSON Schema"
 
     The generation process sets `recordCount` from the number of entries in `products`.
-    `hatch run validate` confirms that the generated file matches the result of rebuilding the distribution.
+    `uv run --locked zproduct-validate` confirms that the generated file matches the result of rebuilding the distribution.
     The JSON Schema also rejects `$schema` within an individual `products[]` entry.
     `contentHash` is calculated from the UTF-8 bytes of an object containing `referenceData` and `products` after RFC 8785 canonicalization.
 

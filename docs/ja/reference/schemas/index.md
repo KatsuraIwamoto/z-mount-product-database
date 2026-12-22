@@ -52,7 +52,7 @@ JSON Schema一式には一つのスキーマバージョンを使い、配布デ
 
 リファレンスの各ページは、JSON Schemaの内容を本文と表で説明した資料です。
 正確な型、必須項目、許可される値、条件付き制約はJSON Schemaファイルで確認してください。
-リポジトリ内のソースを変更した場合、JSON Schemaだけでは表せない規則は`hatch run validate`で検証します。
+リポジトリ内のソースを変更した場合、JSON Schemaだけでは表せない規則は`uv run --locked zproduct-validate`で検証します。
 リポジトリ検証の対象には、JSON Schema自体のDraft 2020-12適合性、`$id`と`$ref`、ファイル名と配置、IDとレジストリの参照、ファイル間の対応が含まれます。
 
 ## 公開URLとバージョン {#published-schema-urls}

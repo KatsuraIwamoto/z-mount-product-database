@@ -15,7 +15,7 @@ Full版と同じトップレベルのブロック名を使い、既存のWeb表�
 
 Light版だけの値は追加せず、範囲や代表値も新たに計算しません。
 JSON Schemaは、Light版で許可する構造を検証します。
-Full版との対応は、`hatch run validate`でも検証します。
+Full版との対応は、`uv run --locked zproduct-validate`でも検証します。
 
 !!! warning "Light版は生成ファイルです"
 

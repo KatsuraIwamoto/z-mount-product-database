@@ -28,8 +28,13 @@ def clean(root: Path = ROOT) -> list[Path]:
     removed: list[Path] = []
 
     targets = [root / name for name in PATHS]
-    targets.extend(path for path in root.rglob("__pycache__") if path.is_dir())
-    targets.extend(path for suffix in ("*.pyc", "*.pyo") for path in root.rglob(suffix))
+    for directory, subdirs, files in root.walk():
+        # uv keeps installed packages and their bytecode inside the repository.
+        subdirs[:] = [name for name in subdirs if name not in {".venv", ".git"}]
+        if "__pycache__" in subdirs:
+            subdirs.remove("__pycache__")
+            targets.append(directory / "__pycache__")
+        targets.extend(directory / name for name in files if name.endswith((".pyc", ".pyo")))
 
     for target in sorted(set(targets), key=lambda path: len(path.parts), reverse=True):
         resolved = target.resolve()

@@ -72,7 +72,7 @@ The [development and validation guide](https://katsuraiwamoto.github.io/z-mount-
 
 1. Fork the repository and clone your fork.
 2. Create a working branch.
-3. Confirm that Python 3.14 or later and Hatch are available. Before editing, run `hatch run check` and `hatch run docs:build` to verify a clean baseline.
+3. Install uv 0.14.0 or later and run `uv sync --locked`. Before editing, run `uv run --locked tools/check.py` and `uv run --locked tools/docs.py` to verify a clean baseline.
 4. Edit the required files, run the checks below, and commit only the intended source and generated changes.
 5. Push the branch and open a pull request. Describe the changes, provide the source URLs used as evidence, list unresolved questions, and state which checks you ran.
 
@@ -94,17 +94,17 @@ The [research results guide](https://katsuraiwamoto.github.io/z-mount-product-da
 
 ## Validating changes
 
-Python 3.14 or later and Hatch are required.
+Use uv 0.14.0 or later. It sets up Python 3.15 and the locked dependencies.
 See [Development and validation](https://katsuraiwamoto.github.io/z-mount-product-database/development/) to prepare the environment.
 
 Run JSON formatting, distribution generation, repository checks, and the documentation build in this order:
 
 ```bash
-hatch run format-json
-hatch run generate
+uv run --locked tools/format_json.py
+uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
-hatch run check
-hatch run docs:build
+uv run --locked tools/check.py
+uv run --locked tools/docs.py
 ```
 
 After generation, confirm that the intended changes appear in the generated files.
