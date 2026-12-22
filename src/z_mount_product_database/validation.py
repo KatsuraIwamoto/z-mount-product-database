@@ -151,7 +151,8 @@ ADAPTER_RESEARCH_COVERAGE_PATHS = (
 )
 # Editorial eligibility and source priority are defined in docs/ja/research.md.
 MAJOR_RETAILER_HOSTS = frozenset({"bhphotovideo.com", "www.bhphotovideo.com"})
-AUTHORIZED_RETAILER_IMAGE_COVERAGE_PATHS = frozenset(
+MAJOR_RETAILER_IMAGE_HOSTS = MAJOR_RETAILER_HOSTS | {"static.bhphoto.com"}
+RETAILER_IMAGE_COVERAGE_PATHS = frozenset(
     {
         "accessories",
         "controls",
@@ -984,7 +985,7 @@ def _research_diagnostics(
 
 
 def _research_source_metadata_diagnostics(root: Path) -> list[Diagnostic]:
-    """Report conflicting source types and brand-specific publisher roles for a shared URL.
+    """Report retired source classifications and conflicting metadata for a shared URL.
 
     Args:
         root: Repository root containing both research datasets.
@@ -1016,6 +1017,14 @@ def _research_source_metadata_diagnostics(root: Path) -> list[Diagnostic]:
             ):
                 continue
             source_path = f"{display_path}/sources/{index}"
+            # The published 1.0.0 schemas still allow this value, even for decision-only sources.
+            if relationship == "authorized-retailer":
+                diagnostics.append(
+                    Diagnostic(
+                        f"{source_path}/publisherRelationship",
+                        "use 'retailer' for retail sources",
+                    )
+                )
             sources_by_url.setdefault(url, []).append(
                 (path.parent.name, relationship, source_type, source_path)
             )
@@ -1066,6 +1075,14 @@ def _contains_canonical_fact(value: Any) -> bool:
 
 
 def _accepted_checked_paths(source: Any) -> set[str]:
+    """Identify the fields a source can support under the repository's evidence rules.
+
+    Args:
+        source: A research source, which may not have passed schema validation.
+
+    Returns:
+        Eligible entries from `checked`, or an empty set when none qualify.
+    """
     if not isinstance(source, dict):
         return set()
     checked = source.get("checked")
@@ -1073,22 +1090,23 @@ def _accepted_checked_paths(source: Any) -> set[str]:
         return set()
     paths = {field_path for field_path in checked if isinstance(field_path, str)}
     relationship = source.get("publisherRelationship")
-    if relationship in {"manufacturer-or-brand", "authorized-distributor"}:
+    if relationship in ("manufacturer-or-brand", "authorized-distributor"):
         return paths
     if relationship == "crowdfunding-platform":
         return paths - {"officialProductPages"}
     url = source.get("url")
-    is_major_retailer = False
-    if relationship == "retailer" and isinstance(url, str):
-        try:
-            is_major_retailer = urlsplit(url).hostname in MAJOR_RETAILER_HOSTS
-        except ValueError:
+    if relationship != "retailer" or not isinstance(url, str):
+        return set()
+    is_image = source.get("sourceType") == "image"
+    allowed_hosts = MAJOR_RETAILER_IMAGE_HOSTS if is_image else MAJOR_RETAILER_HOSTS
+    try:
+        if urlsplit(url).hostname not in allowed_hosts:
             return set()
-    if relationship == "authorized-retailer" or is_major_retailer:
-        if source.get("sourceType") == "image":
-            return paths & AUTHORIZED_RETAILER_IMAGE_COVERAGE_PATHS
-        return paths - {"officialProductPages"}
-    return set()
+    except ValueError:
+        return set()
+    if is_image:
+        return paths & RETAILER_IMAGE_COVERAGE_PATHS
+    return paths - {"officialProductPages"}
 
 
 def _lifecycle_review_diagnostics(
