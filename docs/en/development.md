@@ -96,6 +96,7 @@ After making all fixes, repeat the five commands in the [basic change workflow](
 ## Command reference
 
 Run `uv run --locked tools/check.py` for a normal change.
+`check.py` ignores the `PYTEST_ADDOPTS` environment variable to run the full test suite, including repository validation.
 To rerun only a failed check during diagnosis, use the corresponding individual command.
 
 | Command | Purpose |
@@ -107,7 +108,7 @@ To rerun only a failed check during diagnosis, use the corresponding individual 
 | `uv run --locked ruff check .` | Lint the Python code |
 | `uv run --locked ruff format --check .` | Check Python formatting |
 | `uv run --locked mypy` | Run mypy type checking on Python code |
-| `uv run --locked pytest` | Run the pytest test suite |
+| `uv run --locked pytest` | Run the test suite, which calls `zproduct-validate` once to validate the entire repository |
 | `uv run --locked tools/check.py` | Run JSON formatting, license, Python, test, and repository validation checks |
 | `uv run --locked zproduct-review` | Start the local server used by `Z Product Compare` |
 | `uv run --locked tools/clean.py` | Remove generated files, build output, and caches |

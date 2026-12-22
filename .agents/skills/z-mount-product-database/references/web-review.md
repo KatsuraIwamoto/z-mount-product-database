@@ -41,7 +41,7 @@ the exact product at every major retailer listed in the
 [source rules](../../../../docs/en/research.md#record-sources).
 A failed search or a listing for another mount does not establish a negative fact.
 
-- Use `retailer` for retail sources. In [the validator](../../../../src/z_mount_product_database/validation.py),
+- Use `retailer` for retail sources. In [the validator](../../../../src/z_mount_product_database/validation/research.py),
   check each listing's hostname against `MAJOR_RETAILER_HOSTS` and each image's
   hostname against `MAJOR_RETAILER_IMAGE_HOSTS`.
   Use sources on unlisted retail hosts only as leads.

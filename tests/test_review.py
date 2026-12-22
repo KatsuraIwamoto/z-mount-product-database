@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, cast
 from unittest.mock import MagicMock, patch
 
+from tests.helpers import ROOT, _object
 from z_mount_product_database.repository import (
     JsonObject,
     adapter_record_paths,
@@ -16,35 +17,67 @@ from z_mount_product_database.repository import (
     record_paths,
 )
 from z_mount_product_database.review import build_catalog, main, open_in_vscode
+from z_mount_product_database.validation import Diagnostic
 
-ROOT = Path(__file__).resolve().parents[1]
 AURORA_ID = "sirui-aurora-85mm-f1-4-full-frame-autofocus-lens"
 
 
 def test_review_catalog_contains_every_research_result_and_optional_record() -> None:
-    catalog = build_catalog(ROOT)
+    """Match every catalog entry to its research result and any included record.
+
+    The integration test runs the validator. This test supplies a successful result
+    and checks the catalog against the actual product and research files.
+
+    Raises:
+        RepositoryError: A source file cannot be read or decoded as JSON.
+        ReviewError: A result or record has an unexpected structure.
+        KeyError: A required catalog, registry, or source field is missing.
+        AssertionError: A source is not an object or the catalog differs from its inputs.
+        IndexError: An example lacks an expected source.
+    """
+    with patch("z_mount_product_database.review.validate_repository", return_value=[]) as validate:
+        catalog = build_catalog(ROOT)
+    validate.assert_called_once_with(ROOT)
     products = cast("list[JsonObject]", catalog["products"])
-    lens_research_paths = sorted((ROOT / "research/results/lenses").glob("*/*.json"))
-    adapter_research_paths = sorted((ROOT / "research/results/adapters").glob("*/*.json"))
-    assert len(products) == len(lens_research_paths) + len(adapter_research_paths)
     assert catalog["validation"] == []
+    by_key = {(item["dataset"], item["id"]): item for item in products}
+    assert len(by_key) == len(products)
+
+    expected_keys: set[tuple[str, str]] = set()
     for dataset, record_count in (
         ("lenses", len(record_paths(ROOT))),
         ("adapters", len(adapter_record_paths(ROOT))),
     ):
-        dataset_products = [product for product in products if product["dataset"] == dataset]
-        statuses = Counter(cast("str", product["status"]) for product in dataset_products)
+        statuses: Counter[str] = Counter()
+        for path in sorted((ROOT / "research/results" / dataset).glob("*/*.json")):
+            research = _object(path)
+            key = (dataset, research["id"])
+            expected_keys.add(key)
+            entry = by_key[key]
+            assert entry["researchPath"] == path.relative_to(ROOT).as_posix()
+            assert entry["research"] == research
+            decision = research["decision"]
+            assert entry["status"] == decision["status"]
+            statuses[entry["status"]] += 1
+            if decision["status"] == "included":
+                record_path = (
+                    Path("data/records")
+                    / dataset
+                    / path.parent.name
+                    / f"{decision['recordId']}.json"
+                )
+                assert entry["recordPath"] == record_path.as_posix()
+                assert entry["record"] == _object(ROOT / record_path)
+            else:
+                assert entry["recordPath"] is None
+                assert entry["record"] is None
         assert statuses["included"] == record_count
         assert statuses["needs-review"] > 0
         assert statuses["excluded"] > 0
+    assert set(by_key) == expected_keys
 
-    product = next(item for item in products if item["id"] == AURORA_ID)
-    record_path = ROOT / cast("str", product["recordPath"])
-    research_path = ROOT / cast("str", product["researchPath"])
-    assert product["dataset"] == "lenses"
+    product = by_key["lenses", AURORA_ID]
     assert product["status"] == "included"
-    assert product["record"] == load_json(record_path)
-    assert product["research"] == load_json(research_path)
     sources = cast("list[JsonObject]", product["sources"])
     assert [source["url"] for source in sources] == [
         "https://store.sirui.com/products/sirui-aurora-series-85mm-full-frame-autofocus-lens",
@@ -65,16 +98,14 @@ def test_review_catalog_contains_every_research_result_and_optional_record() -> 
     )
     assert sources[1]["kind"] == "researchSource"
 
-    excluded = next(item for item in products if item["id"] == "7artisans-50mm-f1-4-tilt-shift")
+    excluded = by_key["lenses", "7artisans-50mm-f1-4-tilt-shift"]
     assert excluded["status"] == "excluded"
-    assert excluded["record"] is None
-    assert excluded["recordPath"] is None
     decision = cast("JsonObject", cast("JsonObject", excluded["research"])["decision"])
     assert decision["status"] == "excluded"
     assert isinstance(decision["reason"], str)
     assert len(cast("list[JsonObject]", excluded["sources"])) == 1
 
-    needs_review = next(item for item in products if item["id"] == "caye-135mm-f2-5-iii")
+    needs_review = by_key["lenses", "caye-135mm-f2-5-iii"]
     assert needs_review["status"] == "needs-review"
     needs_review_sources = cast("list[JsonObject]", needs_review["sources"])
     assert [source["url"] for source in needs_review_sources] == [
@@ -82,16 +113,10 @@ def test_review_catalog_contains_every_research_result_and_optional_record() -> 
     ]
     assert needs_review_sources[0]["kind"] == "researchSource"
 
-    adapter = next(
-        item
-        for item in products
-        if item["dataset"] == "adapters" and item["id"] == "mount-adapter-ftz"
-    )
+    adapter = by_key["adapters", "mount-adapter-ftz"]
     assert adapter["status"] == "included"
     assert adapter["recordPath"] == "data/records/adapters/nikon/mount-adapter-ftz.json"
     assert adapter["researchPath"] == "research/results/adapters/nikon/mount-adapter-ftz.json"
-    assert adapter["record"] == load_json(ROOT / cast("str", adapter["recordPath"]))
-    assert adapter["research"] == load_json(ROOT / cast("str", adapter["researchPath"]))
     adapter_sources = cast("list[JsonObject]", adapter["sources"])
     assert adapter_sources[0]["description"] == (
         "manufacturer-or-brand · product-page · fields: identity, identity.alternateNames, "
@@ -101,7 +126,35 @@ def test_review_catalog_contains_every_research_result_and_optional_record() -> 
     )
 
 
+def test_review_catalog_includes_validation_errors(tmp_path: Path) -> None:
+    """Show the file path and reason for each validation error even with an empty catalog.
+
+    Args:
+        tmp_path: Empty repository directory supplied by pytest.
+
+    Raises:
+        OSError: Setup failed and may have left an incomplete registry under tmp_path.
+        RepositoryError: The registry could not be read as JSON.
+        ReviewError: The registry did not contain a JSON object.
+    """
+    registry = tmp_path / "data/product-manufacturer-brand-registry.json"
+    registry.parent.mkdir()
+    registry.write_text('{"manufacturers": [], "brands": []}', encoding="utf-8")
+    errors = [Diagnostic("PRODUCTS.md", "generated file is missing")]
+    with patch("z_mount_product_database.review.validate_repository", return_value=errors):
+        catalog = build_catalog(tmp_path)
+    assert catalog["validation"] == ["PRODUCTS.md: generated file is missing"]
+
+
 def test_review_html_has_the_primary_controls() -> None:
+    """Check the packaged review page for controls, empty-value handling, and load order.
+
+    Raises:
+        OSError: The bundled HTML file cannot be read.
+        UnicodeDecodeError: The file is not valid UTF-8.
+        IndexError: The empty-value helper is missing.
+        ValueError: The catalog assignment or the loaded notification is missing.
+    """
     html = files("z_mount_product_database").joinpath("review.html").read_text(encoding="utf-8")
     for expected in (
         "Z Product Compare",
@@ -147,6 +200,14 @@ def test_review_html_has_the_primary_controls() -> None:
 
 
 def test_browser_extension_uses_the_native_side_panel_without_extra_permissions() -> None:
+    """Check that the extension requests only sidePanel and includes its navigation code.
+
+    Raises:
+        RepositoryError: The manifest cannot be read as JSON.
+        KeyError: A required manifest field is absent.
+        OSError: A side panel resource cannot be read.
+        UnicodeDecodeError: A resource is not valid UTF-8.
+    """
     extension = ROOT / "tools/z-product-compare-extension"
     manifest = cast("JsonObject", load_json(extension / "manifest.json"))
     assert manifest["manifest_version"] == 3
@@ -178,6 +239,10 @@ def test_browser_extension_uses_the_native_side_panel_without_extra_permissions(
 
 
 def test_review_opens_the_standalone_ui_only_when_requested() -> None:
+    """Check that the review command launches a browser only with --open.
+
+    The server and browser are mocked so the test opens no port or browser window.
+    """
     server = MagicMock(server_port=8765)
     patches = (
         patch("z_mount_product_database.review.find_repository_root", return_value=ROOT),
@@ -209,6 +274,10 @@ def test_review_opens_the_standalone_ui_only_when_requested() -> None:
 
 
 def test_open_in_vscode_reuses_the_active_window_and_targets_a_line() -> None:
+    """Check that the VS Code command targets the requested line in the active window.
+
+    The subprocess is mocked so the test leaves the editor unchanged.
+    """
     record = (
         ROOT / "data/records/lenses/sirui/sirui-aurora-85mm-f1-4-full-frame-autofocus-lens.json"
     )
