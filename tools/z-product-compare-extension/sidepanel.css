@@ -1,3 +1,4 @@
+/* Size the review frame and style the connection instructions for light and dark themes. */
 :root {
   color-scheme: light dark;
   font-family: ui-monospace, monospace;

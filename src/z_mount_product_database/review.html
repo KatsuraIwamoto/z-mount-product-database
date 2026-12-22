@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Z Product Compare shows catalog data and asks the side panel to open evidence sources. -->
 <html lang="en" data-theme="system">
 <head>
   <meta charset="utf-8">
@@ -833,9 +834,72 @@
   </dialog>
 
   <script>
+    /**
+     * Bind the review controls and start loading the catalog in the current window.
+     *
+     * @returns {void} Starts initialization without waiting for the catalog request.
+     * @throws {DOMException} If the browser blocks access to saved preferences during setup.
+     */
     (() => {
       "use strict";
 
+      /**
+       * A decoded JSON value, including arrays and objects from the catalog.
+       * @typedef {string|number|boolean|null|object} JsonValue
+       * @typedef {{path: string, value: JsonValue}} ReviewField
+       * @typedef {ReviewField & {row: HTMLTableRowElement}} RenderedField
+       * @typedef {{path: string, value: Object<string, JsonValue>}} ReviewData
+       */
+
+      /**
+       * A source as prepared by the local review server.
+       * @typedef {object} ReviewSource
+       * @property {string} url Absolute evidence URL.
+       * @property {"officialProductPage"|"researchSource"} kind Origin in the product data.
+       * @property {string} description Research details, possibly empty.
+       * @property {string[]|null} pageFamilies Official page families, if available.
+       * @property {string|null} region Region of the official page, if specified.
+       * @property {string|null} language Language of the official page, if specified.
+       */
+
+      /**
+       * A catalog entry identified by its dataset and research result ID.
+       * @typedef {object} ReviewEntry
+       * @property {"lenses"|"adapters"} dataset Product namespace.
+       * @property {string} id Research result ID within that namespace.
+       * @property {string} brand Display name used by the brand selector.
+       * @property {string} productName Name shown in the product selector.
+       * @property {string} reviewedOn Date of the last review.
+       * @property {ResearchResult} research Research result for every decision.
+       * @property {string} researchPath Repository-relative research path.
+       * @property {ReviewSource[]} sources Sources in display order.
+       */
+
+      /**
+       * Only an included product has both a canonical record and a path to that file.
+       * @typedef {ReviewEntry & (
+       *   {status: "included", record: Object<string, JsonValue>, recordPath: string} |
+       *   {status: "needs-review"|"excluded", record: null, recordPath: null}
+       * )} ReviewProduct
+       */
+
+      /**
+       * The decision status determines which details the research result can carry.
+       * @typedef {(
+       *   {status: "included", recordId: string, reason?: never} |
+       *   {status: "excluded", reason: string, recordId?: never} |
+       *   {status: "needs-review", recordId?: never, reason?: never}
+       * )} ResearchDecision
+       */
+
+      /**
+       * Research fields used in the decision summary.
+       * @typedef {object} ResearchResult
+       * @property {ResearchDecision} decision Status and any details required for that status.
+       * @property {string[]} [unresolved] Questions that remain open.
+       */
+
+      /** @type {Object<string, Object<string, string>>} */
       const translations = {
         ja: {
           dataset: "データセット",
@@ -1018,17 +1082,25 @@
       const sidePanelMode = new URL(window.location.href).searchParams.get("sidepanel") === "1";
 
       const elements = Object.fromEntries(
+        // Index the controls by ID so each render updates the same DOM elements.
         [...document.querySelectorAll("[id]")].map((element) => [element.id, element])
       );
       const savedTheme = localStorage.getItem("zproduct-review-theme");
       const savedDataset = localStorage.getItem("zproduct-review-dataset");
       const state = {
+        /** @type {{products: ReviewProduct[], validation: string[]}|null} */
         catalog: null,
+        /** @type {ReviewProduct[]} */
         products: [],
+        /** Entries in the active dataset and scope, across brands. @type {ReviewProduct[]} */
         filteredProducts: [],
+        /** Entries in the selected brand's menu. @type {ReviewProduct[]} */
         visibleProducts: [],
+        /** @type {ReviewProduct|null} */
         product: null,
+        /** @type {RenderedField[]} */
         fields: [],
+        /** Visible matches in the order used by Enter. @type {RenderedField[]} */
         matches: [],
         matchIndex: -1,
         sourceIndex: 0,
@@ -1036,20 +1108,35 @@
         scope: "included",
         dataKind: "record",
         hideEmpty: false,
+        /** @type {"table"|"json"} */
         view: "table",
         theme: ["light", "dark"].includes(savedTheme) ? savedTheme : "system",
         language: localStorage.getItem("zproduct-review-language") || "en"
       };
       let statusTimer;
 
+      /**
+       * Look up a label and substitute the supplied placeholder values.
+       *
+       * @param {string} key Translation key.
+       * @param {Object<string, unknown>} [values={}] Replacements by placeholder name.
+       * @returns {string} The selected translation, its English fallback, or the key itself.
+       */
       const text = (key, values = {}) => {
         let value = translations[state.language]?.[key] || translations.en[key] || key;
+        // Replace the first occurrence of this named placeholder.
         Object.entries(values).forEach(([name, replacement]) => {
           value = value.replace(`{${name}}`, String(replacement));
         });
         return value;
       };
 
+      /**
+       * Translate known server and extension errors for the status area.
+       *
+       * @param {unknown} message Error code or message received from a request.
+       * @returns {string} Localized or original text, or an empty string for null or undefined.
+       */
       const errorText = (message) => {
         if (typeof message !== "string") return String(message ?? "");
         const exact = {
@@ -1075,14 +1162,29 @@
         return message;
       };
 
+      /**
+       * Replace the current status and restart its 2.8-second display interval.
+       *
+       * @param {string} message Text to show in the status area.
+       * @returns {void}
+       */
       const showStatus = (message) => {
         window.clearTimeout(statusTimer);
         elements.statusMessage.textContent = message;
+        // Clear the message unless a later update has canceled this timer.
         statusTimer = window.setTimeout(() => {
           elements.statusMessage.textContent = "";
         }, 2800);
       };
 
+      /**
+       * Try the Clipboard API, falling back to a selected temporary text area.
+       *
+       * @param {string} value Plain text to copy.
+       * @returns {Promise<void>} Resolves after showing the copy status. The fallback ignores
+       *   the copy command's return value. A thrown fallback error rejects the
+       *   promise and may leave the temporary text area in the document.
+       */
       const copyText = async (value) => {
         try {
           await navigator.clipboard.writeText(value);
@@ -1099,48 +1201,102 @@
         showStatus(text("copied"));
       };
 
+      /**
+       * Prepare a field value for the clipboard.
+       *
+       * @param {JsonValue} value Recorded field value.
+       * @returns {string} Unquoted text for strings and compact JSON for other values.
+       */
       const valueText = (value) => typeof value === "string" ? value : JSON.stringify(value);
+      /**
+       * Use the same JSON representation for table cells and search.
+       *
+       * @param {JsonValue} value Recorded field value.
+       * @returns {string} Compact JSON including quotes around strings.
+       */
       const displayValue = (value) => JSON.stringify(value);
+      /**
+       * Choose a table cell style from the recorded value's type.
+       *
+       * @param {JsonValue} value Leaf value or empty container.
+       * @returns {string} The null, string, number, or default keyword CSS class.
+       */
       const valueClass = (value) => {
         if (value === null) return "value-null";
         if (typeof value === "string") return "value-string";
         if (typeof value === "number") return "value-number";
         return "value-keyword";
       };
+      /**
+       * Decide whether the empty-value toggle can hide a field.
+       *
+       * @param {JsonValue} value Field value in the table.
+       * @returns {boolean} True only for null and empty arrays. An empty object stays visible.
+       */
       const isEmptyValue = (value) => (
         value === null || (Array.isArray(value) && !value.length)
       );
 
+      /**
+       * Append leaf values and empty containers in document order.
+       *
+       * @param {JsonValue} value Subtree to expand.
+       * @param {string} path Field path accumulated so far, with zero-based array indices.
+       * @param {ReviewField[]} rows Destination array shared by the recursive calls.
+       * @returns {void}
+       * @throws {RangeError} Excessive nesting can exhaust the stack after appending some rows.
+       */
       const flatten = (value, path, rows) => {
         if (Array.isArray(value)) {
           if (!value.length) rows.push({ path, value });
+          // Preserve each array index in the path even when its row will be hidden.
           value.forEach((item, index) => flatten(item, `${path}[${index}]`, rows));
           return;
         }
         if (value !== null && typeof value === "object") {
           const entries = Object.entries(value);
           if (!entries.length) rows.push({ path, value });
+          // Use dotted keys below the root and omit a leading dot for a root field.
           entries.forEach(([key, item]) => flatten(item, path ? `${path}.${key}` : key, rows));
           return;
         }
         rows.push({ path, value });
       };
 
+      /**
+       * Create a button whose accessible name identifies the field it copies.
+       *
+       * @param {ReviewField} field Path and original value for one table row.
+       * @returns {HTMLButtonElement} A detached button with its copy handler installed.
+       */
       const makeCopyButton = (field) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "cell-action";
         button.textContent = text("copy");
         button.setAttribute("aria-label", text("copyValue", { item: field.path }));
+        // Return the copy promise for the unquoted text or JSON value.
+        // The click dispatch does not await it or handle a failed fallback.
         button.addEventListener("click", () => copyText(valueText(field.value)));
         return button;
       };
 
+      /**
+       * Show the next visibility action and expose the current hiding state to assistive tools.
+       *
+       * @returns {void}
+       */
       const updateEmptyButton = () => {
         elements.toggleEmpty.textContent = text(state.hideEmpty ? "showEmpty" : "hideEmpty");
         elements.toggleEmpty.setAttribute("aria-pressed", String(state.hideEmpty));
       };
 
+      /**
+       * Resolve the file represented by the data selector.
+       *
+       * @returns {ReviewData|null} The requested record when available, otherwise the
+       *   research result. Returns null if no product is selected.
+       */
       const currentData = () => {
         if (!state.product) return null;
         if (state.dataKind === "record" && state.product.record) {
@@ -1149,6 +1305,12 @@
         return { value: state.product.research, path: state.product.researchPath };
       };
 
+      /**
+       * Rebuild both views of the selected file and reapply the current search and view.
+       *
+       * @returns {void} Leaves the views untouched when there is no selection.
+       * @throws {RangeError} Excessive nesting can interrupt the table or JSON refresh.
+       */
       const renderRecord = () => {
         const reviewData = currentData();
         if (!reviewData) return;
@@ -1156,6 +1318,13 @@
         elements.recordRows.replaceChildren();
         state.fields = [];
 
+        /**
+         * Add a section heading and its fields to the table and search index.
+         *
+         * @param {string} section Data kind or top-level field name to display.
+         * @param {ReviewField[]} rows Flattened fields for this section in display order.
+         * @returns {void}
+         */
         const appendSection = (section, rows) => {
           const heading = document.createElement("tr");
           const headingCell = document.createElement("td");
@@ -1165,6 +1334,7 @@
           heading.append(headingCell);
           elements.recordRows.append(heading);
 
+          // Keep a reference to each rendered row so search and visibility changes can reuse it.
           rows.forEach((field) => {
             const row = document.createElement("tr");
             const itemCell = document.createElement("td");
@@ -1184,6 +1354,7 @@
 
         const rootRows = [];
         const sections = [];
+        // Group top-level scalars together and give each array or object its own section.
         Object.entries(reviewData.value).forEach(([section, value]) => {
           if (value !== null && typeof value === "object") {
             const rows = [];
@@ -1194,6 +1365,7 @@
           }
         });
         appendSection(state.dataKind, rootRows);
+        // Place the nested sections after the root fields in document order.
         sections.forEach(({ section, rows }) => appendSection(section, rows));
 
         elements.jsonView.textContent = JSON.stringify(reviewData.value, null, 2);
@@ -1202,6 +1374,12 @@
         setView(state.view);
       };
 
+      /**
+       * Switch between the field table and JSON while keeping both tab states in sync.
+       *
+       * @param {"table"|"json"} view View to display and retain during a refresh.
+       * @returns {void}
+       */
       const setView = (view) => {
         state.view = view;
         const json = view === "json";
@@ -1211,10 +1389,18 @@
         elements.jsonTab.setAttribute("aria-pressed", String(json));
       };
 
+      /**
+       * Refresh search highlights and reset navigation to the start of the matches.
+       *
+       * @param {string} [query] Text to find in paths or JSON values. Defaults to the search
+       *   input. A blank query clears all matches.
+       * @returns {void}
+       */
       const updateMatches = (query = elements.recordSearch.value) => {
         const normalized = query.trim().toLocaleLowerCase();
         state.matches = [];
         state.matchIndex = -1;
+        // Mark all matching rows, but include only visible rows in keyboard navigation.
         state.fields.forEach((field) => {
           const matches = normalized && `${field.path} ${displayValue(field.value)}`
             .toLocaleLowerCase().includes(normalized);
@@ -1224,12 +1410,18 @@
         });
       };
 
+      /**
+       * Show the next visible match in the table, wrapping around after the last one.
+       *
+       * @returns {void} Reports an empty result without switching views if nothing matches.
+       */
       const nextMatch = () => {
         if (!state.matches.length) {
           showStatus(text("noMatch"));
           return;
         }
         setView("table");
+        // Remove the previous selection without clearing highlights on other matches.
         state.fields.forEach((field) => field.row.classList.remove("is-current-match"));
         state.matchIndex = (state.matchIndex + 1) % state.matches.length;
         const field = state.matches[state.matchIndex];
@@ -1241,8 +1433,14 @@
         }));
       };
 
+      /**
+       * Toggle empty rows and rebuild the list of matches reachable from the search box.
+       *
+       * @returns {void}
+       */
       const toggleEmpty = () => {
         state.hideEmpty = !state.hideEmpty;
+        // Apply the visibility rule to the table only. The JSON view keeps every value.
         state.fields.forEach((field) => {
           field.row.hidden = state.hideEmpty && isEmptyValue(field.value);
         });
@@ -1250,6 +1448,11 @@
         updateMatches();
       };
 
+      /**
+       * Show the selected decision, review date, and the details for that decision.
+       *
+       * @returns {void} Leaves the previous display untouched when there is no product.
+       */
       const renderDecision = () => {
         if (!state.product) return;
         const statusKeys = {
@@ -1270,10 +1473,12 @@
         } else if (state.product.status === "excluded") {
           lines.push(text("exclusionReason", { reason: decision.reason }));
         } else {
+          // Give each unresolved question its own line for a product awaiting review.
           (state.product.research.unresolved || []).forEach((question) => {
             lines.push(text("unresolvedQuestion", { question }));
           });
         }
+        // Render each line as plain text so recorded content cannot introduce markup.
         lines.forEach((line) => {
           const item = document.createElement("li");
           item.textContent = line;
@@ -1281,24 +1486,78 @@
         });
       };
 
+      /**
+       * Test a product against the active decision filter.
+       *
+       * @param {ReviewProduct} product Catalog entry to consider.
+       * @returns {boolean} The "all" scope accepts every entry. "unregistered" accepts
+       *   excluded and pending results. Other scopes require an exact status.
+       */
       const matchesScope = (product) => {
         if (state.scope === "all") return true;
         if (state.scope === "unregistered") return product.status !== "included";
         return product.status === state.scope;
       };
 
+      /**
+       * Refresh the decision filters and their counts for the selected dataset.
+       *
+       * @returns {void} Preserves the active scope in the rebuilt selector.
+       */
       const populateScopes = () => {
         const datasetProducts = state.products.filter(
+          // Count only entries from the selected dataset, regardless of the current brand.
           (product) => product.dataset === state.dataset
         );
+        /** @type {Array<[string, string, (product: ReviewProduct) => boolean]>} */
         const options = [
-          ["included", "scopeIncluded", (product) => product.status === "included"],
-          ["unregistered", "scopeUnregistered", (product) => product.status !== "included"],
-          ["needs-review", "scopeNeedsReview", (product) => product.status === "needs-review"],
-          ["excluded", "scopeExcluded", (product) => product.status === "excluded"],
-          ["all", "scopeAll", () => true]
+          [
+            "included", "scopeIncluded",
+            /**
+             * Match products with a canonical record.
+             * @param {ReviewProduct} product Candidate in the current dataset.
+             * @returns {boolean} True for an included decision.
+             */
+            (product) => product.status === "included"
+          ],
+          [
+            "unregistered", "scopeUnregistered",
+            /**
+             * Match candidates without a canonical record.
+             * @param {ReviewProduct} product Candidate in the current dataset.
+             * @returns {boolean} True for an excluded or pending decision.
+             */
+            (product) => product.status !== "included"
+          ],
+          [
+            "needs-review", "scopeNeedsReview",
+            /**
+             * Match candidates awaiting a decision.
+             * @param {ReviewProduct} product Candidate in the current dataset.
+             * @returns {boolean} True for a needs-review decision.
+             */
+            (product) => product.status === "needs-review"
+          ],
+          [
+            "excluded", "scopeExcluded",
+            /**
+             * Match candidates ruled out by a review.
+             * @param {ReviewProduct} product Candidate in the current dataset.
+             * @returns {boolean} True for an excluded decision.
+             */
+            (product) => product.status === "excluded"
+          ],
+          [
+            "all", "scopeAll",
+            /**
+             * Match every entry in this dataset.
+             * @returns {boolean} Always true, regardless of decision.
+             */
+            () => true
+          ]
         ];
         elements.scopeSelect.replaceChildren();
+        // Pair each localized scope name with the count from its own predicate.
         options.forEach(([value, label, predicate]) => {
           const option = document.createElement("option");
           option.value = value;
@@ -1308,15 +1567,22 @@
         elements.scopeSelect.value = state.scope;
       };
 
+      /**
+       * Offer only the files available for the current product and show the selected path.
+       *
+       * @returns {void} Uses the first available file if the previous kind is unavailable.
+       */
       const populateDataKinds = () => {
         if (!state.product) return;
         const kinds = state.product.record
           ? [["record", "canonicalRecord"], ["research", "researchResult"]]
           : [["research", "researchResult"]];
+        // Keep the previous kind only when it is still offered for this product.
         if (!kinds.some(([kind]) => kind === state.dataKind)) {
           state.dataKind = kinds[0][0];
         }
         elements.dataKindSelect.replaceChildren();
+        // Use a stable value for selection and a translated name for display.
         kinds.forEach(([kind, label]) => {
           const option = document.createElement("option");
           option.value = kind;
@@ -1327,11 +1593,20 @@
         elements.recordPath.value = currentData()?.path || "";
       };
 
+      /**
+       * Build the source selector label from the metadata for that kind of source.
+       *
+       * @param {ReviewSource} source Official page or research source with an absolute URL.
+       * @returns {string} Official page details or a labeled research description, using
+       *   the hostname when the corresponding details are missing.
+       * @throws {TypeError} The URL is invalid or a page family is not a string.
+       */
       const sourceLabel = (source) => {
         const host = new URL(source.url).hostname;
         if (source.kind === "officialProductPage") {
           const details = [
             ...(Array.isArray(source.pageFamilies)
+              // Capitalize the first letter of each page family for display.
               ? source.pageFamilies.map((value) => value.charAt(0).toUpperCase() + value.slice(1))
               : []),
             source.region,
@@ -1342,12 +1617,25 @@
         return `${text("researchSource")} · ${source.description || host}`;
       };
 
+      /**
+       * Request navigation from the parent only when embedded in side panel mode.
+       *
+       * @param {string} url Evidence URL to send to the extension.
+       * @returns {void} No reply is awaited. The standalone page leaves navigation to the user.
+       */
       const navigateSource = (url) => {
         if (sidePanelMode && window.parent !== window) {
           window.parent.postMessage({ type: "zproduct:navigate", url }, "*");
         }
       };
 
+      /**
+       * Update the selected source, its position, and the URL and navigation controls.
+       *
+       * @param {number} index Zero-based index in the current product's sources.
+       * @param {boolean} [navigate=true] Request a tab update when a source exists.
+       * @returns {void} A missing entry clears the URL and shows 0 / 0 without navigating.
+       */
       const showSource = (index, navigate = true) => {
         const sources = state.product?.sources || [];
         const source = sources[index];
@@ -1365,6 +1653,14 @@
         }
       };
 
+      /**
+       * Rebuild the source selector and display the requested entry for the current product.
+       *
+       * @param {number} [selectedIndex=0] Nonnegative source index, capped at the last entry.
+       * @param {boolean} [navigate=true] Request navigation after selecting a source.
+       * @returns {void} Shows a placeholder for a product without sources.
+       * @throws {TypeError} An invalid URL or family can leave the source list partially rebuilt.
+       */
       const renderSources = (selectedIndex = 0, navigate = true) => {
         if (!state.product) return;
         const sources = state.product.sources;
@@ -1374,6 +1670,7 @@
           option.textContent = text("noSources");
           elements.sourceSelect.append(option);
         }
+        // Use the original source index as the option value so labels can be translated.
         sources.forEach((source, index) => {
           const option = document.createElement("option");
           option.value = String(index);
@@ -1384,6 +1681,12 @@
         showSource(index, navigate);
       };
 
+      /**
+       * Step through the selected product's sources with wraparound.
+       *
+       * @param {-1|1} amount Move backward by one for -1 or forward by one for 1.
+       * @returns {void} Does nothing with fewer than two sources.
+       */
       const moveSource = (amount) => {
         const sources = state.product?.sources || [];
         if (sources.length < 2) return;
@@ -1391,10 +1694,20 @@
         showSource(index);
       };
 
+      /**
+       * List the distinct brands represented in the current scope.
+       *
+       * @param {string} [selected=""] Preferred display name. Omit it to select the first brand.
+       * @returns {void} Selects the first brand if the preference is missing and disables
+       *   the selector if there are no brands.
+       */
       const populateBrands = (selected = "") => {
+        // Use the displayed brand name as the grouping key for the selector.
         const brands = [...new Set(state.filteredProducts.map((product) => product.brand))]
+          // Compare the displayed names in the browser's locale.
           .sort((a, b) => a.localeCompare(b));
         elements.brandSelect.replaceChildren();
+        // Use the same brand name for filtering and display.
         brands.forEach((brand) => {
           const option = document.createElement("option");
           option.value = brand;
@@ -1405,15 +1718,26 @@
         elements.brandSelect.disabled = !brands.length;
       };
 
+      /**
+       * Populate the product selector for one brand within the current scope.
+       *
+       * @param {string} brand Display name to match.
+       * @param {string} [selectedId=""] Preferred product ID. Omit it to choose the first entry.
+       * @returns {ReviewProduct|undefined} The requested entry or the first available one.
+       *   An empty brand selection disables the control and returns undefined.
+       */
       const populateProducts = (brand, selectedId = "") => {
+        // Keep the catalog order while narrowing the current scope to one brand.
         state.visibleProducts = state.filteredProducts.filter((product) => product.brand === brand);
         elements.productSelect.replaceChildren();
+        // Use the ID to distinguish entries that share a displayed product name.
         state.visibleProducts.forEach((product) => {
           const option = document.createElement("option");
           option.value = product.id;
           option.textContent = product.productName;
           elements.productSelect.append(option);
         });
+        // Look for the preferred ID only among the entries offered for this brand.
         const selected = state.visibleProducts.find((product) => product.id === selectedId)
           || state.visibleProducts[0];
         elements.productSelect.disabled = !selected;
@@ -1421,6 +1745,19 @@
         return selected;
       };
 
+      /**
+       * Remember the selected product and reset its file, source, search position, and scroll.
+       *
+       * @param {ReviewProduct|undefined} product Entry to display. An absent entry shows
+       *   a status message and leaves the previous product in state.
+       * @param {boolean} [navigate=true] Request navigation to the first source when available.
+       * @returns {void}
+       * @throws {DOMException} Storage or history access failed after the selection changed
+       *   but before the product details were refreshed.
+       * @throws {TypeError} An invalid source URL or page family can leave the previous
+       *   URL and data visible alongside the new product's file path.
+       * @throws {RangeError} Excessive nesting can interrupt the table or JSON refresh.
+       */
       const renderProduct = (product, navigate = true) => {
         if (!product) {
           showStatus(text("noProducts"));
@@ -1437,6 +1774,7 @@
         history.replaceState(null, "", url);
         elements.brandSelect.value = product.brand;
         populateProducts(product.brand, product.id);
+        // Measure position across the full scope so it agrees with the product arrows.
         const filteredIndex = state.filteredProducts.findIndex((item) => item.id === product.id);
         elements.position.textContent = `${filteredIndex + 1} / ${state.filteredProducts.length}`;
         elements.previousProduct.disabled = state.filteredProducts.length < 2;
@@ -1448,8 +1786,18 @@
         elements.recordBody.scrollTo(0, 0);
       };
 
+      /**
+       * Move through the active scope across brand boundaries, wrapping at either end.
+       *
+       * @param {-1|1} amount Move backward by one for -1 or forward by one for 1.
+       * @returns {void} Does nothing if no product is selected or the scope is empty.
+       * @throws {DOMException} Storage or history access failed during the selection change.
+       * @throws {TypeError} Invalid source metadata interrupted the product refresh.
+       * @throws {RangeError} Excessively nested data interrupted rendering.
+       */
       const moveProduct = (amount) => {
         if (!state.product || !state.filteredProducts.length) return;
+        // Locate the current ID across all brands in the selected scope.
         const index = state.filteredProducts.findIndex((product) => product.id === state.product.id);
         const nextIndex = (index + amount + state.filteredProducts.length)
           % state.filteredProducts.length;
@@ -1460,16 +1808,33 @@
         renderProduct(product);
       };
 
+      /**
+       * Rebuild the brand and product choices after the dataset or decision filter changes.
+       *
+       * @param {ReviewProduct|null} [preferred] Try this ID in the new scope. Defaults to the
+       *   current product. A missing or unmatched ID selects the first available entry.
+       * @returns {void} An empty scope shows a message and leaves the previous product in state.
+       * @throws {DOMException} Storage or history access failed after filtering.
+       * @throws {TypeError} Invalid source metadata interrupted the product refresh.
+       * @throws {RangeError} Excessively nested data interrupted rendering.
+       */
       const applyScope = (preferred = state.product) => {
         state.filteredProducts = state.products.filter(
+          // Apply the dataset and decision filters together before choosing a brand.
           (product) => product.dataset === state.dataset && matchesScope(product)
         );
+        // Preserve the preferred ID when it exists in the new dataset and scope.
         const selected = state.filteredProducts.find((product) => product.id === preferred?.id)
           || state.filteredProducts[0];
         populateBrands(selected?.brand || "");
         renderProduct(selected);
       };
 
+      /**
+       * Refresh the validation count and dialog from the server's startup snapshot.
+       *
+       * @returns {void} Leaves the controls untouched until the catalog is available.
+       */
       const renderValidation = () => {
         if (!state.catalog) return;
         const diagnostics = state.catalog.validation;
@@ -1486,6 +1851,7 @@
           elements.validationList.append(item);
           return;
         }
+        // Display each server diagnostic as plain text in its original order.
         diagnostics.forEach((diagnostic) => {
           const item = document.createElement("li");
           item.textContent = diagnostic;
@@ -1493,19 +1859,30 @@
         });
       };
 
+      /**
+       * Translate controls and refresh the selected details without reopening the source.
+       *
+       * @returns {void} Retains the active source index while rebuilding localized labels.
+       * @throws {TypeError} Invalid source metadata can leave the translation incomplete.
+       * @throws {RangeError} Excessively nested data interrupted rendering.
+       */
       const applyLanguage = () => {
         document.documentElement.lang = state.language;
         elements.datasetSelect.value = state.dataset;
         elements.languageSelect.value = state.language;
+        // Replace the visible text of each control marked for translation.
         document.querySelectorAll("[data-i18n]").forEach((element) => {
           element.textContent = text(element.dataset.i18n);
         });
+        // Translate input hints without changing the value entered by the reviewer.
         document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
           element.placeholder = text(element.dataset.i18nPlaceholder);
         });
+        // Refresh the tooltip for the selected language.
         document.querySelectorAll("[data-i18n-title]").forEach((element) => {
           element.title = text(element.dataset.i18nTitle);
         });
+        // Update accessible labels even for controls that display only an icon.
         document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
           element.setAttribute("aria-label", text(element.dataset.i18nAria));
         });
@@ -1519,16 +1896,29 @@
         renderValidation();
       };
 
+      /**
+       * Apply the selected color scheme to both the document and the theme selector.
+       *
+       * @returns {void}
+       */
       const applyTheme = () => {
         document.documentElement.dataset.theme = state.theme;
         elements.themeSelect.value = state.theme;
       };
 
+      /**
+       * Request the displayed file in VS Code using its catalog key and a one-based line.
+       *
+       * @returns {Promise<void>} Resolves immediately without a selection, or after showing
+       *   the server result or request error. A failure to serialize the displayed data
+       *   before the request rejects the promise.
+       */
       const openVSCode = async () => {
         const reviewData = currentData();
         if (!state.product || !reviewData) return;
         const json = JSON.stringify(reviewData.value, null, 2).split("\n");
         const nameKey = state.dataKind === "record" ? '"productName"' : '"name"';
+        // Find the first quoted name key in the formatted JSON. A miss falls back to line 1.
         const productNameLine = json.findIndex((line) => line.includes(nameKey)) + 1;
         try {
           const response = await fetch("/api/open-vscode", {
@@ -1549,62 +1939,93 @@
         }
       };
 
+      // Both product buttons and the scope, brand, product, and dataset selectors below
+      // propagate errors from renderProduct. Storage or history failures (DOMException)
+      // can leave the previous details visible. Invalid sources (TypeError) can leave the
+      // previous URL and data visible. Deep nesting (RangeError) can interrupt the data refresh.
+
+      // Select the preceding product, including the previous brand when needed.
       elements.previousProduct.addEventListener("click", () => moveProduct(-1));
+      // Select the following product, including the next brand when needed.
       elements.nextProduct.addEventListener("click", () => moveProduct(1));
+      // Reapply the decision filter and try to keep the selected product.
       elements.scopeSelect.addEventListener("change", () => {
         state.scope = elements.scopeSelect.value;
         applyScope();
       });
+      // Start at the first matching product when the reviewer explicitly changes brand.
       elements.brandSelect.addEventListener("change", () => {
         const selected = populateProducts(elements.brandSelect.value);
         renderProduct(selected);
       });
+      // Resolve the selected ID within the active scope before displaying its details.
       elements.productSelect.addEventListener("change", () => {
         const product = state.filteredProducts.find(
+          // Match the option by ID so identical product names remain distinct.
           (item) => item.id === elements.productSelect.value
         );
         renderProduct(product);
       });
+      // Remember the dataset before rebuilding counts and reapplying the current scope.
+      // A failed storage write raises a DOMException before the selectors refresh.
       elements.datasetSelect.addEventListener("change", () => {
         state.dataset = elements.datasetSelect.value;
         localStorage.setItem("zproduct-review-dataset", state.dataset);
         populateScopes();
         applyScope();
       });
+      // Save the theme before applying it to the page.
+      // A failed storage write raises a DOMException before the theme is applied.
       elements.themeSelect.addEventListener("change", () => {
         state.theme = elements.themeSelect.value;
         localStorage.setItem("zproduct-review-theme", state.theme);
         applyTheme();
       });
+      // Save the language before rebuilding translated labels.
+      // A failed storage write raises a DOMException before the labels change.
+      // After the language is saved, an invalid source (TypeError) or excessive nesting
+      // (RangeError) can interrupt applyLanguage before the validation summary is translated.
       elements.languageSelect.addEventListener("change", () => {
         state.language = elements.languageSelect.value;
         localStorage.setItem("zproduct-review-language", state.language);
         applyLanguage();
       });
+      // Move to the preceding source, wrapping to the last one.
       elements.previousSource.addEventListener("click", () => moveSource(-1));
+      // Move to the following source, wrapping to the first one.
       elements.nextSource.addEventListener("click", () => moveSource(1));
+      // Use the numeric option index to select and open the requested source.
       elements.sourceSelect.addEventListener("change", () => showSource(Number(elements.sourceSelect.value)));
+      // Start copying the selected URL only when the product has a source at this index.
       elements.copySourceUrl.addEventListener("click", () => {
         const source = state.product?.sources[state.sourceIndex];
         if (source) copyText(source.url);
       });
+      // Copy the displayed product name when a selection is available.
       elements.copyProductName.addEventListener("click", () => {
         if (state.product) copyText(state.product.productName);
       });
+      // Copy the path for the visible file, which may be the research result.
       elements.copyRecordPath.addEventListener("click", () => {
         const reviewData = currentData();
         if (reviewData) copyText(reviewData.path);
       });
       elements.openVSCode.addEventListener("click", openVSCode);
+      // Refresh the path and both data views from the top without changing the source.
+      // Excessive nesting can raise a RangeError after the path changes but before scrolling.
       elements.dataKindSelect.addEventListener("change", () => {
         state.dataKind = elements.dataKindSelect.value;
         populateDataKinds();
         renderRecord();
         elements.recordBody.scrollTo(0, 0);
       });
+      // Return to the field table with the existing search highlights.
       elements.tableTab.addEventListener("click", () => setView("table"));
+      // Show the full JSON, including values hidden from the table.
       elements.jsonTab.addEventListener("click", () => setView("json"));
+      // Reset match navigation as soon as the search text changes.
       elements.recordSearch.addEventListener("input", () => updateMatches());
+      // Use Enter in the search box to advance through visible matches.
       elements.recordSearch.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
           event.preventDefault();
@@ -1613,10 +2034,14 @@
       });
       elements.nextMatch.addEventListener("click", nextMatch);
       elements.toggleEmpty.addEventListener("click", toggleEmpty);
+      // Show the validation results for the complete catalog in a modal dialog.
       elements.validationButton.addEventListener("click", () => elements.validationDialog.showModal());
+      // Dismiss the validation dialog from its footer.
       elements.closeValidation.addEventListener("click", () => elements.validationDialog.close());
+      // Dismiss the same dialog from its header.
       elements.closeValidationX.addEventListener("click", () => elements.validationDialog.close());
 
+      // Show failed navigation replies from extension origins only in side panel mode.
       window.addEventListener("message", (event) => {
         if (!sidePanelMode || !event.origin.startsWith("chrome-extension://")) return;
         if (event.data?.type === "zproduct:navigate-result" && !event.data.ok) {
@@ -1624,6 +2049,11 @@
         }
       });
 
+      // Leave input, select, and textarea keys to the control.
+      // Elsewhere, use the arrows for products, T for the view, and N for empty values.
+      // Arrow keys propagate the same errors as the product buttons. A DOMException
+      // from storage or history, a TypeError from invalid sources, or a RangeError
+      // from deep nesting can leave the new selection only partly displayed.
       document.addEventListener("keydown", (event) => {
         const editable = ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName);
         if (editable) return;
@@ -1633,6 +2063,15 @@
         if (event.key.toLocaleLowerCase() === "n") toggleEmpty();
       });
 
+      /**
+       * Load the catalog, restore a selection, and signal readiness to the side panel.
+       *
+       * A URL selection takes priority over a saved included product in the chosen dataset.
+       *
+       * @returns {Promise<void>} Resolves after the first render and any readiness message,
+       *   or after displaying a load error. A failure while displaying that error rejects
+       *   the promise. The extension receives no readiness message on failure.
+       */
       const initialize = async () => {
         try {
           const response = await fetch("/api/catalog");
@@ -1645,6 +2084,7 @@
           if (["lenses", "adapters"].includes(queryDataset)) state.dataset = queryDataset;
           const queryId = query.get("id");
           const queryProduct = state.products.find(
+            // Resolve the URL ID within the requested or restored dataset.
             (product) => product.dataset === state.dataset && product.id === queryId
           );
           if (queryProduct?.status !== "included") {
@@ -1653,6 +2093,7 @@
           const savedId = localStorage.getItem("zproduct-review-product");
           const preferred = queryProduct
             || state.products.find(
+              // Restore a saved ID only for an included product in the active dataset.
               (product) => product.dataset === state.dataset
                 && product.id === savedId
                 && product.status === "included"

@@ -53,6 +53,8 @@ def validate_repository(root: Path, *, include_generated: bool = True) -> list[D
         UnknownType: A schema uses an unsupported type name during validation.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.
         TypeError: A lens hood model number in a filter host is a list or object.
+        AttributeError: Applying a null property schema to a field stops validation
+            before it can return the diagnostics collected so far.
     """
     schemas, registry = _schema_registry(root)
     diagnostics, data_version_date = _configuration_diagnostics(root, schemas, registry)

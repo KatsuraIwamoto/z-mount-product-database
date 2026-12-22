@@ -167,6 +167,8 @@ def _schema_diagnostics(
     Raises:
         Unresolvable: Validation needs a schema reference the registry cannot resolve.
         UnknownType: Validation encounters a type name the schema dialect does not support.
+        AttributeError: The validator encounters a null subschema for a property
+            present in the document and stops before returning diagnostics.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.
     """
     validator = Draft202012Validator(

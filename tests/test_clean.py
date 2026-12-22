@@ -8,6 +8,15 @@ from tools.clean import clean
 
 
 def test_clean_removes_only_disposable_paths(tmp_path: Path) -> None:
+    """Check that source and .venv paths still exist after cleanup removes outputs and caches.
+
+    Args:
+        tmp_path: Empty directory for a disposable repository and virtual environment.
+
+    Raises:
+        OSError: Setup or cleanup failed and may have left partial files under tmp_path.
+        RuntimeError: A cleanup target resolved outside the temporary repository.
+    """
     disposable = [
         tmp_path / "site/index.html",
         tmp_path / "build/package.whl",

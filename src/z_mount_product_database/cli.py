@@ -10,7 +10,24 @@ from z_mount_product_database.validation import validate_repository
 
 
 def generate_main() -> None:
-    """Validate sources and generate all public artifacts."""
+    """Validate the source data and report how many public files were generated.
+
+    Existing outputs may be stale, so only the inputs are checked before generation.
+    All three distributions must pass schema validation before file replacement begins.
+
+    Raises:
+        SystemExit: Exit 1 after printing a repository error, validation diagnostics,
+            or a generation error. Failed replacements trigger rollback.
+        OSError: Directory comparison, rollback, or cleanup failed. Output files
+            or temporary files may remain after a failed rollback or cleanup.
+        ValueError: A schema URI cannot be parsed or a value cannot be encoded.
+        TypeError: Validation encountered an unsupported field structure.
+        AttributeError: A null property schema interrupts validation before the
+            command can print diagnostics or write any output files.
+        Unresolvable: A reference needed for validation cannot be resolved.
+        UnknownType: A schema uses an unsupported type name.
+        KeyboardInterrupt: An interruption during replacement triggers rollback.
+    """
     try:
         root = find_repository_root()
         diagnostics = validate_repository(root, include_generated=False)
@@ -24,7 +41,19 @@ def generate_main() -> None:
 
 
 def validate_main() -> None:
-    """Run repository validation and exit nonzero on errors."""
+    """Check inputs and committed outputs, printing diagnostics and their count on failure.
+
+    Raises:
+        SystemExit: Exit 1 after reporting a repository error or validation failures.
+        OSError: A dataset directory comparison or a committed file read failed.
+        GenerationError: The expected distribution content could not be hashed.
+        Unresolvable: A reference needed for validation cannot be resolved.
+        UnknownType: A schema uses an unsupported type name.
+        ValueError: A schema URI cannot be parsed.
+        TypeError: Validation encountered an unsupported field structure.
+        AttributeError: A null property schema interrupts validation before the
+            command can print the diagnostics it has collected.
+    """
     try:
         root = find_repository_root()
         diagnostics = validate_repository(root)

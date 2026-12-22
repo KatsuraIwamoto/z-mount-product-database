@@ -1,4 +1,4 @@
-"""Local browser UI for reviewing investigated products against evidence sources."""
+"""Serve Z Product Compare and open catalog files in VS Code on request."""
 
 from __future__ import annotations
 
@@ -32,6 +32,18 @@ class ReviewError(Exception):
 
 
 def _object(path: Path) -> JsonObject:
+    """Read a JSON object for the review catalog.
+
+    Args:
+        path: Path to a registry, research result, or canonical record.
+
+    Returns:
+        The decoded top-level object.
+
+    Raises:
+        RepositoryError: The file cannot be read or decoded as JSON.
+        ReviewError: The decoded value is not an object.
+    """
     value = load_json(path)
     if not isinstance(value, dict):
         raise ReviewError(f"{path}: expected a JSON object")
@@ -39,6 +51,14 @@ def _object(path: Path) -> JsonObject:
 
 
 def _source_description(source: JsonObject) -> str:
+    """Summarize a source's role, type, checked fields, decision checks, and note.
+
+    Args:
+        source: One source entry from a research result.
+
+    Returns:
+        The available details separated by middle dots, or an empty string if none apply.
+    """
     parts = [
         value
         for key in ("publisherRelationship", "sourceType")
@@ -57,6 +77,17 @@ def _source_description(source: JsonObject) -> str:
 
 
 def _sources(record: JsonObject, research: JsonObject) -> list[JsonObject]:
+    """List official pages first and attach research details by exact URL.
+
+    Args:
+        record: Canonical record, or an empty object for a candidate without one.
+        research: The product's research result.
+
+    Returns:
+        Official pages in record order followed by additional research URLs in first-seen
+        order. A repeated research URL updates the description. Entries without string
+        URLs are skipped. The list is empty if neither input supplies a URL.
+    """
     sources: list[JsonObject] = []
     by_url: dict[str, JsonObject] = {}
 
@@ -103,7 +134,30 @@ def _sources(record: JsonObject, research: JsonObject) -> list[JsonObject]:
 
 
 def build_catalog(root: Path) -> JsonObject:
-    """Load every research result and its optional canonical record."""
+    """Load a snapshot of research results, paired records, sources, and validation messages.
+
+    Args:
+        root: Repository containing both datasets, their registries, and generated files.
+
+    Returns:
+        Products in display order and a list of validation messages. A product has
+        a canonical record and record path only for an included decision. Validation
+        diagnostics remain visible even when no products are listed.
+
+    Raises:
+        RepositoryError: A repository input cannot be read or decoded.
+        ReviewError: A catalog file is not an object, required research fields are
+            malformed, or an included result lacks a string record ID.
+        KeyError: A required registry field is missing.
+        TypeError: A registry entry or a product field has an incompatible structure.
+        AttributeError: A null property schema interrupts validation before the
+            catalog and its diagnostics can be returned.
+        OSError: Validation cannot compare dataset directories or read an artifact.
+        GenerationError: Validation cannot compute an expected distribution hash.
+        Unresolvable: A required schema reference cannot be resolved.
+        UnknownType: A schema uses an unsupported type name.
+        ValueError: A schema URI cannot be parsed or a record path lies outside root.
+    """
     registry = _object(root / "data/product-manufacturer-brand-registry.json")
     manufacturer_names = {
         cast("str", entry["id"]): cast("str", entry["name"])
@@ -187,6 +241,7 @@ def build_catalog(root: Path) -> JsonObject:
             )
 
     products.sort(
+        # Show lenses first, then order each dataset by brand and product name ignoring case.
         key=lambda item: (
             0 if item["dataset"] == "lenses" else 1,
             str(item["brand"]).casefold(),
@@ -201,6 +256,15 @@ def build_catalog(root: Path) -> JsonObject:
 
 
 def _code_executable() -> str:
+    """Locate the VS Code command for opening a review file.
+
+    Returns:
+        The code command found on PATH, or the bundled command in the standard
+        macOS installation if PATH has no match.
+
+    Raises:
+        ReviewError: Neither location provides a command.
+    """
     command = shutil.which("code")
     if command is not None:
         return command
@@ -215,7 +279,17 @@ def _code_executable() -> str:
 
 
 def open_in_vscode(root: Path, json_path: Path, line: int = 1) -> None:
-    """Open one review JSON file in the last active VS Code window."""
+    """Ask VS Code to reuse its last active window and move to the requested line.
+
+    Args:
+        root: Working directory of the VS Code command.
+        json_path: Path to the record or research result selected from the catalog.
+        line: One-based line number. Defaults to 1 and is clamped to at least 1.
+
+    Raises:
+        ReviewError: The command was not found, could not start, timed out after
+            ten seconds, or exited unsuccessfully. The editor may already be open.
+    """
     target = f"{json_path}:{max(1, line)}:1"
     try:
         result = subprocess.run(
@@ -233,9 +307,25 @@ def open_in_vscode(root: Path, json_path: Path, line: int = 1) -> None:
 
 
 class ReviewHTTPServer(ThreadingHTTPServer):
-    """HTTP server carrying immutable review assets and repository paths."""
+    """Serve a fixed catalog and resolve editor requests against its file paths."""
 
     def __init__(self, root: Path, port: int, catalog: JsonObject) -> None:
+        """Bind the loopback server and prepare the responses shared by all requests.
+
+        The socket is already bound when the server loads the HTML and indexes the catalog.
+
+        Args:
+            root: Repository root for resolving paths from the catalog.
+            port: TCP port to bind. Use 0 to let the OS choose an available port.
+            catalog: Snapshot returned by build_catalog, including its products list.
+
+        Raises:
+            OSError: The socket cannot bind or the packaged HTML cannot be read.
+            OverflowError: The port is outside the range accepted by the socket.
+            TypeError: Catalog data cannot be serialized or used to build the path index.
+            ValueError: Catalog data cannot be encoded as UTF-8 JSON.
+            KeyError: A product lookup key or research path is missing.
+        """
         super().__init__((HOST, port), ReviewRequestHandler)
         self.root = root
         self.html = files("z_mount_product_database").joinpath("review.html").read_bytes()
@@ -258,6 +348,16 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
     server: ReviewHTTPServer
 
     def _send(self, content: bytes, content_type: str, status: HTTPStatus = HTTPStatus.OK) -> None:
+        """Send a response with a byte count, caching restrictions, and the review page policy.
+
+        Args:
+            content: Encoded response body.
+            content_type: Content-Type header, including the charset for text.
+            status: HTTP response status. Defaults to 200 OK.
+
+        Raises:
+            OSError: The connection failed. Headers or part of the body may have been sent.
+        """
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(content)))
@@ -274,10 +374,30 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def _send_json(self, value: Any, status: HTTPStatus = HTTPStatus.OK) -> None:
+        """Encode a response as UTF-8 JSON before sending its headers.
+
+        Args:
+            value: JSON-serializable response value.
+            status: HTTP response status. Defaults to 200 OK.
+
+        Raises:
+            TypeError: A value cannot be serialized.
+            ValueError: The response cannot be encoded as UTF-8 JSON.
+            OSError: The connection failed and the response may be incomplete.
+        """
         content = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
         self._send(content, "application/json; charset=utf-8", status)
 
     def _same_origin(self) -> bool:
+        """Check the optional Origin header before processing an editor request.
+
+        Returns:
+            True if Origin is absent or uses HTTP with 127.0.0.1 or localhost and the
+            server's explicit port. Returns False for other well-formed origins.
+
+        Raises:
+            ValueError: The origin URL or its port cannot be parsed.
+        """
         origin = self.headers.get("Origin")
         if origin is None:
             return True
@@ -289,6 +409,12 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
         )
 
     def do_GET(self) -> None:  # noqa: N802
+        """Serve the review page or catalog from memory and return 404 for unknown paths.
+
+        Raises:
+            ValueError: The request URL cannot be parsed.
+            OSError: The connection failed and the response may be incomplete.
+        """
         path = urlsplit(self.path).path
         if path in {"/", "/index.html"}:
             self._send(self.server.html, "text/html; charset=utf-8")
@@ -299,6 +425,16 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
         self._send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
 
     def do_POST(self) -> None:  # noqa: N802
+        """Open a catalog file selected by dataset, product ID, and data kind.
+
+        Reject unknown routes with 404 and disallowed origins with 403. Invalid requests
+        receive 400. A failed editor command receives 503. Success means the command
+        exited successfully, without checking which document the editor displays.
+
+        Raises:
+            ValueError: The request URL or origin could not be parsed before body validation.
+            OSError: Reading or responding failed. The editor may already have opened the file.
+        """
         if urlsplit(self.path).path != "/api/open-vscode":
             self._send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
             return
@@ -318,6 +454,7 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
             kind = payload.get("kind")
             if not isinstance(kind, str) or kind not in {"record", "research"}:
                 raise ValueError("kind must be record or research")
+            # Accept only catalog keys so a client cannot supply an arbitrary file path.
             json_path = self.server.review_files.get((dataset, payload["id"], kind))
             if json_path is None:
                 raise ValueError("unknown review file")
@@ -336,11 +473,34 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
         self._send_json({"ok": True})
 
     def log_message(self, format: str, *args: object) -> None:
+        """Suppress the default HTTP request log in the local review terminal.
+
+        Args:
+            format: Unused log format supplied by the HTTP handler.
+            *args: Unused values for the format string.
+        """
         return
 
 
 def main() -> None:
-    """Start the local review server and optionally open its standalone UI."""
+    """Start Z Product Compare on loopback and open a browser only with --open.
+
+    Print the bound URL, serve the startup snapshot until interrupted, and close
+    the server when the request loop ends.
+
+    Raises:
+        SystemExit: Argument parsing stopped or a startup error was reported on stderr.
+        OverflowError: The requested port is outside the socket's range.
+        KeyError: A required registry or catalog field is missing.
+        TypeError: A record or registry entry has an incompatible structure.
+        AttributeError: A null property schema interrupts catalog validation
+            before the server starts.
+        ValueError: A schema URI, file path, or catalog value is invalid.
+        GenerationError: Validation could not compute a distribution hash.
+        Unresolvable: A required schema reference cannot be resolved.
+        UnknownType: A schema uses an unsupported type name.
+        OSError: The running server could not process a socket operation or close.
+    """
     parser = argparse.ArgumentParser(
         description="Review investigated products against evidence sources"
     )
