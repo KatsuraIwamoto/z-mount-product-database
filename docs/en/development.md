@@ -297,7 +297,7 @@ Both datasets use the same `schemaVersion` in `config/versions.json`, with publi
 
 Before creating a release tag, make both documentation editions and every public versioned schema available at their respective URLs.
 Release verification checks schema availability and exact contents while excluding repository-only schemas under `schemas/internal/`.
-Use the same `YYYY.MM.DD` value without a `v` prefix for `dataVersion`, the Git tag, and the release date.
+Use the release date in Japan (`Asia/Tokyo`) for both the published `dataVersion` and the Git tag. Format the date as `YYYY.MM.DD` without a `v` prefix.
 
 ## Change a JSON Schema
 

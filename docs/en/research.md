@@ -67,8 +67,11 @@ The included example uses the Mount Adapter FTZ II, and the excluded and needs-r
           "sourceType": "product-page",
           "checked": [
             "identity",
+            "identity.alternateNames",
+            "officialProductPages",
             "mountConfigurations",
             "electronics",
+            "mechanisms",
             "physical.dimensionMeasurements",
             "physical.weightMeasurements",
             "physical.officialEnvironmentalProtectionClaims",
@@ -109,7 +112,7 @@ The included example uses the Mount Adapter FTZ II, and the excluded and needs-r
         "brandId": "sigma",
         "name": "50mm F1.2 DG DN | Art"
       },
-      "reviewedOn": "2026-09-02",
+      "reviewedOn": "2026-10-09",
       "decision": {
         "status": "excluded",
         "reason": "The official product page offers the lens only in L-Mount and Sony E-mount configurations."
@@ -149,7 +152,7 @@ The included example uses the Mount Adapter FTZ II, and the excluded and needs-r
         "brandId": "nikkor",
         "name": "NIKKOR Z CINEMA 50mm T1.9 VV"
       },
-      "reviewedOn": "2026-09-16",
+      "reviewedOn": "2026-10-19",
       "decision": {
         "status": "needs-review"
       },
@@ -199,7 +202,20 @@ Use `notes` only for facts explicitly stated by a source, such as a measurement 
 Do not use `notes` for value-selection rationale, source comparison, human judgment, or follow-up questions.
 Keep follow-up questions under `unresolved`.
 
-## Record sources
+## Check product pages and images {#check-product-sources}
+
+Follow these steps when researching a product for the first time or rechecking it.
+For a targeted recheck, follow the same steps but limit the review to sections and images that could establish the requested facts.
+You can report an issue without doing this research.
+
+1. Open the manufacturer's or brand's official product pages, including the original-language version. Check every product tab and expand all collapsed sections. After changing the mount or another option, verify which configuration each table and image shows.
+2. Inspect every product image on the page and in the gallery on the first pass, even if the text appears complete. Enlarge long graphics and read them from top to bottom. Check numbers, units, measurement conditions, and footnotes against the original image.
+3. Check official specifications and manuals. If information or images are missing, check the materials and images published by authorized distributors.
+4. If you still need confirmation of a sale, other product information, or images, you must look for the same product at the [listed major retailers](#record-sources) and check the product pages and images.
+
+If an image fails to load or no photograph shows the necessary angle, do not conclude that a component is absent.
+
+## Record sources {#record-sources}
 
 Prefer official sources from the manufacturer or brand for inclusion decisions and product information.
 
@@ -210,21 +226,33 @@ Sources accepted as alternative evidence
 : When no official product page remains, a crowdfunding page operated by the manufacturer or brand may provide evidence.
   Corporate investor-relations materials and press releases may also be used.
   Product and announcement pages from authorized distributors are also accepted as alternative evidence.
+  Use `authorized-distributor` for a verified distributor of the brand even if it also sells directly to customers. Permission to sell the products alone does not establish that role.
 
 Sources accepted as supplemental evidence
-: Only for fields that remain unestablished after checking manufacturer and authorized-distributor sources, explicitly stated product information from authorized or major retailers may be adopted.
-  Verify the exact model, generation, mount, and sales configuration, and track each adopted field in `checked`.
+: Use a listed major retailer's explicit statements or directly visible evidence from its images only for fields you could not verify with the manufacturer, brand, or authorized distributors.
+  Verify the exact model, generation, mount, and sales configuration. Cross-check the manufacturer's model number when available.
+  If the manufacturer has not published a model number, you may still use the listing and images if you can identify the exact product and configuration.
+  In `checked`, list the canonical fields the source supports.
   Do not treat an omitted specification as evidence that a feature is absent. Investigate conflicts instead of automatically choosing a value.
   Retailer pages cannot be registered in `officialProductPages`.
 
-Major retailers must have an identifiable operator and consistently provide specialist product information.
-Marketplace sellers and automated aggregators are excluded. Use `authorized-retailer` for authorized retailers and the existing `retailer` value for major retailers.
-The validator limits eligible major retailers through `MAJOR_RETAILER_HOSTS`; currently this is B&H (`bhphotovideo.com` and `www.bhphotovideo.com`).
-When adding a retailer, verify eligibility and update both the host set and this documentation.
-The validator checks source types and field coverage. Whether official sources leave a gap, source priority, and conflicting information must be assessed during research.
+Use `retailer` for a retailer's `publisherRelationship`.
+The only major retailer currently listed in the validator's `MAJOR_RETAILER_HOSTS` is B&H (`bhphotovideo.com` and `www.bhphotovideo.com`).
+Check the hostname of each product page URL and each image URL separately against `MAJOR_RETAILER_HOSTS`.
+Before adding a major retailer, verify that its operator is identifiable and that it consistently publishes specialist product information. Update both the host list and this guide.
+Marketplace sellers and automated aggregators are ineligible.
+The validator checks source types and field coverage. During research, identify gaps, determine which sources take priority, and check for conflicts.
+
+Confirming a sale through a major retailer
+: If official sources and authorized distributors do not confirm a sale or availability, read the product description on a listed major retailer's site.
+  The listing alone is sufficient evidence if the text explicitly states that the exact Nikon Z configuration went on sale or became available for purchase.
+  Preorders, planned release dates, and product images alone do not establish availability.
+  Once you confirm a sale or availability, mark the product as `included` if it meets the other [inclusion criteria](overview.md#inclusion-criteria).
+  Record `availability` in that source's `decisionChecks`. Do not use the sale date as the official release announcement date (`lifecycle.announcementDate`).
 
 Facts checked from product images
-: An image published by an authorized or eligible major retailer may support facts directly visible on the product when the exact product and configuration are established and the image clearly shows the relevant area.
+: Use a listed major retailer's image only when you can identify the product and configuration and see the relevant area clearly.
+  Record only what you can see directly, such as markings, mounts, electronic contacts, controls, external mechanisms, external interfaces, and tripod support.
   Record the direct image URL with `sourceType: image`, and retain the retailer page as a separate source when it establishes the product or configuration.
   Use images of multiple states or video for facts that depend on movement or a state change.
   Do not infer hidden construction, materials, dimensions, weight, electronic functions, environmental protection, compatibility, or release status from appearance.
@@ -239,8 +267,9 @@ Classifying a control requires evidence such as operating instructions from offi
 Rotation alone does not identify an aperture or focus ring. Do not classify a component with an unknown function as decorative either.
 
 Research leads
-: Retailers outside the eligible categories above, reviews, news, and forums are leads for further research.
-  Use only facts verified by an accepted source for an inclusion decision or product information.
+: Treat unlisted retailers, reviews, news, and forums as leads for further research.
+  If you keep a lead in `sources`, its `checked` and `decisionChecks` entries show what you investigated on that page.
+  Use only facts verified by an accepted source for inclusion decisions and product information.
 
 Store a `sources[].url` without tracking parameters or fragments, and do not duplicate the same URL.
 Keep every material source used for a decision or canonical value, even when another source checks the same element or publishes different information.
@@ -249,9 +278,10 @@ For a lens or mount-adapter source, use `publisherRelationship` for the publishe
 Use medium-grained product JSON Schema field paths such as `lens.focus`, `mountConfigurations`, `electronics`, or `physical.dimensionMeasurements` under `checked`.
 When the JSON Schema lists parent and child paths separately, record the path that matches the canonical destination actually checked.
 For example, `physical` does not stand in for `physical.weightMeasurements`, and `mount` does not stand in for `mount.electronicContacts`.
-Every major canonical field group containing an established value must be traceable to `checked` in at least one source.
+Every major canonical field group containing an established value must be traceable to `checked` in at least one accepted source.
 Track `false` and an empty array as established values; do not require coverage for `null`, which remains unestablished.
-For a source whose URL is retained as an official product page, also record `officialProductPages`.
+For each URL in the canonical record's `officialProductPages`, add a matching entry in the research result's `sources` and include `officialProductPages` in that entry's `checked` array.
+If no official product page remains, use an empty array for `officialProductPages`. You do not need to include this field in `checked` in that case.
 Put release status, sale confirmation, licensing, and inclusion checks that have no canonical-record field under `decisionChecks`.
 Use `sources[].note` only when the structured fields cannot preserve a source-specific fact needed to review the decision.
 

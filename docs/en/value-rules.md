@@ -272,7 +272,8 @@ Some fields within each array entry may still be omitted.
 
 ## URLs and sources {#urls}
 
-Official product pages and other materials used to verify specifications are recorded in different locations.
+For each official product page in the canonical record's `officialProductPages`, record the same URL in the research result's `sources` and include `officialProductPages` in that entry's `checked` array.
+Record other evidence, such as specifications, manuals, and retailer pages, only in `sources`.
 
 === "Product pages"
 
@@ -323,7 +324,8 @@ Official product pages and other materials used to verify specifications are rec
             "lens.aperture",
             "lens.coverage",
             "lens.opticalConstruction",
-            "lens.focus"
+            "lens.focus",
+            "officialProductPages"
           ]
         },
         {
@@ -342,7 +344,7 @@ Official product pages and other materials used to verify specifications are rec
     ```
 
 When no eligible official product page remains, use an empty array for `officialProductPages` and retain the alternative evidence under `sources` in the research result.
-Remove tracking parameters and fragments from URLs, and do not record the same URL more than once.
+Remove tracking parameters and fragments from URLs. Record each URL only once within each array.
 
 ## Related pages
 

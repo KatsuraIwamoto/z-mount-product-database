@@ -272,7 +272,8 @@ NIKKOR Z 24-70mm f/2.8 S IIの`focus`を比較すると、レンズFull版には
 
 ## URLと情報源 {#urls}
 
-製品ページと、仕様確認に使った資料では、記録する場所が異なります。
+収録製品データの`officialProductPages`に登録する公式製品ページは、調査結果データの`sources`にも同じURLで記録し、その`checked`に`officialProductPages`を含めます。
+仕様書、マニュアル、販売店のページなど、公式製品ページ以外の根拠は`sources`にのみ記録します。
 
 === "製品ページ"
 
@@ -323,7 +324,8 @@ NIKKOR Z 24-70mm f/2.8 S IIの`focus`を比較すると、レンズFull版には
             "lens.aperture",
             "lens.coverage",
             "lens.opticalConstruction",
-            "lens.focus"
+            "lens.focus",
+            "officialProductPages"
           ]
         },
         {
@@ -342,7 +344,7 @@ NIKKOR Z 24-70mm f/2.8 S IIの`focus`を比較すると、レンズFull版には
     ```
 
 該当する公式製品ページが残っていない場合は、`officialProductPages`を空配列にし、代わりに使った根拠を調査結果データの`sources`に残します。
-URLからは追跡用のパラメーターとページ内位置を示すフラグメントを除き、同じURLを重複して記録しません。
+URLからは追跡用のパラメーターとページ内位置を示すフラグメントを除き、同じ配列内でURLを重複させません。
 
 ## 関連ページ
 

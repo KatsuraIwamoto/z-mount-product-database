@@ -1,14 +1,14 @@
 # Adapter research
 
-Use for independently marketed mount-conversion products under the policy routes
-in `SKILL.md`.
+Use this guide with the [research workflow](research-workflow.md) for independently
+marketed mount-conversion adapters.
 
 ## Paths and schemas
 
-- Research result: `research/results/adapters/<brand-id>/<adapter-id>.json`
+- Research result: `research/results/adapters/<brand-directory>/<result-id>.json`
 - Canonical record: `data/records/adapters/<brand-id>/<adapter-id>.json`
-- Research schema: `schemas/adapters/research-result.schema.json`
-- Canonical schema: `schemas/adapters/adapter-record.schema.json`
+- [Research schema](../../../../schemas/adapters/research-result.schema.json)
+- [Canonical schema](../../../../schemas/adapters/adapter-record.schema.json)
 
 ## Evidence and field mapping
 

@@ -1,6 +1,7 @@
 # adapters/research-result.schema.json
 
-`research/results/adapters/<brand-id>/<result-id>.json`に置く、調査結果データ1件を検証します。
+`research/results/adapters/<brand-directory>/<result-id>.json`に置く調査結果データ1件を検証します。
+`<brand-directory>`には`subject.brandId`の値を使い、`null`の場合は`unattributed`を使います。
 一つのマウントアダプター候補について、現在の収録判断、確認した情報源、未解決の確認事項を記録します。
 
 ## 収録判断の3状態
@@ -119,19 +120,23 @@
 | 識別情報 | `subject`のメーカーID、ブランドID、製品名が収録製品データの`identity`と一致する |
 | 確認日 | `reviewedOn`が`dataVersion`の日付より後にならない |
 | 製品の日付 | `lifecycle.announcementDate`と`lifecycle.officialDesignations[].observedOn`が`reviewedOn`より後にならない |
-| 情報源の範囲 | 収録製品データに確認済みの値がある主要フィールド群を、いずれかの情報源の`checked`が覆う |
+| 情報源の範囲 | 確認済みの値を含む主要フィールド群ごとに、根拠として採用できる情報源が少なくとも一つあり、その`checked`に該当するパスがある |
 
 `checked`を変更しただけでは、`reviewedOn`を更新しません。
 収録製品データの確定値または`checked`の対象を変更する場合は、関係する情報源を再確認し、現在の判断と情報源を実際に確認した日を記録します。
 
 `false`と空配列も確認済みの値として扱い、`null`は対象外です。
+`officialProductPages`は、登録したURLごとに、同じURLの情報源の`checked`に`officialProductPages`を含めます。
+`officialProductPages`が空配列の場合は、`checked`に追加する必要はありません。
 
 ## 情報源の分類と確認項目
 
-`publisherRelationship`には、次の値を使用できます。
+このリポジトリの調査結果では、`publisherRelationship`に次の値を使います。
 
-- `manufacturer-or-brand`、`authorized-distributor`、`authorized-retailer`
-- `retailer`、`crowdfunding-platform`、`independent-publication`、`unknown`
+- `manufacturer-or-brand`、`authorized-distributor`、`retailer`
+- `crowdfunding-platform`、`independent-publication`、`unknown`
+
+販売店は`retailer`として記録します。製品情報の根拠に使える販売店は[調査ガイド](../../../research.md#record-sources)で確認してください。
 
 `sourceType`には、次の値を使用できます。
 

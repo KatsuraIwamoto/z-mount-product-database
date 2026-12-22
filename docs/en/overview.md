@@ -8,7 +8,7 @@ This page explains what is in scope and how inclusion decisions are made.
 
 ## Confirming inclusion {#inclusion-criteria}
 
-Include a candidate only after an official product release announcement or confirmed sale or availability.
+Include a candidate only after an official product release announcement or [confirmation of sale or availability](research.md#record-sources).
 Use the official product release-announcement date for `lifecycle.announcementDate`, never a development-announcement date.
 If only a development announcement is available, the candidate remains a `needs-review` research result until a product release announcement or sale can be confirmed.
 
@@ -68,8 +68,8 @@ Examples include:
 Official product pages, specifications, manuals, and similar sources from the manufacturer or brand are preferred for inclusion decisions and product information.
 
 When an official product page for the exact product is unavailable, a crowdfunding page operated by the manufacturer, corporate investor-relations material or a press release, or a product or announcement page from an authorized distributor may be used as evidence.
-An authorized retailer's product page may corroborate that a Z-mount version was released or confirm a manufacturer-published model number.
-It is not treated as an official product page.
+If official sources and authorized distributors leave a field unresolved or a necessary view missing, check the product pages and images of the major retailers listed in the [research guide](research.md#check-product-sources).
+Use retailer information only to fill those gaps. Retailer pages do not qualify as official product pages.
 
 Do not infer information that cannot be confirmed by a source accepted under these rules.
 When sources conflict, do not choose one without supporting evidence.
