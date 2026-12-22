@@ -6,7 +6,7 @@
     "brandId": "vivitar",
     "name": "T2/T-Mount to Nikon Z Mount Adapter"
   },
-  "reviewedOn": "2026-09-19",
+  "reviewedOn": "2026-12-22",
   "decision": {
     "status": "included",
     "recordId": "vivitar-hf-t2-nik-z"
@@ -14,7 +14,7 @@
   "sources": [
     {
       "url": "https://www.thetedstore.com/products/viv-t2-nik-z-us",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "retailer-listing",
       "checked": [
         "identity",
@@ -27,7 +27,7 @@
     },
     {
       "url": "https://www.thetedstore.com/cdn/shop/files/5e747542-7e7c-4c7c-bce2-0afe82e50f31.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "mechanisms",
@@ -39,7 +39,7 @@
     },
     {
       "url": "https://www.thetedstore.com/cdn/shop/files/57ab39ee-afad-4b9f-bf97-8468691c272e.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "mechanisms",
@@ -48,7 +48,7 @@
     },
     {
       "url": "https://www.thetedstore.com/cdn/shop/files/2c0917b5-a6e3-4bf3-9285-74ccae943cd4.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "electronics",
@@ -59,7 +59,7 @@
     },
     {
       "url": "https://www.thetedstore.com/cdn/shop/files/64039c2e-5c3d-4332-89cd-49ca421fdce2.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "conversionOptics",
@@ -75,11 +75,33 @@
         "identity",
         "identity.modelNumberOptions",
         "mountConfigurations",
-        "lifecycle"
+        "lifecycle",
+        "electronics"
       ],
       "decisionChecks": [
+        "availability",
         "release-status"
+      ],
+      "note": "The original B&H listing rules out electronic communication, autofocus and automatic exposure control."
+    },
+    {
+      "url": "https://www.bhphotovideo.com/images/images2500x2500/vivitar_hf_t2_nik_z_t_mount_to_nikon_z_mount_1494991.jpg",
+      "publisherRelationship": "retailer",
+      "sourceType": "image",
+      "checked": [
+        "identity",
+        "mountConfigurations",
+        "electronics"
       ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/search?q=HF-T2-NIK-Z",
+      "publisherRelationship": "retailer",
+      "sourceType": "collection",
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "B&H lists this Vivitar model as no longer available from its store."
     },
     {
       "url": "https://www.vivitar.com/pages/about-us",
@@ -91,6 +113,8 @@
     }
   ],
   "unresolved": [
-    "Is the screw-secured T-mount insert user-adjustable for lens orientation, and what adjustment procedure applies?"
+    "Is the screw-secured T-mount insert user-adjustable for lens orientation, and what adjustment procedure applies?",
+    "Does the adapter contain any optical elements for mount conversion?",
+    "Does the adapter have a tripod socket, foot, collar, or other tripod support?"
   ]
 }

@@ -113,9 +113,8 @@
     "Has a Nikon Z firmware release been published for this lens?",
     "Can published documentation explicitly confirm the absence of optical stabilization? The canonical value is false at the dataset maintainer's explicit direction on 2026-11-14; the inspected official sources do not explicitly state its absence.",
     "Can operating documentation explicitly identify the front ring as the focus ring and describe its operation? Its presence was visually rechecked in the official product imagery; the focus-ring classification follows the dataset maintainer's identification on 2026-11-14.",
-    "Can an accessible, eligible Nikon Z dealer listing resolve the focusing-distance and angle-orientation discrepancies and document the package contents? On 2026-11-14, https://shop.lnwgadget.com/en-th/products/meike-58mm-f1-2-mix-aps-c-autofocus-lens returned a live 404 and its authorization was not established. The B&H link in the Daily Camera News announcement leads to a search rather than an exact product page; no usable B&H product listing was verified.",
     "Will Meike correct the 0.62 mm wording in the close-focus graphic? The canonical 0.62 m follows the explicit E/Z/X specification table; the graphic unit is assessed as a typographical error, rather than an alternative physically plausible minimum focusing distance.",
     "Are White and Black and White finishes offered for Nikon Z? The current Z-specific official page and catalog expose Black and Silver, which are recorded; earlier four-color observations are not used to establish additional Z variants.",
-    "Can an exact-model B&H listing provide supplementary specifications? The live B&H site search on 2026-11-14 reported no exact match for this model; similar older lenses and other Air focal lengths are not treated as evidence."
+    "Can a B&H listing for the Nikon Z version of the AF 58mm F1.2 MIX clarify the minimum focus distance, the angle of view along each axis and the package contents?"
   ]
 }

@@ -63,7 +63,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/c/product/1912599-REG/simmod_apsara_lumiere_75_nikon_z_mount_apsara_lumiere_lens_nikon.html",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "retailer-listing",
       "checked": [
         "identity",
@@ -106,7 +106,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/images/fb/simmod_apsara_lumiere_75_nikon_z_mount_apsara_lumiere_lens_nikon_1912599.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "controls",
@@ -117,6 +117,6 @@
   "unresolved": [
     "Confirm the measurement conditions for the published 780 g mass and 116 mm length; the official table does not identify caps, mount-specific conditions, or focus position.",
     "Obtain identifiable Nikon Z rear, underside, and opposite-side images to complete the control and mount inspection; the retailer image shows only one side. Confirm the interchangeability procedure and focus-related length behavior.",
-    "Confirm minimum aperture and supplied accessories from manufacturer or distributor evidence; retailer specifications and package lists alone are not accepted for those values."
+    "What is the minimum aperture, and which accessories come with the Nikon Z version?"
   ]
 }

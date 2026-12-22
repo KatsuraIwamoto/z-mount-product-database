@@ -3,13 +3,13 @@
   "datasetName": "Z Mount Adapter Database",
   "datasetVariant": "full",
   "schemaVersion": "1.0.0",
-  "dataVersion": "2026.12.12",
+  "dataVersion": "2026.12.22",
   "creator": "Katsura Iwamoto",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
   "recordCount": 447,
-  "contentHash": "sha256:84a64958d2fc3aa73642e7a907bba516c8b94883768166de7c5e874c7fda1a32",
+  "contentHash": "sha256:0b9dc72ccf7dd943183e81c6c4da7945b2986d14802e20755f361151d5467d8a",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -643,7 +643,7 @@
         "brandId": "7artisans",
         "productName": "Leica M to Nikon Z Lens Adapter",
         "modelNumberOptions": [
-          "M-Z RING TG"
+          "LM-NZ"
         ],
         "alternateNames": null,
         "variants": null
@@ -654,15 +654,15 @@
       },
       "officialProductPages": [
         {
-          "url": "https://7artisans.co.uk/products/leica-m-adapters",
+          "url": "https://www.7artisans.com/prod_view.aspx?id=423&nid=3&typeid=95",
           "pageFamilies": [
             "home-country"
           ],
-          "region": "GB",
-          "language": "en",
+          "region": "CN",
+          "language": "zh-CN",
           "publisher": {
-            "type": "authorized-distributor",
-            "name": "7Artisans UK"
+            "type": "manufacturer-or-brand",
+            "name": "7Artisans"
           }
         }
       ],
@@ -686,7 +686,7 @@
         "lensPowerTransmission": false,
         "recordingTriggerTransmission": false
       },
-      "mechanisms": [],
+      "mechanisms": null,
       "physical": {
         "dimensionMeasurements": null,
         "weightMeasurements": null,
@@ -704,7 +704,9 @@
         "manufacturerId": "7artisans",
         "brandId": "7artisans",
         "productName": "Close Focus Adapter for Leica M to Nikon Z",
-        "modelNumberOptions": null,
+        "modelNumberOptions": [
+          "LM-Z Close Focus"
+        ],
         "alternateNames": null,
         "variants": null
       },
@@ -714,15 +716,15 @@
       },
       "officialProductPages": [
         {
-          "url": "https://7artisans.co.uk/products/close-focus-adapter-for-leica-m",
+          "url": "https://www.7artisans.com/prod_view.aspx?id=434&nid=3&typeid=22",
           "pageFamilies": [
             "home-country"
           ],
-          "region": "GB",
-          "language": "en",
+          "region": "CN",
+          "language": "zh-CN",
           "publisher": {
-            "type": "authorized-distributor",
-            "name": "7Artisans UK"
+            "type": "manufacturer-or-brand",
+            "name": "7Artisans"
           }
         }
       ],
@@ -33717,14 +33719,10 @@
         "dimensionMeasurements": null,
         "weightMeasurements": null,
         "officialEnvironmentalProtectionClaims": null,
-        "tripodSupport": {
-          "present": false
-        }
+        "tripodSupport": null
       },
       "electronicServices": null,
-      "conversionOptics": {
-        "present": false
-      }
+      "conversionOptics": null
     },
     {
       "id": "vocas-z-mount-to-lpl-adapter",

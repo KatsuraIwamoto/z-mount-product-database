@@ -6,7 +6,7 @@
     "brandId": "7artisans",
     "productName": "Leica M to Nikon Z Lens Adapter",
     "modelNumberOptions": [
-      "M-Z RING TG"
+      "LM-NZ"
     ],
     "alternateNames": null,
     "variants": null
@@ -17,15 +17,15 @@
   },
   "officialProductPages": [
     {
-      "url": "https://7artisans.co.uk/products/leica-m-adapters",
+      "url": "https://www.7artisans.com/prod_view.aspx?id=423&nid=3&typeid=95",
       "pageFamilies": [
         "home-country"
       ],
-      "region": "GB",
-      "language": "en",
+      "region": "CN",
+      "language": "zh-CN",
       "publisher": {
-        "type": "authorized-distributor",
-        "name": "7Artisans UK"
+        "type": "manufacturer-or-brand",
+        "name": "7Artisans"
       }
     }
   ],
@@ -49,7 +49,7 @@
     "lensPowerTransmission": false,
     "recordingTriggerTransmission": false
   },
-  "mechanisms": [],
+  "mechanisms": null,
   "physical": {
     "dimensionMeasurements": null,
     "weightMeasurements": null,

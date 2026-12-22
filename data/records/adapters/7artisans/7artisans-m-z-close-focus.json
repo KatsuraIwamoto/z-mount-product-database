@@ -5,7 +5,9 @@
     "manufacturerId": "7artisans",
     "brandId": "7artisans",
     "productName": "Close Focus Adapter for Leica M to Nikon Z",
-    "modelNumberOptions": null,
+    "modelNumberOptions": [
+      "LM-Z Close Focus"
+    ],
     "alternateNames": null,
     "variants": null
   },
@@ -15,15 +17,15 @@
   },
   "officialProductPages": [
     {
-      "url": "https://7artisans.co.uk/products/close-focus-adapter-for-leica-m",
+      "url": "https://www.7artisans.com/prod_view.aspx?id=434&nid=3&typeid=22",
       "pageFamilies": [
         "home-country"
       ],
-      "region": "GB",
-      "language": "en",
+      "region": "CN",
+      "language": "zh-CN",
       "publisher": {
-        "type": "authorized-distributor",
-        "name": "7Artisans UK"
+        "type": "manufacturer-or-brand",
+        "name": "7Artisans"
       }
     }
   ],

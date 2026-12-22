@@ -99,7 +99,7 @@
     "Are any model numbers, alternate official names or finish variants published?",
     "Can the official introduction video at https://www.youtube.com/watch?v=B6OUKzN7zs0 provide the missing exterior views? The browser remained in a pre-roll advertisement and no transcript was available during this check.",
     "Can published documentation explicitly confirm the absence of optical stabilization? The canonical value is false at the dataset maintainer's explicit direction on 2026-11-14; the inspected official sources do not explicitly state its absence.",
-    "Can an authorized dealer provide additional Nikon Z-specific operating documentation or exterior views for the remaining questions? The exact-model listings at https://www.ginichi.com/shop/g/g50995/ and https://www.mapcamera.com/item/4530076235182 were inspected on 2026-11-14 but did not resolve these gaps. Ginichi explicitly places the click/declick aperture description under the E-mount version, so it does not establish that feature for Nikon Z.",
+    "Can the aperture ring on the Nikon Z version switch between clicked and clickless operation? Ginichi describes this feature for the Sony E version.",
     "Can a B&H listing for the new full-frame Z version establish the supplied caps and other missing specifications? The inspected listing https://www.bhphotovideo.com/c/product/1733758-REG/voigtlander_ba369b_nokton_35mm_f_1_2_lens.html identifies the older APS-C lens (230 g, 46 mm filter, eight elements in six groups); its accessory and stabilization specifications do not apply to this product."
   ]
 }

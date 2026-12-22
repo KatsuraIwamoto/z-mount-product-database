@@ -36,7 +36,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/c/product/1912596-REG/simmod_apsara_lumiere_50_nikon_z_mount_apsara_lumiere_lens_nikon.html",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "retailer-listing",
       "checked": [
         "identity",
@@ -99,7 +99,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/images/fb/simmod_apsara_lumiere_50_nikon_z_mount_apsara_lumiere_lens_nikon_1912596.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "controls",
@@ -112,6 +112,6 @@
     "Obtain identifiable Nikon Z rear, underside, and opposite-side images to complete the control and mount inspection; the retailer image shows only one side. Confirm the interchangeability procedure and focus-related length behavior.",
     "Resolve the focus-rotation conflict: the earlier Simmod product description states 300 degrees, while the current APSARA specification table and Nikon Z retailer listing state 270 degrees. The previously recorded 300-degree value is retained pending clarification.",
     "Resolve the inconsistent gram and pound equivalents in the official specification table; the native gram value agrees with the Nikon Z retailer listing.",
-    "Confirm minimum aperture and supplied accessories from manufacturer or distributor evidence; retailer specifications and package lists alone are not accepted for those values."
+    "What is the minimum aperture, and which accessories come with the Nikon Z version?"
   ]
 }
