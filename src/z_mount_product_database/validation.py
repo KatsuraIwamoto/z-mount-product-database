@@ -984,7 +984,19 @@ def _research_diagnostics(
 
 
 def _research_source_metadata_diagnostics(root: Path) -> list[Diagnostic]:
-    sources_by_url: dict[str, dict[tuple[str, str], set[str]]] = {}
+    """Report conflicting source types and brand-specific publisher roles for a shared URL.
+
+    Args:
+        root: Repository root containing both research datasets.
+
+    Returns:
+        Diagnostics for offending sources, or an empty list when metadata is consistent.
+
+    Raises:
+        RepositoryError: A research result cannot be read as a JSON object.
+    """
+    diagnostics: list[Diagnostic] = []
+    sources_by_url: dict[str, list[tuple[str, str, str, str]]] = {}
     for path in sorted((root / "research" / "results").glob("*/*/*.json")):
         display_path = _relative(root, path)
         result = _json_object(load_json(path), display_path)
@@ -997,28 +1009,40 @@ def _research_source_metadata_diagnostics(root: Path) -> list[Diagnostic]:
             url = source.get("url")
             relationship = source.get("publisherRelationship")
             source_type = source.get("sourceType")
-            if not all(isinstance(value, str) for value in (url, relationship, source_type)):
+            if not (
+                isinstance(url, str)
+                and isinstance(relationship, str)
+                and isinstance(source_type, str)
+            ):
                 continue
             source_path = f"{display_path}/sources/{index}"
-            metadata = sources_by_url.setdefault(cast("str", url), {})
-            metadata.setdefault((cast("str", relationship), cast("str", source_type)), set()).add(
-                source_path
+            sources_by_url.setdefault(url, []).append(
+                (path.parent.name, relationship, source_type, source_path)
             )
 
-    diagnostics: list[Diagnostic] = []
-    for url, metadata in sorted(sources_by_url.items()):
-        if len(metadata) < 2:
+    for url, entries in sorted(sources_by_url.items()):
+        if len(entries) < 2:
             continue
-        paths = sorted(path for metadata_paths in metadata.values() for path in metadata_paths)
-        values = ", ".join(
-            f"{relationship}/{source_type}" for relationship, source_type in sorted(metadata)
-        )
-        diagnostics.append(
-            Diagnostic(
-                paths[0],
-                f"source URL {url!r} has inconsistent metadata: {values}",
+        # A catalog has one page type, but its publisher can make one brand and distribute another.
+        source_types = {source_type for _, _, source_type, _ in entries}
+        groups: dict[str, dict[tuple[str, str], list[str]]] = {}
+        for brand, relationship, source_type, source_path in entries:
+            group = brand if len(source_types) == 1 else ""
+            metadata = groups.setdefault(group, {})
+            metadata.setdefault((relationship, source_type), []).append(source_path)
+        for metadata in groups.values():
+            if len(metadata) < 2:
+                continue
+            first_path = min(path for paths in metadata.values() for path in paths)
+            values = ", ".join(
+                f"{relationship}/{source_type}" for relationship, source_type in sorted(metadata)
             )
-        )
+            diagnostics.append(
+                Diagnostic(
+                    first_path,
+                    f"source URL {url!r} has inconsistent metadata: {values}",
+                )
+            )
     return diagnostics
 
 

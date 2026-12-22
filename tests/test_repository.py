@@ -386,31 +386,64 @@ def test_lens_semantics_do_not_match_specialized_name_substrings(tmp_path: Path)
     assert _record_semantics(tmp_path, path, record, set()) == []
 
 
-def test_research_source_metadata_must_be_consistent_for_the_same_url(tmp_path: Path) -> None:
-    for namespace, source_type in (("lenses", "catalog"), ("adapters", "collection")):
-        path = tmp_path / "research/results" / namespace / "example" / f"{namespace}.json"
+@pytest.mark.parametrize(
+    ("brand", "relationship", "source_type", "conflict"),
+    [
+        ("example", "manufacturer-or-brand", "collection", True),
+        ("other", "authorized-distributor", "collection", True),
+        ("example", "authorized-distributor", "catalog", True),
+        ("other", "authorized-distributor", "catalog", False),
+    ],
+)
+def test_shared_source_type_is_global_and_relationship_is_per_brand(
+    tmp_path: Path, brand: str, relationship: str, source_type: str, conflict: bool
+) -> None:
+    """Require one page type per URL and one publisher role per brand across datasets.
+
+    Args:
+        tmp_path: Temporary repository for the two research results.
+        brand: Brand of the lens in the shared catalog.
+        relationship: Publisher's role for the lens brand.
+        source_type: Page type recorded for the lens.
+        conflict: Whether the two source entries should trigger a diagnostic.
+
+    Raises:
+        OSError: Fixture creation failed and may have left partial files under tmp_path.
+        RepositoryError: A temporary result could not be read as a JSON object.
+    """
+    for namespace, brand_id, role, page_type in (
+        ("adapters", "example", "manufacturer-or-brand", "catalog"),
+        ("lenses", brand, relationship, source_type),
+    ):
+        path = tmp_path / "research/results" / namespace / brand_id / f"{namespace}.json"
         path.parent.mkdir(parents=True)
         path.write_text(
             json.dumps(
                 {
+                    "subject": {"brandId": brand_id},
                     "sources": [
                         {
                             "url": "https://example.com/products",
-                            "publisherRelationship": "manufacturer-or-brand",
-                            "sourceType": source_type,
+                            "publisherRelationship": role,
+                            "sourceType": page_type,
                         }
-                    ]
+                    ],
                 }
-            )
+            ),
+            encoding="utf-8",
         )
 
-    assert _research_source_metadata_diagnostics(tmp_path) == [
-        Diagnostic(
-            "research/results/adapters/example/adapters.json/sources/0",
-            "source URL 'https://example.com/products' has inconsistent metadata: "
-            "manufacturer-or-brand/catalog, manufacturer-or-brand/collection",
+    diagnostics = _research_source_metadata_diagnostics(tmp_path)
+    if conflict:
+        assert len(diagnostics) == 1
+        assert diagnostics[0].path == "research/results/adapters/example/adapters.json/sources/0"
+        assert "source URL 'https://example.com/products' has inconsistent metadata" in (
+            diagnostics[0].message
         )
-    ]
+        assert "manufacturer-or-brand/catalog" in diagnostics[0].message
+        assert f"{relationship}/{source_type}" in diagnostics[0].message
+    else:
+        assert diagnostics == []
 
 
 def test_uri_format_validation_is_active() -> None:
