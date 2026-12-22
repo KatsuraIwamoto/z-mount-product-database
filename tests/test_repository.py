@@ -386,31 +386,64 @@ def test_lens_semantics_do_not_match_specialized_name_substrings(tmp_path: Path)
     assert _record_semantics(tmp_path, path, record, set()) == []
 
 
-def test_research_source_metadata_must_be_consistent_for_the_same_url(tmp_path: Path) -> None:
-    for namespace, source_type in (("lenses", "catalog"), ("adapters", "collection")):
-        path = tmp_path / "research/results" / namespace / "example" / f"{namespace}.json"
+@pytest.mark.parametrize(
+    ("brand", "relationship", "source_type", "conflict"),
+    [
+        ("example", "manufacturer-or-brand", "collection", True),
+        ("other", "authorized-distributor", "collection", True),
+        ("example", "authorized-distributor", "catalog", True),
+        ("other", "authorized-distributor", "catalog", False),
+    ],
+)
+def test_shared_source_type_is_global_and_relationship_is_per_brand(
+    tmp_path: Path, brand: str, relationship: str, source_type: str, conflict: bool
+) -> None:
+    """Require one page type per URL and one publisher role per brand across datasets.
+
+    Args:
+        tmp_path: Temporary repository for the two research results.
+        brand: Brand of the lens in the shared catalog.
+        relationship: Publisher's role for the lens brand.
+        source_type: Page type recorded for the lens.
+        conflict: Whether the two source entries should trigger a diagnostic.
+
+    Raises:
+        OSError: Fixture creation failed and may have left partial files under tmp_path.
+        RepositoryError: A temporary result could not be read as a JSON object.
+    """
+    for namespace, brand_id, role, page_type in (
+        ("adapters", "example", "manufacturer-or-brand", "catalog"),
+        ("lenses", brand, relationship, source_type),
+    ):
+        path = tmp_path / "research/results" / namespace / brand_id / f"{namespace}.json"
         path.parent.mkdir(parents=True)
         path.write_text(
             json.dumps(
                 {
+                    "subject": {"brandId": brand_id},
                     "sources": [
                         {
                             "url": "https://example.com/products",
-                            "publisherRelationship": "manufacturer-or-brand",
-                            "sourceType": source_type,
+                            "publisherRelationship": role,
+                            "sourceType": page_type,
                         }
-                    ]
+                    ],
                 }
-            )
+            ),
+            encoding="utf-8",
         )
 
-    assert _research_source_metadata_diagnostics(tmp_path) == [
-        Diagnostic(
-            "research/results/adapters/example/adapters.json/sources/0",
-            "source URL 'https://example.com/products' has inconsistent metadata: "
-            "manufacturer-or-brand/catalog, manufacturer-or-brand/collection",
+    diagnostics = _research_source_metadata_diagnostics(tmp_path)
+    if conflict:
+        assert len(diagnostics) == 1
+        assert diagnostics[0].path == "research/results/adapters/example/adapters.json/sources/0"
+        assert "source URL 'https://example.com/products' has inconsistent metadata" in (
+            diagnostics[0].message
         )
-    ]
+        assert "manufacturer-or-brand/catalog" in diagnostics[0].message
+        assert f"{relationship}/{source_type}" in diagnostics[0].message
+    else:
+        assert diagnostics == []
 
 
 def test_uri_format_validation_is_active() -> None:
@@ -1358,6 +1391,7 @@ def test_research_checked_coverage_uses_exact_paths_and_value_states() -> None:
 
 
 def test_research_checked_coverage_respects_source_relationships() -> None:
+    """Accept distributor facts and limit retailer images to visible attributes."""
     record: dict[str, Any] = {
         "identity": {
             "productName": "Example",
@@ -1386,7 +1420,7 @@ def test_research_checked_coverage_respects_source_relationships() -> None:
             record,
             [
                 {
-                    "publisherRelationship": "authorized-retailer",
+                    "publisherRelationship": "authorized-distributor",
                     "checked": list(coverage_paths),
                 }
             ],
@@ -1397,7 +1431,8 @@ def test_research_checked_coverage_respects_source_relationships() -> None:
 
     assert validation_module._accepted_checked_paths(
         {
-            "publisherRelationship": "authorized-retailer",
+            "url": "https://www.bhphotovideo.com/images/adapter.jpg",
+            "publisherRelationship": "retailer",
             "sourceType": "image",
             "checked": [
                 "identity",
@@ -1434,6 +1469,16 @@ def test_research_checked_coverage_respects_source_relationships() -> None:
     ) == len(coverage_paths)
 
 
+def test_invalid_publisher_relationship_cannot_support_product_fields() -> None:
+    """Ignore a non-string publisher relationship while reporting schema errors."""
+    assert (
+        validation_module._accepted_checked_paths(
+            {"publisherRelationship": ["retailer"], "checked": ["identity"]}
+        )
+        == set()
+    )
+
+
 @pytest.mark.parametrize("host", ["bhphotovideo.com", "www.bhphotovideo.com"])
 def test_major_retailer_supplemental_coverage(host: str) -> None:
     source = {
@@ -1450,22 +1495,45 @@ def test_major_retailer_supplemental_coverage(host: str) -> None:
     assert validation_module._accepted_checked_paths(source) == {"lens.stabilization"}
 
 
+def test_bh_image_host_only_supports_visible_fields_from_images() -> None:
+    """Accept visible contacts on B&H's image host but reject weights and listings."""
+    source = {
+        "url": "https://static.bhphoto.com/images/adapter.jpg",
+        "publisherRelationship": "retailer",
+        "sourceType": "image",
+        "checked": ["electronics", "physical.weightMeasurements", "officialProductPages"],
+    }
+    assert validation_module._accepted_checked_paths(source) == {"electronics"}
+
+    source["sourceType"] = "retailer-listing"
+    assert validation_module._accepted_checked_paths(source) == set()
+
+
+@pytest.mark.parametrize("source_type", ["retailer-listing", "image"])
 @pytest.mark.parametrize(
     "url",
     [
+        "https://bhphoto.com/images/example.jpg",
+        "https://static.bhphoto.com.example.org/images/example.jpg",
         "https://bhphotovideo.com.example.org/product",
         "https://bhphotovideo.com@example.org/product",
         "https://example.org/bhphotovideo.com/product",
         "https://[invalid/product",
     ],
 )
-def test_major_retailer_coverage_rejects_other_hosts(url: str) -> None:
+def test_major_retailer_coverage_rejects_other_hosts(url: str, source_type: str) -> None:
+    """Reject coverage from unlisted hosts even when a retailer links to the image.
+
+    Args:
+        url: A source URL with an unlisted or malformed host.
+        source_type: The retail listing or image being checked independently.
+    """
     assert (
         validation_module._accepted_checked_paths(
             {
                 "url": url,
                 "publisherRelationship": "retailer",
-                "sourceType": "retailer-listing",
+                "sourceType": source_type,
                 "checked": ["lens.stabilization"],
             }
         )
@@ -1473,14 +1541,14 @@ def test_major_retailer_coverage_rejects_other_hosts(url: str) -> None:
     )
 
 
-@pytest.mark.parametrize("relationship", ["authorized-retailer", "retailer"])
-def test_retailer_images_preserve_mount_and_model_number_coverage(relationship: str) -> None:
+def test_major_retailer_images_preserve_mount_and_model_number_coverage() -> None:
+    """Accept mount and model markings in an eligible retailer's image."""
     paths = {"identity.modelNumberOptions", "mount", "mount.adapter", "mountConfigurations"}
     assert (
         validation_module._accepted_checked_paths(
             {
                 "url": "https://www.bhphotovideo.com/images/example.jpg",
-                "publisherRelationship": relationship,
+                "publisherRelationship": "retailer",
                 "sourceType": "image",
                 "checked": list(paths),
             }
@@ -1489,14 +1557,35 @@ def test_retailer_images_preserve_mount_and_model_number_coverage(relationship: 
     )
 
 
-def test_authorized_retailer_is_not_an_official_product_page() -> None:
-    assert validation_module._accepted_checked_paths(
-        {
-            "publisherRelationship": "authorized-retailer",
-            "sourceType": "retailer-listing",
-            "checked": ["officialProductPages", "lens.stabilization"],
-        }
-    ) == {"lens.stabilization"}
+@pytest.mark.parametrize("dataset", ["lenses", "adapters"])
+def test_research_rejects_legacy_retailer_relationship(tmp_path: Path, dataset: str) -> None:
+    """Reject the legacy value even for a listed retailer used only to check availability.
+
+    Args:
+        tmp_path: Isolated repository root supplied by pytest.
+        dataset: Research directory to check.
+
+    Raises:
+        OSError: Setup failed and may have left a partial fixture under tmp_path.
+        RepositoryError: The temporary result could not be read as a JSON object.
+    """
+    path = tmp_path / "research/results" / dataset / "example/example.json"
+    path.parent.mkdir(parents=True)
+    source = {
+        "url": "https://www.bhphotovideo.com/c/product/example.html",
+        "publisherRelationship": "authorized-retailer",
+        "sourceType": "retailer-listing",
+        "decisionChecks": ["availability"],
+    }
+    path.write_text(json.dumps({"sources": [source]}), encoding="utf-8")
+
+    assert _research_source_metadata_diagnostics(tmp_path) == [
+        Diagnostic(
+            f"research/results/{dataset}/example/example.json/sources/0/publisherRelationship",
+            "use 'retailer' for retail sources",
+        )
+    ]
+    assert validation_module._accepted_checked_paths({**source, "checked": ["identity"]}) == set()
 
 
 def test_lifecycle_dates_must_not_postdate_the_paired_research_review(tmp_path: Path) -> None:

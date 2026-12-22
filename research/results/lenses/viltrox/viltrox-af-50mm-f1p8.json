@@ -53,7 +53,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/c/product/1678083-REG/viltrox_af_50_1_8_z_af_50mm_f_1_8_z.html",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "retailer-listing",
       "checked": [
         "identity",
@@ -75,7 +75,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/cdn-cgi/image/fit=scale-down,width=500,quality=95/https://www.bhphotovideo.com/images/images500x500/viltrox_af_50_1_8_z_af_50mm_f_1_8_z_1639423256_1678083.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "identity",
@@ -85,8 +85,12 @@
     }
   ],
   "unresolved": [
-    "What standardized special-element category matches the dealer wording two high transparent elements? It is not silently converted to high-refractive-index glass without primary clarification.",
-    "Can full Nikon Z directional images and primary documentation establish blade count, aperture click behavior, weather protection, tripod support and retractability? The official product URL remains inaccessible and the inspected authorized-dealer Z side image does not cover all directions.",
-    "Can manufacturer/authorized-distributor evidence confirm dealer-only specifications and supplied accessories (70 x 89.9 mm, 390 g, 55 mm filter, 47.6 degrees, 11/10 optics, 1 ED/2 ASP/nano coating, 0.55 m/0.1x, micro-USB and supplied hood/caps)? Authorized-retailer descriptive text is not accepted for these facts; these new values are not populated. Only the visually established rings and existing officially supported facts are retained."
+    "What type of glass does the phrase \"two high transparent elements\" refer to?",
+    "How many diaphragm blades does the Nikon Z version have, and does the aperture ring have click stops?",
+    "What weather protection does Viltrox claim, and do complete exterior views show a tripod mount or a mechanism for retracting the lens for storage?",
+    "Do the listed dimensions of 70 × 89.9 mm, weight of 390 g and 55 mm filter thread apply to the Nikon Z version?",
+    "Does the Nikon Z version have a 47.6° angle of view, a minimum focus distance of 0.55 m and a maximum magnification of 0.1×?",
+    "Does the optical design use 11 elements in 10 groups, including one ED element and two aspherical elements, and does it use a nano coating?",
+    "Does the Nikon Z version have a Micro-USB port, and does it come with a hood and front and rear caps?"
   ]
 }

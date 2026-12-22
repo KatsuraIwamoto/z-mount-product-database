@@ -31,9 +31,9 @@ A mount selector or shared gallery is not proof that every image shows the selec
 When inspecting exterior components, check the top, bottom, left, and right sides
 relative to the product. Add front, rear, or covered-area views as needed. Repeated
 angles, crops, reflections, and occlusions do not resolve missing coverage. If a
-view is missing, you can still record a clearly visible component. Do not infer
-absence in unseen areas. Report any remaining blind spots that affect a conclusion.
-Keep inspection logs out of the data.
+view is missing, you can still record a clearly visible component. Images alone
+cannot establish absence in unseen areas. Report any remaining blind spots that
+affect a conclusion. Keep inspection logs out of the data.
 
 Separate a visible part from its movement and function. A grooved ring may be decorative.
 A seam need not be a movable or detachable joint. Seek official control diagrams or

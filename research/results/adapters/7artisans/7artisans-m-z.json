@@ -6,38 +6,78 @@
     "brandId": "7artisans",
     "name": "Leica M to Nikon Z Lens Adapter"
   },
-  "reviewedOn": "2026-09-16",
+  "reviewedOn": "2026-12-22",
   "decision": {
     "status": "included",
     "recordId": "7artisans-m-z"
   },
   "sources": [
     {
-      "url": "https://7artisans.co.uk/products/leica-m-adapters",
-      "publisherRelationship": "authorized-distributor",
+      "url": "https://www.7artisans.com/prod_view.aspx?id=423&nid=3&typeid=95",
+      "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
+        "lifecycle",
+        "officialProductPages",
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms",
+        "physical.weightMeasurements"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/a/new/1717403/7artisans_photoelectric_m_z_ring_tg_leica_transfer_ring_for.html/specs",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms",
+        "physical.weightMeasurements"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/1717403-REG/7artisans_photoelectric_m_z_ring_tg_leica_transfer_ring_for.html/reviews",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "B&H marks a purchase of the Nikon Z version as verified."
+    },
+    {
+      "url": "https://www.bhphotovideo.com/images/fb/7artisans_photoelectric_m_z_ring_tg_leica_transfer_ring_for_1717403.jpg",
+      "publisherRelationship": "retailer",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms"
+      ]
+    },
+    {
+      "url": "https://7artisans.co.uk/products/leica-m-adapters",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
       "checked": [
         "identity",
         "lifecycle",
         "mountConfigurations",
         "electronics",
         "conversionOptics",
-        "mechanisms",
-        "officialProductPages"
-      ]
-    },
-    {
-      "url": "https://www.bhphotovideo.com/a/new/1717403/7artisans_photoelectric_m_z_ring_tg_leica_transfer_ring_for.html/specs",
-      "publisherRelationship": "authorized-retailer",
-      "sourceType": "specification",
-      "checked": [
-        "identity",
-        "identity.modelNumberOptions",
-        "mountConfigurations"
+        "mechanisms"
       ]
     }
   ],
   "unresolved": [
-    "Can exact Nikon Z front, rear and four-sided exterior images confirm the existing electronics, optical-path and mechanism assertions? The current UK gallery is shared across mounts; availability of an option does not identify the mount in its photograph."
+    "Does the M-Z RING TG code refer to the third-generation LM-NZ, and what is the weight of that version under specified measurement conditions?",
+    "Do complete exterior views or operating instructions establish whether the standard adapter has any additional mechanisms?"
   ]
 }

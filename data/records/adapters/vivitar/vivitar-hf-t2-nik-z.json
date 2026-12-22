@@ -41,12 +41,8 @@
     "dimensionMeasurements": null,
     "weightMeasurements": null,
     "officialEnvironmentalProtectionClaims": null,
-    "tripodSupport": {
-      "present": false
-    }
+    "tripodSupport": null
   },
   "electronicServices": null,
-  "conversionOptics": {
-    "present": false
-  }
+  "conversionOptics": null
 }

@@ -14,7 +14,7 @@
   "sources": [
     {
       "url": "https://www.big-photo.de/pdf/archiv/big-katalog/BIG-GESAMTKATALOG.pdf",
-      "publisherRelationship": "manufacturer-or-brand",
+      "publisherRelationship": "authorized-distributor",
       "sourceType": "catalog",
       "checked": [
         "identity",
@@ -25,7 +25,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/c/product/1840980-REG/7artisans_photoelectric_pl_z_adapter.html",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "retailer-listing",
       "checked": [
         "electronics",
@@ -38,7 +38,7 @@
     }
   ],
   "unresolved": [
-    "Can a current eligible Sprite PL-Z source and exact-Z images establish electronics, optics and mechanisms? The current B.I.G. catalog lists the newer PL 4-in-1 kit, and the B&H PL-Z listing photograph is engraved PL-L Mount. Neither establishes the Sprite Z exterior; retailer unavailability alone does not establish manufacturer discontinuation.",
-    "The existing B.I.G. catalog citation is retained as historical evidence for published facts; its current edition does not identify Sprite PL-Z. Reconfirmation requires a dated catalog or manufacturer source. B.I.G. is the catalog publisher and distributes 7Artisans."
+    "Can images of the Sprite PL-Z with the Nikon Z mount confirm the contacts, optical path and external mechanisms? The B&H photograph shows the PL-L marking.",
+    "Which dated B.I.G. catalog or 7Artisans document specifies the electronic functions of the dedicated Sprite PL-Z? The current catalog entry covers the newer PL 4-in-1 kit."
   ]
 }

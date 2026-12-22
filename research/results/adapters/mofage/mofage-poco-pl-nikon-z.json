@@ -14,7 +14,7 @@
   "sources": [
     {
       "url": "https://www.bhphotovideo.com/c/product/1775447-REG/mofage_s_z_poco_drop_in_filter_adapter.html",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "retailer-listing",
       "checked": [
         "identity",
@@ -65,7 +65,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/lit_files/1028251.pdf",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "manual",
       "checked": [
         "identity"
@@ -73,7 +73,7 @@
     },
     {
       "url": "https://www.bhphotovideo.com/images/fb/mofage_s_z_poco_drop_in_filter_adapter_1775447.jpg",
-      "publisherRelationship": "authorized-retailer",
+      "publisherRelationship": "retailer",
       "sourceType": "image",
       "checked": [
         "mechanisms",

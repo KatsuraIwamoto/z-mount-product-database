@@ -209,6 +209,8 @@ Source: `data/records/adapters/nikon/mount-adapter-ftz-ii.json`
 ```
 
 `true` means that support was confirmed, while `false` means that lack of support was confirmed.
+For `electronicContacts` alone, set the field to `false` even without an explicit statement about contacts if the [research criteria](research.md#adapter-electronic-contacts) are met.
+When `electronicContacts` is `false`, set `metadataTransmission` to `{"present": false}` and all six remaining fields in `electronics` to `false`.
 `metadataTransmission.standards` is `null` when transmission is confirmed but its standard is not identified.
 A field-level `null`, such as `lensPowerTransmission: null`, means that accepted published evidence does not establish support for that function.
 When the entire `electronics` value is `null`, no electronic-function information could be confirmed.

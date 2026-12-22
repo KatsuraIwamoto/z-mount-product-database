@@ -6,28 +6,77 @@
     "brandId": "7artisans",
     "name": "Close Focus Adapter for Leica M to Nikon Z"
   },
-  "reviewedOn": "2026-09-16",
+  "reviewedOn": "2026-12-22",
   "decision": {
     "status": "included",
     "recordId": "7artisans-m-z-close-focus"
   },
   "sources": [
     {
-      "url": "https://7artisans.co.uk/products/close-focus-adapter-for-leica-m",
-      "publisherRelationship": "authorized-distributor",
+      "url": "https://www.7artisans.com/prod_view.aspx?id=434&nid=3&typeid=22",
+      "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
+        "lifecycle",
+        "officialProductPages",
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms",
+        "physical.weightMeasurements"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/1608617-REG/7artisans_photoelectric_m_z_close_focus_adapter_for.html/overview",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms",
+        "physical.weightMeasurements"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/1608617-REG/7artisans_photoelectric_m_z_close_focus_adapter_for.html/reviews",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "B&H marks a purchase of the Nikon Z version as verified."
+    },
+    {
+      "url": "https://www.bhphotovideo.com/images/fb/7artisans_photoelectric_m_z_close_focus_adapter_for_1608617.jpg",
+      "publisherRelationship": "retailer",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms"
+      ]
+    },
+    {
+      "url": "https://7artisans.co.uk/products/close-focus-adapter-for-leica-m",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
       "checked": [
         "identity",
         "lifecycle",
         "mountConfigurations",
         "electronics",
         "conversionOptics",
-        "mechanisms",
-        "officialProductPages"
+        "mechanisms"
       ]
     }
   ],
   "unresolved": [
-    "Can exact Nikon Z front, rear and four-sided exterior images confirm the existing electronics, optical-path and mechanism assertions? The current UK gallery is shared across mounts; availability of an option does not identify the mount in its photograph."
+    "Does the M-Z code in the Nikon Z listing refer to the same generation as the LM-Z Close Focus, and what is its weight without the front and rear caps?"
   ]
 }

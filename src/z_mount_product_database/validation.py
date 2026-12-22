@@ -151,7 +151,8 @@ ADAPTER_RESEARCH_COVERAGE_PATHS = (
 )
 # Editorial eligibility and source priority are defined in docs/ja/research.md.
 MAJOR_RETAILER_HOSTS = frozenset({"bhphotovideo.com", "www.bhphotovideo.com"})
-AUTHORIZED_RETAILER_IMAGE_COVERAGE_PATHS = frozenset(
+MAJOR_RETAILER_IMAGE_HOSTS = MAJOR_RETAILER_HOSTS | {"static.bhphoto.com"}
+RETAILER_IMAGE_COVERAGE_PATHS = frozenset(
     {
         "accessories",
         "controls",
@@ -984,7 +985,19 @@ def _research_diagnostics(
 
 
 def _research_source_metadata_diagnostics(root: Path) -> list[Diagnostic]:
-    sources_by_url: dict[str, dict[tuple[str, str], set[str]]] = {}
+    """Report retired source classifications and conflicting metadata for a shared URL.
+
+    Args:
+        root: Repository root containing both research datasets.
+
+    Returns:
+        Diagnostics for offending sources, or an empty list when metadata is consistent.
+
+    Raises:
+        RepositoryError: A research result cannot be read as a JSON object.
+    """
+    diagnostics: list[Diagnostic] = []
+    sources_by_url: dict[str, list[tuple[str, str, str, str]]] = {}
     for path in sorted((root / "research" / "results").glob("*/*/*.json")):
         display_path = _relative(root, path)
         result = _json_object(load_json(path), display_path)
@@ -997,28 +1010,48 @@ def _research_source_metadata_diagnostics(root: Path) -> list[Diagnostic]:
             url = source.get("url")
             relationship = source.get("publisherRelationship")
             source_type = source.get("sourceType")
-            if not all(isinstance(value, str) for value in (url, relationship, source_type)):
+            if not (
+                isinstance(url, str)
+                and isinstance(relationship, str)
+                and isinstance(source_type, str)
+            ):
                 continue
             source_path = f"{display_path}/sources/{index}"
-            metadata = sources_by_url.setdefault(cast("str", url), {})
-            metadata.setdefault((cast("str", relationship), cast("str", source_type)), set()).add(
-                source_path
+            # The published 1.0.0 schemas still allow this value, even for decision-only sources.
+            if relationship == "authorized-retailer":
+                diagnostics.append(
+                    Diagnostic(
+                        f"{source_path}/publisherRelationship",
+                        "use 'retailer' for retail sources",
+                    )
+                )
+            sources_by_url.setdefault(url, []).append(
+                (path.parent.name, relationship, source_type, source_path)
             )
 
-    diagnostics: list[Diagnostic] = []
-    for url, metadata in sorted(sources_by_url.items()):
-        if len(metadata) < 2:
+    for url, entries in sorted(sources_by_url.items()):
+        if len(entries) < 2:
             continue
-        paths = sorted(path for metadata_paths in metadata.values() for path in metadata_paths)
-        values = ", ".join(
-            f"{relationship}/{source_type}" for relationship, source_type in sorted(metadata)
-        )
-        diagnostics.append(
-            Diagnostic(
-                paths[0],
-                f"source URL {url!r} has inconsistent metadata: {values}",
+        # A catalog has one page type, but its publisher can make one brand and distribute another.
+        source_types = {source_type for _, _, source_type, _ in entries}
+        groups: dict[str, dict[tuple[str, str], list[str]]] = {}
+        for brand, relationship, source_type, source_path in entries:
+            group = brand if len(source_types) == 1 else ""
+            metadata = groups.setdefault(group, {})
+            metadata.setdefault((relationship, source_type), []).append(source_path)
+        for metadata in groups.values():
+            if len(metadata) < 2:
+                continue
+            first_path = min(path for paths in metadata.values() for path in paths)
+            values = ", ".join(
+                f"{relationship}/{source_type}" for relationship, source_type in sorted(metadata)
             )
-        )
+            diagnostics.append(
+                Diagnostic(
+                    first_path,
+                    f"source URL {url!r} has inconsistent metadata: {values}",
+                )
+            )
     return diagnostics
 
 
@@ -1042,6 +1075,14 @@ def _contains_canonical_fact(value: Any) -> bool:
 
 
 def _accepted_checked_paths(source: Any) -> set[str]:
+    """Identify the fields a source can support under the repository's evidence rules.
+
+    Args:
+        source: A research source, which may not have passed schema validation.
+
+    Returns:
+        Eligible entries from `checked`, or an empty set when none qualify.
+    """
     if not isinstance(source, dict):
         return set()
     checked = source.get("checked")
@@ -1049,22 +1090,23 @@ def _accepted_checked_paths(source: Any) -> set[str]:
         return set()
     paths = {field_path for field_path in checked if isinstance(field_path, str)}
     relationship = source.get("publisherRelationship")
-    if relationship in {"manufacturer-or-brand", "authorized-distributor"}:
+    if relationship in ("manufacturer-or-brand", "authorized-distributor"):
         return paths
     if relationship == "crowdfunding-platform":
         return paths - {"officialProductPages"}
     url = source.get("url")
-    is_major_retailer = False
-    if relationship == "retailer" and isinstance(url, str):
-        try:
-            is_major_retailer = urlsplit(url).hostname in MAJOR_RETAILER_HOSTS
-        except ValueError:
+    if relationship != "retailer" or not isinstance(url, str):
+        return set()
+    is_image = source.get("sourceType") == "image"
+    allowed_hosts = MAJOR_RETAILER_IMAGE_HOSTS if is_image else MAJOR_RETAILER_HOSTS
+    try:
+        if urlsplit(url).hostname not in allowed_hosts:
             return set()
-    if relationship == "authorized-retailer" or is_major_retailer:
-        if source.get("sourceType") == "image":
-            return paths & AUTHORIZED_RETAILER_IMAGE_COVERAGE_PATHS
-        return paths - {"officialProductPages"}
-    return set()
+    except ValueError:
+        return set()
+    if is_image:
+        return paths & RETAILER_IMAGE_COVERAGE_PATHS
+    return paths - {"officialProductPages"}
 
 
 def _lifecycle_review_diagnostics(

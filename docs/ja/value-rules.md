@@ -17,6 +17,8 @@
 | `[]` | 一覧を確認し、該当する要素がない | 機構を持たないことを確認したため`mechanisms`が空配列 |
 | `false` | 否定の事実を確認済み | 変換光学系を持たないため`conversionOptics.present`が`false` |
 
+マウントアダプターの`electronics.electronicContacts`に限り、[調査ガイドの条件](research.md#adapter-electronic-contacts)を満たせば、電子接点の記載がなくても非搭載と判定します。
+
 !!! note "`officialDesignations: []`は販売中を意味しません"
     `lifecycle.officialDesignations: []`は、確認した公式な状態表記が0件であることを示します。
     現在販売中、在庫あり、入手可能であることは意味しません。
