@@ -96,6 +96,7 @@ OSやプロセスが強制終了して復元処理を実行できなかった場
 ## コマンド一覧
 
 通常の変更では`uv run --locked tools/check.py`を実行します。
+`check.py`は全件検証を含むすべてのテストを実行するため、環境変数`PYTEST_ADDOPTS`を無視します。
 失敗した検証だけを再実行したい場合は、対応する個別コマンドを使えます。
 
 | コマンド | 役割 |
@@ -107,7 +108,7 @@ OSやプロセスが強制終了して復元処理を実行できなかった場
 | `uv run --locked ruff check .` | Pythonコードの静的解析を行う |
 | `uv run --locked ruff format --check .` | Pythonコードの書式を検査する |
 | `uv run --locked mypy` | Pythonコードをmypyで型検査する |
-| `uv run --locked pytest` | pytestのテストを実行する |
+| `uv run --locked pytest` | テストを実行する。リポジトリ全体の検証には`zproduct-validate`を1回実行する |
 | `uv run --locked tools/check.py` | JSON書式、ライセンス、Pythonコード、テスト、リポジトリ検証をまとめて実行する |
 | `uv run --locked zproduct-review` | `Z Product Compare`が使うローカルサーバーを起動する |
 | `uv run --locked tools/clean.py` | 生成ファイル、ビルド結果、キャッシュを削除する |
