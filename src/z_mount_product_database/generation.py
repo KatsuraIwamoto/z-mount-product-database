@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -31,7 +32,7 @@ SCHEMA_BASE_URL = "https://cercidiphyllum.jp/schemas"
 
 
 class GenerationError(Exception):
-    """Raised when generated files cannot be built safely."""
+    """Raised when artifacts cannot be built or repository files cannot be updated safely."""
 
 
 def _metadata(
@@ -855,11 +856,12 @@ def _json_bytes(value: Any) -> bytes:
 
     Raises:
         TypeError: A value is not JSON serializable.
-        ValueError: The input contains a circular reference or an oversized integer.
+        ValueError: The input contains a circular reference, an oversized integer,
+            or a non-finite number.
         UnicodeEncodeError: A string cannot be encoded as UTF-8.
         RecursionError: Nesting exceeds the encoder limit.
     """
-    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode("utf-8")
 
 
 def _registry_names(document: JsonObject, field: str) -> dict[str, str]:
@@ -1125,68 +1127,141 @@ def _validate_dataset_documents(root: Path, outputs: dict[Path, bytes]) -> None:
             raise GenerationError(f"{path}: {errors[0].message}")
 
 
-def _write_transaction(root: Path, outputs: dict[Path, bytes]) -> None:
-    """Stage every file before replacing destinations one at a time.
-
-    Each replacement is atomic and sets the file mode to 0o644, even for existing
-    source JSON files. Readers can see a mixture of versions between replacements.
-
-    On failure, rollback attempts to restore the previous bytes or remove new files
-    in reverse order. It stops at the first restoration error. Rollback does not
-    restore the original permissions or remove newly created directories.
+def _stage_file(destination: Path, content: bytes, mode: int, temporary_files: list[Path]) -> Path:
+    """Prepare a complete file beside its destination for an atomic replacement.
 
     Args:
-        root: Directory under which all destinations are written.
-        outputs: Relative paths and replacement bytes in the intended write order.
+        destination: Final path in an existing directory.
+        content: Exact bytes to write.
+        mode: Permission bits for the replacement.
+        temporary_files: Transaction's list of temporary paths. Append the path
+            before writing so cleanup can also find incomplete files.
+
+    Returns:
+        Path of the closed temporary file, ready for os.replace.
 
     Raises:
-        GenerationError: Staging or replacement failed with an OS error and any
-            attempted replacements were rolled back.
-        OSError: Rollback or temporary file cleanup failed. Some new contents or
-            temporary files may remain, even if all replacements succeeded.
+        OSError: Creating, writing, closing, or setting permissions on the temporary
+            file failed. The destination is untouched.
+    """
+    with tempfile.NamedTemporaryFile(
+        prefix=f".{destination.name}.", suffix=".tmp", dir=destination.parent, delete=False
+    ) as stream:
+        temporary = Path(stream.name)
+        temporary_files.append(temporary)
+        stream.write(content)
+        stream.flush()
+        temporary.chmod(mode)
+        os.fsync(stream.fileno())
+    return temporary
+
+
+def _restore_replacement(
+    destination: Path,
+    replacement: os.stat_result,
+    original: tuple[bytes, int] | None,
+    temporary_files: list[Path],
+) -> None:
+    """Undo a replacement only if the destination holds the file we staged.
+
+    Args:
+        destination: Path at which replacement was attempted.
+        replacement: Identity of the staged file before os.replace.
+        original: Previous bytes and permissions, or None for a new file.
+        temporary_files: List to which staging appends any recovery file path.
+
+    Raises:
+        OSError: Inspection, removal, or restoration failed. The replacement may remain.
+    """
+    try:
+        current = destination.lstat()
+    except FileNotFoundError:
+        return
+    if not os.path.samestat(current, replacement):
+        return
+
+    if original is None:
+        destination.unlink()
+    else:
+        # A failed recovery write must not truncate the only complete copy on disk.
+        content, mode = original
+        os.replace(_stage_file(destination, content, mode, temporary_files), destination)
+
+
+def _write_transaction(
+    root: Path, outputs: dict[Path, bytes], *, preserve_mode: bool = False
+) -> None:
+    """Stage all files before replacing destinations one at a time.
+
+    Each replacement is atomic. Readers can see a mixture of versions between
+    replacements. On failure, attempt to restore the previous bytes and permissions
+    or remove new files in reverse order. Skip destinations that have disappeared
+    or no longer refer to the staged files. Newly created directories remain.
+
+    Args:
+        root: Repository directory that must contain every destination.
+        outputs: Repository-relative paths and bytes in the intended write order.
+        preserve_mode: Keep existing permission bits when formatting source files.
+            Defaults to mode 0o644 for generated files. New files also use 0o644.
+
+    Raises:
+        GenerationError: A path is unsafe or a file operation failed. The error
+            lists any failures to restore destinations or remove temporary files.
+        OSError: Root resolution failed before staging.
         BaseException: Other failures, including interrupts, propagate after rollback
             if restoration and cleanup succeed.
     """
+    root = root.resolve()
     staged: dict[Path, Path] = {}
-    previous: dict[Path, bytes | None] = {}
-    replaced: list[Path] = []
+    originals: dict[Path, tuple[bytes, int] | None] = {}
+    attempted: dict[Path, os.stat_result] = {}
+    temporary_files: list[Path] = []
     try:
-        for relative_path, content in outputs.items():
-            destination = root / relative_path
+        for path, content in outputs.items():
+            destination = root / path
+            if path.is_absolute() or ".." in path.parts or destination.resolve() != destination:
+                raise GenerationError(f"{path}: expected a relative path without symlinks")
             destination.parent.mkdir(parents=True, exist_ok=True)
-            previous[relative_path] = destination.read_bytes() if destination.exists() else None
-            descriptor, temporary_name = tempfile.mkstemp(
-                prefix=f".{destination.name}.",
-                suffix=".tmp",
-                dir=destination.parent,
-            )
-            temporary_path = Path(temporary_name)
-            staged[relative_path] = temporary_path
-            with os.fdopen(descriptor, "wb") as stream:
-                stream.write(content)
-                stream.flush()
-                os.fsync(stream.fileno())
-            temporary_path.chmod(0o644)
-        for relative_path in outputs:
-            # Track the path first so rollback covers an interrupt just after os.replace.
-            replaced.append(relative_path)
-            os.replace(staged[relative_path], root / relative_path)
-    except BaseException as error:
-        for relative_path in reversed(replaced):
-            destination = root / relative_path
-            old_content = previous[relative_path]
-            if old_content is None:
-                destination.unlink(missing_ok=True)
+            mode = 0o644
+            try:
+                info = destination.lstat()
+            except FileNotFoundError:
+                originals[path] = None
             else:
-                destination.write_bytes(old_content)
-        if isinstance(error, OSError):
-            raise GenerationError(
-                f"could not atomically replace generated files: {error}"
-            ) from error
+                if not stat.S_ISREG(info.st_mode):
+                    raise GenerationError(f"{path}: expected a regular file")
+                previous_mode = stat.S_IMODE(info.st_mode)
+                originals[path] = (destination.read_bytes(), previous_mode)
+                if preserve_mode:
+                    mode = previous_mode
+            staged[path] = _stage_file(destination, content, mode, temporary_files)
+
+        for path, temporary in staged.items():
+            # An interrupt can arrive just after the rename, before any success flag is set.
+            attempted[path] = temporary.stat()
+            os.replace(temporary, root / path)
+    except BaseException as error:
+        failures = []
+        try:
+            for relative, replacement in reversed(attempted.items()):
+                try:
+                    _restore_replacement(
+                        root / relative, replacement, originals[relative], temporary_files
+                    )
+                except OSError as failure:
+                    failures.append(f"could not restore {relative}: {failure}")
+        finally:
+            # Successful renames consume their temporary files. Report any cleanup
+            # errors alongside the update and rollback failures that caused them.
+            for temporary in temporary_files:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError as failure:
+                    failures.append(f"could not remove {temporary.relative_to(root)}: {failure}")
+        if failures or isinstance(error, OSError):
+            message = f"could not update {path}: {str(error) or type(error).__name__}"
+            raise GenerationError("\n".join([message, *failures])) from error
         raise
-    finally:
-        for temporary_path in staged.values():
-            temporary_path.unlink(missing_ok=True)
 
 
 def generate(root: Path) -> dict[Path, bytes]:
@@ -1210,9 +1285,9 @@ def generate(root: Path) -> dict[Path, bytes]:
         UnknownDialect: A schema declares an unsupported dialect.
         Unresolvable: A schema reference cannot be resolved.
         UnknownType: A schema uses an unsupported type name.
-        GenerationError: Hashing or validation failed before writing, or staging
-            or replacement failed and rollback was attempted.
-        OSError: Rollback or cleanup failed. Changes or temporary files may remain.
+        GenerationError: Hashing, validation, or writing failed. The error includes
+            any restoration and temporary file cleanup failures.
+        OSError: Root resolution failed before staging.
         KeyboardInterrupt: An interruption during replacement triggers rollback.
     """
     outputs = build_artifacts(root)

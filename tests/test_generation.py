@@ -23,6 +23,7 @@ from z_mount_product_database.generation import (
     GenerationError,
     _content_hash,
     _greatest_reproduction_magnifications,
+    _json_bytes,
     _write_transaction,
     build_artifacts,
 )
@@ -192,38 +193,55 @@ def test_content_hash_rejects_values_outside_rfc8785_domain(value: int | float) 
         _content_hash([value])
 
 
-def test_generated_files_are_world_readable(tmp_path: Path) -> None:
-    """Check that a newly generated artifact has file mode 0644.
+@pytest.mark.parametrize("value", [float("inf"), float("-inf"), float("nan")])
+def test_json_encoding_rejects_nonfinite_numbers(value: float) -> None:
+    """Reject non-finite values even when they originate in memory.
 
     Args:
-        tmp_path: Temporary repository in which the transaction creates the artifact.
+        value: Non-finite number to encode inside a JSON document.
+    """
+    with pytest.raises(ValueError, match="JSON"):
+        _json_bytes({"value": value})
+
+
+def test_generated_files_are_world_readable(tmp_path: Path) -> None:
+    """Check that both new and replaced artifacts have file mode 0644.
+
+    Args:
+        tmp_path: Temporary repository with one existing artifact and one new destination.
 
     Raises:
-        GenerationError: Staging or replacing the file failed and rollback was attempted.
-        OSError: Cleanup or the file mode check failed in the temporary repository.
+        GenerationError: Staging or replacing either artifact failed.
+        OSError: Preparing the existing artifact, resolving the root, or reading file modes failed.
     """
     path = Path("dist/example.json")
-    _write_transaction(tmp_path, {path: b"{}\n"})
+    existing = Path("PRODUCTS.md")
+    (tmp_path / existing).write_bytes(b"old")
+    (tmp_path / existing).chmod(0o600)
+    _write_transaction(tmp_path, {path: b"{}\n", existing: b"new"})
     assert stat.S_IMODE((tmp_path / path).stat().st_mode) == 0o644
+    assert stat.S_IMODE((tmp_path / existing).stat().st_mode) == 0o644
 
 
 def test_generated_files_are_restored_when_replacement_is_interrupted(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Restore both files when an interrupt occurs immediately after the second replacement.
+    """Restore both files and their permissions if the second rename is followed by an interrupt.
 
     Args:
         tmp_path: Temporary directory holding the original and replacement files.
         monkeypatch: Pytest fixture that restores os.replace after the test.
 
     Raises:
-        OSError: Fixture setup, rollback, cleanup, or verification failed. Partial files
-            may remain under tmp_path.
-        GenerationError: A write failed before the simulated interruption.
+        OSError: Fixture setup, root resolution, or verification failed.
+        GenerationError: A write failed before the interrupt, or rollback or cleanup
+            failed afterward. Changed files or temporary files may remain.
     """
     outputs = {Path("one.json"): b"new one", Path("two.json"): b"new two"}
     for path in outputs:
         (tmp_path / path).write_bytes(f"old {path.stem}".encode())
+    (tmp_path / "one.json").chmod(0o600)
+    (tmp_path / "two.json").chmod(0o640)
 
     real_replace = os.replace
     replacement_count = 0
@@ -251,6 +269,133 @@ def test_generated_files_are_restored_when_replacement_is_interrupted(
 
     assert (tmp_path / "one.json").read_bytes() == b"old one"
     assert (tmp_path / "two.json").read_bytes() == b"old two"
+    assert stat.S_IMODE((tmp_path / "one.json").stat().st_mode) == 0o600
+    assert stat.S_IMODE((tmp_path / "two.json").stat().st_mode) == 0o640
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_failed_replacement_leaves_its_destination_untouched(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Restore earlier files without rewriting the file that refused replacement.
+
+    Args:
+        tmp_path: Temporary repository with one writable and one locked destination.
+        monkeypatch: Pytest fixture that restores os.replace after the test.
+
+    Raises:
+        OSError: Fixture setup, root resolution, or verification failed.
+    """
+    first = tmp_path / "first.json"
+    locked = tmp_path / "locked.json"
+    first.write_bytes(b"original")
+    locked.write_bytes(b"locked")
+    # Rewriting identical bytes would still change the modification time.
+    os.utime(locked, (1, 1))
+    original_time = locked.stat().st_mtime_ns
+    replace = os.replace
+
+    def reject_locked_file(source: Path, destination: Path) -> None:
+        """Refuse to replace the locked file before the rename takes effect.
+
+        Args:
+            source: Staged file in the temporary repository.
+            destination: Final path requested by the transaction.
+
+        Raises:
+            PermissionError: The locked file remains untouched.
+            OSError: A different replacement failed in the temporary repository.
+        """
+        if destination == locked:
+            raise PermissionError("locked destination")
+        replace(source, destination)
+
+    monkeypatch.setattr(os, "replace", reject_locked_file)
+    with pytest.raises(GenerationError, match="locked destination"):
+        _write_transaction(tmp_path, {Path("first.json"): b"new", Path("locked.json"): b"new"})
+
+    assert first.read_bytes() == b"original"
+    assert locked.read_bytes() == b"locked"
+    assert locked.stat().st_mtime_ns == original_time
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_rollback_reports_each_failure_and_continues(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Restore earlier outputs and remove new files even when two restorations fail.
+
+    Args:
+        tmp_path: Temporary repository with three existing files.
+        monkeypatch: Pytest fixture that restores os.replace after the test.
+
+    Raises:
+        OSError: Fixture setup, root resolution, or reading the remaining files failed.
+    """
+    for name in ("first", "second", "third"):
+        (tmp_path / name).write_bytes(b"old")
+    replace = os.replace
+
+    def simulate_failures(source: Path, destination: Path) -> None:
+        """Fail the last update and two subsequent attempts to restore old bytes.
+
+        Args:
+            source: Temporary file holding the new or original bytes.
+            destination: Output being updated or restored.
+
+        Raises:
+            PermissionError: The requested update or restoration was refused.
+            OSError: Reading or moving a temporary file failed.
+        """
+        if destination.name == "last":
+            raise PermissionError("update failed")
+        if destination.name in {"second", "third"} and source.read_bytes() == b"old":
+            raise PermissionError("restore failed")
+        replace(source, destination)
+
+    monkeypatch.setattr(os, "replace", simulate_failures)
+    outputs = {Path(name): b"new" for name in ("first", "added", "second", "third", "last")}
+    with pytest.raises(GenerationError) as failure:
+        _write_transaction(tmp_path, outputs)
+    message = str(failure.value)
+    assert "update failed" in message
+    assert "second" in message and "third" in message
+    assert (tmp_path / "first").read_bytes() == b"old"
+    assert (tmp_path / "second").read_bytes() == b"new"
+    assert (tmp_path / "third").read_bytes() == b"new"
+    assert not (tmp_path / "added").exists()
+    assert not (tmp_path / "last").exists()
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_transaction_rejects_external_destinations(tmp_path: Path) -> None:
+    """Reject absolute paths, parent traversal, and symbolic links in destination paths.
+
+    Args:
+        tmp_path: Parent of the temporary repository and its external neighbor.
+
+    Raises:
+        OSError: Directory, link, or file setup or verification failed.
+    """
+    root = tmp_path / "repo"
+    root.mkdir()
+    external = tmp_path / "external"
+    external.mkdir()
+    target = external / "output.json"
+    target.write_bytes(b"original")
+    (root / "dist").symlink_to(external, target_is_directory=True)
+    (root / "file.json").symlink_to(target)
+    for path in (
+        target,
+        Path("../external/output.json"),
+        Path("dist/output.json"),
+        Path("file.json"),
+    ):
+        with pytest.raises(GenerationError):
+            _write_transaction(root, {path: b"new"})
+        assert target.read_bytes() == b"original"
+        assert (root / "file.json").is_symlink()
+        assert not list(external.glob("*.tmp"))
 
 
 def test_products_markdown_is_a_linked_brand_inventory() -> None:

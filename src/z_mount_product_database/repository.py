@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -33,16 +34,27 @@ def _object_without_duplicate_keys(pairs: list[tuple[str, Any]]) -> JsonObject:
     return result
 
 
-def _reject_nonfinite_number(value: str) -> Any:
-    """Reject the nonstandard numeric tokens accepted by Python's JSON decoder.
+def _parse_json_float(value: str) -> float:
+    """Decode a numeric token without turning a finite nonzero value into infinity or zero.
 
     Args:
-        value: The literal NaN, Infinity, or -Infinity passed to parse_constant.
+        value: A decimal, exponent, or nonstandard constant from the JSON decoder.
+
+    Returns:
+        The finite floating-point value, including signed zero.
 
     Raises:
-        ValueError: Always raised to stop decoding and identify the offending token.
+        ValueError: A non-finite constant, overflow, or underflow to zero stops decoding.
     """
-    raise ValueError(f"non-finite JSON number {value!r}")
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError(f"non-finite JSON number {value!r}")
+    if number == 0:
+        # Exponent digits alone do not make a literal such as 0.0e-400 nonzero.
+        significand = value.lower().partition("e")[0]
+        if any(digit in significand for digit in "123456789"):
+            raise ValueError(f"JSON number underflows to zero: {value!r}")
+    return number
 
 
 def find_repository_root(start: Path | None = None) -> Path:
@@ -78,8 +90,8 @@ def load_json(path: Path) -> Any:
         The decoded value, including None for a top-level null. No schema is applied.
 
     Raises:
-        RepositoryError: Reading or decoding failed, including duplicate keys and
-            the NaN, Infinity, and -Infinity tokens.
+        RepositoryError: Reading or decoding failed, including duplicate keys,
+            non-finite numbers, and numbers that underflow to zero.
         RecursionError: The document exceeds the decoder's nesting limit.
     """
     try:
@@ -87,7 +99,8 @@ def load_json(path: Path) -> Any:
             return json.load(
                 stream,
                 object_pairs_hook=_object_without_duplicate_keys,
-                parse_constant=_reject_nonfinite_number,
+                parse_constant=_parse_json_float,
+                parse_float=_parse_json_float,
             )
     except (OSError, json.JSONDecodeError, ValueError) as error:
         message = f"{path}: {error}"

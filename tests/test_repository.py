@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import shutil
 import subprocess
 import sysconfig
@@ -36,6 +37,10 @@ def test_repository_is_valid() -> None:
         ('{"value": NaN}', "non-finite JSON number 'NaN'"),
         ('{"value": Infinity}', "non-finite JSON number 'Infinity'"),
         ('{"value": -Infinity}', "non-finite JSON number '-Infinity'"),
+        ('{"value": 1e400}', "non-finite JSON number '1e400'"),
+        ('{"value": -1E400}', "non-finite JSON number '-1E400'"),
+        ('{"value": 1e-400}', "underflow.*1e-400"),
+        ('{"value": -1.5E-500}', "underflow.*-1.5E-500"),
     ],
 )
 def test_json_loader_rejects_ambiguous_values(
@@ -43,11 +48,11 @@ def test_json_loader_rejects_ambiguous_values(
     content: str,
     message: str,
 ) -> None:
-    """Reject duplicate keys and the NaN, Infinity, and -Infinity tokens in JSON input.
+    """Reject duplicate keys, non-finite numbers, and nonzero numbers that round to zero.
 
     Args:
         tmp_path: Empty directory supplied by pytest.
-        content: JSON text with a duplicate key or a nonstandard numeric token.
+        content: JSON text with a duplicate key or an unsupported number.
         message: Expected error message pattern.
 
     Raises:
@@ -57,6 +62,25 @@ def test_json_loader_rejects_ambiguous_values(
     path.write_text(content)
     with pytest.raises(RepositoryError, match=message):
         load_json(path)
+
+
+def test_json_loader_accepts_zero_and_finite_extremes(tmp_path: Path) -> None:
+    """Preserve the sign of floating-point zeros and accept very small and large finite values.
+
+    Args:
+        tmp_path: Temporary directory for the input document.
+
+    Raises:
+        OSError: Writing the input failed and may have left a partial file.
+        RepositoryError: The input could not be read or decoded.
+    """
+    path = tmp_path / "numbers.json"
+    path.write_text("[0.0, -0.00E-400, 5e-324, 1.79e308]", encoding="utf-8")
+    values = load_json(path)
+    assert values == [0.0, -0.0, 5e-324, 1.79e308]
+    # Equality alone cannot distinguish the two signs of zero.
+    assert math.copysign(1.0, values[0]) == 1.0
+    assert math.copysign(1.0, values[1]) == -1.0
 
 
 def test_generated_comparison_waits_for_source_validation(tmp_path: Path) -> None:

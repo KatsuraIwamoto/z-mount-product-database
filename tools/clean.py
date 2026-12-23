@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,19 +45,27 @@ def clean(root: Path = ROOT) -> list[Path]:
 
     Raises:
         RuntimeError: A target resolves outside the repository. Earlier deletions stand.
-        OSError: Path resolution or deletion failed. A directory may be partially removed.
+        OSError: A scan failure stops cleanup before deletion. Later path resolution
+            or deletion errors can leave partially removed directories.
     """
     root = root.resolve()
     removed: list[Path] = []
 
     targets = [root / name for name in PATHS]
-    for directory, subdirs, files in root.walk():
-        # uv keeps installed packages and their bytecode inside the repository.
-        subdirs[:] = [name for name in subdirs if name not in {".venv", ".git"}]
-        if "__pycache__" in subdirs:
-            subdirs.remove("__pycache__")
-            targets.append(directory / "__pycache__")
-        targets.extend(directory / name for name in files if name.endswith((".pyc", ".pyo")))
+    # Path.walk can silently skip a subtree if it cannot determine an entry's type.
+    pending = [root]
+    while pending:
+        with os.scandir(pending.pop()) as entries:
+            for entry in entries:
+                if entry.name in {".venv", ".git"}:
+                    continue
+                if entry.is_dir(follow_symlinks=False) and not entry.is_junction():
+                    if entry.name == "__pycache__":
+                        targets.append(Path(entry.path))
+                    else:
+                        pending.append(Path(entry.path))
+                elif entry.name.endswith((".pyc", ".pyo")):
+                    targets.append(Path(entry.path))
 
     # Remove deeper paths first so a parent cannot delete a pending child target.
     for target in sorted(set(targets), key=lambda path: len(path.parts), reverse=True):
@@ -76,10 +86,14 @@ def main() -> None:
     """Run cleanup and print the number of paths removed or a message if none were found.
 
     Raises:
-        RuntimeError: A target resolves outside the repository. Earlier deletions stand.
-        OSError: Cleanup failed. Files already deleted are not restored.
+        SystemExit: Exit 1 after reporting an unsafe path or a file system error.
+            A failed scan leaves files untouched. Earlier deletions stand if removal fails.
     """
-    removed = clean()
+    try:
+        removed = clean()
+    except (OSError, RuntimeError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        raise SystemExit(1) from None
     if removed:
         print(f"Removed {len(removed)} disposable path(s).")
     else:

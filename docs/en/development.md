@@ -76,7 +76,9 @@ uv run --locked tools/docs.py
 5. `docs.py` builds the Japanese and English documentation.
 
 Generation validates all inputs first and writes the three distributions and product list to temporary files before replacing their existing copies.
-If a normal error or interruption occurs, generation restores every file that it already replaced.
+If an error or interruption occurs during replacement, the generator works through the updated files in reverse order and tries to restore their original contents and permissions.
+It tries to remove files created by this run. It skips files that have since been deleted or replaced by another file.
+If restoration or temporary file removal fails, the generator reports the failed operation and path alongside the original update error.
 If the operating system or process terminates before restoration can run, rerun `uv run --locked zproduct-generate` to bring the generated files back into sync.
 
 ### If a command fails
@@ -118,6 +120,9 @@ To rerun only a failed check during diagnosis, use the corresponding individual 
 | `uv run --locked tools/docs.py` | Build both editions for publication |
 
 The repository JSON loader rejects duplicate object keys and the non-finite values `NaN`, `Infinity`, and `-Infinity`.
+The loader converts numbers with a decimal point or exponent to floating-point values.
+It rejects values that convert to infinity (such as `1e400`) and nonzero values that round to zero (such as `1e-400`).
+It accepts floating-point zeros such as `-0.00E-400` and preserves their sign.
 This check applies to research results, configuration, and JSON Schemas as well as canonical records.
 
 ## Preview documentation locally { #docs-preview }
@@ -277,7 +282,7 @@ This keeps the package files separate from the public JSON files in `dist/`.
 
 ## Generation and release constraints {#generation-and-release}
 
-Generate the same distribution data from the same inputs. If a normal error or interruption occurs during an update, restore files already replaced, as described in the [basic change workflow](#workflow).
+Generate the same distribution data from the same inputs. The [basic change workflow](#workflow) describes how recovery works after a failed update and which files it covers.
 The product records in each Full dataset must match their canonical records, with only the per-record `$schema` removed.
 Do not add an adapter Light distribution without separate approval.
 
