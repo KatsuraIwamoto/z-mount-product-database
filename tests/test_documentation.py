@@ -192,7 +192,7 @@ def test_distribution_metadata_examples_are_current() -> None:
     ],
 )
 def test_research_examples_match_cited_results(language: str, page: str) -> None:
-    """Check that each decision has one example matching its cited research result.
+    """Check that each decision example matches its cited result and lists each source at most once.
 
     Args:
         language: Documentation edition to check.
@@ -205,6 +205,7 @@ def test_research_examples_match_cited_results(language: str, page: str) -> None
         RepositoryError: A cited result cannot be read as JSON.
         KeyError: A required or documented field is missing.
         TypeError: An example has an unexpected JSON type.
+        AssertionError: A cited result is not an object or an example violates the checks.
     """
     tabs = (ROOT / "docs" / language / page).read_text().split("\n=== ")[1:]
     assert len(tabs) == 3
@@ -214,6 +215,7 @@ def test_research_examples_match_cited_results(language: str, page: str) -> None
         (path,) = re.findall(r"`(research/results/(?:lenses|adapters)/[\w-]+/[\w-]+\.json)`", intro)
         result = _object(ROOT / path)
         subject = result["subject"]
+        assert isinstance(subject, dict), path
         assert any(name in intro for name in [subject["name"], *subject.get("aliases", [])]), path
 
         payload, _ = block.split("```", 1)
@@ -227,10 +229,12 @@ def test_research_examples_match_cited_results(language: str, page: str) -> None
         for field, value in example.items():
             # The guide omits aliases and selects individual sources from the full list.
             if field == "subject":
+                assert isinstance(value, dict), path
                 assert {"manufacturerId", "brandId", "name"} <= value.keys(), path
                 assert value == {key: subject[key] for key in value}, path
             elif field == "sources":
                 assert isinstance(value, list) and bool(value) == bool(result["sources"]), path
+                assert len({source["url"] for source in value}) == len(value), path
                 for source in value:
                     assert source in result["sources"], path
             else:
