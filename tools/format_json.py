@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import os
+import stat
 import sys
 from pathlib import Path
 
@@ -16,6 +18,9 @@ SOURCE_DIRECTORIES = ("config", "data", "research", "schemas", "tools")
 def source_json_paths(root: Path) -> list[Path]:
     """Find source JSON files in the configured directories, excluding distribution output.
 
+    Skip missing directories and nested links. Reject links at the start of a
+    scan because opening a directory by name follows them.
+
     Args:
         root: Repository directory to resolve before scanning.
 
@@ -23,22 +28,37 @@ def source_json_paths(root: Path) -> list[Path]:
         Sorted absolute paths to regular JSON files that are not symlinks, or an empty list.
 
     Raises:
-        OSError: The root directory could not be resolved.
+        RepositoryError: A configured directory is a symbolic link or junction.
+        OSError: A path could not be resolved, inspected, or scanned.
     """
     root = root.resolve()
-    return sorted(
-        path
-        for directory in SOURCE_DIRECTORIES
-        for path in (root / directory).rglob("*.json")
-        if path.is_file() and not path.is_symlink()
-    )
+    paths: list[Path] = []
+    pending: list[Path] = []
+    for name in SOURCE_DIRECTORIES:
+        directory = root / name
+        try:
+            mode = directory.lstat().st_mode
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(mode) or directory.is_junction():
+            raise RepositoryError(f"{name}: cannot scan a linked source directory")
+        pending.append(directory)
+
+    # Path.walk can treat a directory as a file if the entry type check fails.
+    while pending:
+        with os.scandir(pending.pop()) as entries:
+            for entry in entries:
+                if entry.is_dir(follow_symlinks=False) and not entry.is_junction():
+                    pending.append(Path(entry.path))
+                elif entry.name.endswith(".json") and entry.is_file(follow_symlinks=False):
+                    paths.append(Path(entry.path))
+    return sorted(paths)
 
 
 def format_repository_json(root: Path, *, check: bool = False) -> list[Path]:
     """Compare source JSON with the repository format before writing any changes.
 
-    Replacing a changed file sets its mode to 0o644. Rollback can restore the
-    original contents but leaves the new permissions in place.
+    Each replacement keeps the source file's permission bits.
 
     Args:
         root: Repository containing the source files.
@@ -48,12 +68,14 @@ def format_repository_json(root: Path, *, check: bool = False) -> list[Path]:
         Relative paths that differed before the run, or an empty list if already formatted.
 
     Raises:
-        RepositoryError: Reading or decoding an input failed before any writes.
+        RepositoryError: A source directory is a link or an input could
+            not be read or decoded. No files have been replaced.
         RecursionError: JSON nesting exceeded the decoder or encoder limit.
         UnicodeEncodeError: A decoded string cannot be written as UTF-8.
-        GenerationError: Staging or replacement failed and rollback was attempted.
-        OSError: Resolution, byte comparison, rollback, or cleanup failed. An error during
-            rollback or cleanup can leave changed files or temporary files behind.
+        GenerationError: A destination was unsafe or a write failed. The error
+            includes any restoration and temporary file cleanup failures.
+        OSError: Path resolution, scanning, or comparison failed before writing.
+        KeyboardInterrupt: An interruption during replacement triggers rollback.
     """
     root = root.resolve()
     changes: dict[Path, bytes] = {}
@@ -62,7 +84,7 @@ def format_repository_json(root: Path, *, check: bool = False) -> list[Path]:
         if path.read_bytes() != formatted:
             changes[path.relative_to(root)] = formatted
     if changes and not check:
-        _write_transaction(root, changes)
+        _write_transaction(root, changes, preserve_mode=True)
     return list(changes)
 
 
@@ -74,6 +96,7 @@ def main() -> None:
             operation failed. Differences and file errors are reported on stderr.
         RecursionError: An input exceeds the JSON nesting limit.
         UnicodeEncodeError: A string cannot be encoded as UTF-8 before writing.
+        KeyboardInterrupt: An interruption during replacement triggers rollback.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report differences without writing")
