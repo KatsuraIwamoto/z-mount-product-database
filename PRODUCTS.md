@@ -73,7 +73,7 @@
 | `included` | 623 |
 | `excluded` | 46 |
 | `needs-review` | 29 |
-| Results with `unresolved` / 未解決事項あり | 555 |
+| Results with unresolved questions / 未解決事項あり | 555 |
 | Unresolved questions / 未解決事項 | 1457 |
 | `needs-review` with no sources / 情報源なし | 0 |
 
@@ -1546,7 +1546,7 @@
 | `included` | 447 |
 | `excluded` | 32 |
 | `needs-review` | 28 |
-| Results with `unresolved` / 未解決事項あり | 235 |
+| Results with unresolved questions / 未解決事項あり | 235 |
 | Unresolved questions / 未解決事項 | 295 |
 | `needs-review` with no sources / 情報源なし | 0 |
 

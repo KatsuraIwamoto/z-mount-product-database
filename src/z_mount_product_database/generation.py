@@ -503,7 +503,7 @@ def _research_markdown_lines(
         f"| `included` | {status_counts['included']} |",
         f"| `excluded` | {status_counts['excluded']} |",
         f"| `needs-review` | {status_counts['needs-review']} |",
-        f"| Results with `unresolved` / 未解決事項あり | {len(attention)} |",
+        f"| Results with unresolved questions / 未解決事項あり | {len(attention)} |",
         f"| Unresolved questions / 未解決事項 | {unresolved_question_count} |",
         f"| `needs-review` with no sources / 情報源なし | {needs_review_without_sources} |",
         "",

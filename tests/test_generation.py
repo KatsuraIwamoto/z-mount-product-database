@@ -563,9 +563,12 @@ def test_products_markdown_is_a_linked_brand_inventory() -> None:
     for status in ("included", "excluded", "needs-review"):
         assert f"| `{status}` | {lens_status_counts[status]} |" in lens_section
         assert f"| `{status}` | {adapter_status_counts[status]} |" in adapter_section
-    assert f"| Results with `unresolved` / 未解決事項あり | {len(lens_attention)} |" in lens_section
     assert (
-        f"| Results with `unresolved` / 未解決事項あり | {len(adapter_attention)} |"
+        f"| Results with unresolved questions / 未解決事項あり | {len(lens_attention)} |"
+        in lens_section
+    )
+    assert (
+        f"| Results with unresolved questions / 未解決事項あり | {len(adapter_attention)} |"
         in adapter_section
     )
     assert lens_section.count("\n| `needs-review` | [") == lens_status_counts["needs-review"]
