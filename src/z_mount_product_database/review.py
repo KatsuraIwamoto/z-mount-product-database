@@ -142,7 +142,8 @@ def build_catalog(root: Path) -> JsonObject:
     Returns:
         Products in display order and a list of validation messages. A product has
         a canonical record and record path only for an included decision. Validation
-        diagnostics remain visible even when no products are listed.
+        diagnostics, including invalid schema structures and reference target types,
+        remain visible even when no products are listed.
 
     Raises:
         RepositoryError: A repository input cannot be read or decoded.
@@ -150,8 +151,6 @@ def build_catalog(root: Path) -> JsonObject:
             malformed, or an included result lacks a string record ID.
         KeyError: A required registry field is missing.
         TypeError: A registry entry or a product field has an incompatible structure.
-        AttributeError: A null property schema interrupts validation before the
-            catalog and its diagnostics can be returned.
         OSError: Validation cannot compare dataset directories or read an artifact.
         GenerationError: Validation cannot compute an expected distribution hash.
         Unresolvable: A required schema reference cannot be resolved.
@@ -493,8 +492,6 @@ def main() -> None:
         OverflowError: The requested port is outside the socket's range.
         KeyError: A required registry or catalog field is missing.
         TypeError: A record or registry entry has an incompatible structure.
-        AttributeError: A null property schema interrupts catalog validation
-            before the server starts.
         ValueError: A schema URI, file path, or catalog value is invalid.
         GenerationError: Validation could not compute a distribution hash.
         Unresolvable: A required schema reference cannot be resolved.

@@ -251,7 +251,6 @@ def _record_semantics(
 
     Raises:
         ValueError: The file path is outside the repository root.
-        TypeError: A lens hood model number in a filter host is a list or object.
     """
     display_path = _relative(root, path)
     diagnostics = _walk_ranges(record, display_path)
@@ -333,7 +332,10 @@ def _record_semantics(
                 if host.get("category") != "lens-hood":
                     continue
                 options = host.get("modelNumberOptions")
-                if isinstance(options, list) and not set(options).issubset(hood_models):
+                # The schema reports malformed options. Still check the other model numbers.
+                if isinstance(options, list) and any(
+                    isinstance(option, str) and option not in hood_models for option in options
+                ):
                     diagnostics.append(
                         Diagnostic(
                             f"{display_path}/physical/filterInterfaces/{index}/host",
@@ -433,7 +435,7 @@ def _load_record_set(
     Args:
         root: Repository root containing the records.
         relative_directory: Dataset directory under the root, with one directory per brand.
-        schema: Record schema for this dataset.
+        schema: Structurally valid record schema for this dataset.
         registry: Local resources used to resolve schema references.
         noun: Product label used in duplicate ID messages.
 
@@ -444,8 +446,6 @@ def _load_record_set(
 
     Raises:
         RepositoryError: A record cannot be read as a JSON object.
-        AttributeError: A null subschema for a field in a record interrupts validation
-            before the function can return records or diagnostics.
         Unresolvable: A schema reference needed for validation cannot be resolved.
         UnknownType: A schema uses an unsupported type name during validation.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.

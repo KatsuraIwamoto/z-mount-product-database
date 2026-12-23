@@ -11,6 +11,7 @@ from referencing import Registry, Resource
 
 from tests.helpers import ROOT, _object
 from z_mount_product_database.validation.schemas import (
+    DRAFT202012_SCHEMA,
     INTERNAL_SCHEMA_PATHS,
     PUBLIC_SCHEMA_PATHS,
     SCHEMA_PATHS,
@@ -115,11 +116,13 @@ def test_schema_set_is_small_and_explicit() -> None:
 
 
 def test_schema_reference_validation_finds_unresolvable_targets() -> None:
-    """Require a diagnostic for a missing target inserted into an in-memory schema copy.
+    """Report a missing target without blocking documents that do not need it.
 
     Raises:
-        RepositoryError: A schema or the version file cannot be read as JSON.
-        KeyError: The lens properties or configured schema version is missing.
+        RepositoryError: A schema cannot be read as JSON.
+        KeyError: The lens schema or its properties are missing.
+        ValueError: A schema URI cannot be parsed.
+        AssertionError: The missing reference was ignored or blocked document validation.
     """
     schemas, registry = _schema_registry(ROOT)
     broken = {**schemas}
@@ -128,9 +131,35 @@ def test_schema_reference_validation_finds_unresolvable_targets() -> None:
     cast("dict[str, Any]", broken_schema["properties"])["broken"] = {"$ref": "missing.schema.json"}
     broken[name] = broken_schema
 
-    schema_version = cast("str", _object(ROOT / "config/versions.json")["schemaVersion"])
-    diagnostics = _schema_set_diagnostics(ROOT, broken, registry, schema_version)
+    diagnostics, can_validate = _schema_set_diagnostics(ROOT, broken, registry)
+    assert can_validate
     assert any("unresolvable $ref 'missing.schema.json'" in item.message for item in diagnostics)
+
+
+def test_schema_references_accept_booleans_and_ignore_example_data() -> None:
+    """Accept references to both boolean schemas and treat a literal $ref in an example as data.
+
+    Raises:
+        CannotDetermineSpecification: The fixture lacks a schema dialect.
+        UnknownDialect: The fixture declares an unsupported dialect.
+        ValueError: A fixture URI cannot be parsed.
+        AssertionError: The valid schema produced a diagnostic or blocked validation.
+    """
+    uri = "https://example.com/sample.schema.json"
+    schema: dict[str, Any] = {
+        "$schema": DRAFT202012_SCHEMA,
+        "$id": uri,
+        "$defs": {"allow": True, "deny": False},
+        "properties": {"a": {"$ref": "#/$defs/allow"}, "b": {"$ref": "#/$defs/deny"}},
+        "title": "Example",
+        "examples": [{"$ref": "#/title"}],
+    }
+    registry = Registry[Any]().with_resource(uri, Resource.from_contents(schema))
+    diagnostics, can_validate = _schema_set_diagnostics(
+        ROOT, {"sample.schema.json": schema}, registry
+    )
+    assert diagnostics == []
+    assert can_validate
 
 
 def test_probe_details_are_optional_without_removing_their_definitions() -> None:

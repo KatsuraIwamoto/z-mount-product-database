@@ -83,6 +83,10 @@ If the operating system or process terminates before restoration can run, rerun 
 
 ### If a command fails
 
+Before validating product data, `zproduct-generate` and `zproduct-validate` check the structure of each JSON Schema and the target of each `$ref`.
+If a schema has a structural error or a `$ref` points to a value other than an object or a boolean, the command reports `invalid Draft 2020-12 schema` and stops.
+Correct the field or reference in the file named in the error, then rerun the command.
+
 `uv run --locked tools/check.py` runs several checks in sequence and stops at the first failure.
 Checks listed after that failure have not run.
 Fix the reported problem, then rerun the complete `check.py` script.
