@@ -248,6 +248,74 @@ test("an embedded page never reports readiness for a failed or malformed catalog
 });
 
 /**
+ * Replay readiness and navigation with the current connection ID but different senders.
+ *
+ * @returns {Promise<void>} Resolves after replaying the messages. Rejects if the panel
+ *   reveals the frame or starts a tab lookup for the wrong sender, or ignores the right one.
+ */
+test("the panel accepts messages only from the review frame at the configured origin", async () => {
+  const page = start(true);
+  page.panel.postMessage = mock.fn();
+  await load(page, [product("A")]);
+  const queued = page.panel.postMessage.mock.calls;
+  for (const call of queued) {
+    const [data] = call.arguments;
+    message(page.panel, new EventTarget(), origin, data);
+    message(page.panel, page.window, "http://127.0.0.1:9000", data);
+  }
+  assert.equal(page.frame.hidden, true);
+  assert.equal(page.queries.length, 0);
+
+  for (const call of queued) message(page.panel, page.window, origin, call.arguments[0]);
+  assert.equal(page.frame.hidden, false);
+  assert.equal(page.queries.length, 1);
+});
+
+/**
+ * Send navigation requests directly so the page cannot filter invalid URLs first.
+ *
+ * @returns {void}
+ * @throws {AssertionError} The panel looks up a tab for an invalid request or skips a valid one.
+ */
+test("panel navigation requires a request ID and a web URL even from the review frame", () => {
+  const page = start(true);
+  const navigation = {
+    type: "zproduct:navigate",
+    connectionId: new URL(page.frame.src).searchParams.get("retry"),
+    requestId: "current",
+    url: "https://example.org/A"
+  };
+  message(page.panel, page.window, origin, { ...navigation, requestId: "" });
+  message(page.panel, page.window, origin, { ...navigation, url: "file:///example" });
+  assert.equal(page.queries.length, 0);
+
+  message(page.panel, page.window, origin, navigation);
+  assert.equal(page.queries.length, 1);
+});
+
+/**
+ * Replay a navigation failure for the current request from different senders.
+ *
+ * @returns {Promise<void>} Resolves after replaying the failure. Rejects if the panel targets
+ *   the wrong origin or the frame accepts a different sender or ignores its extension parent.
+ */
+test("the review frame accepts navigation errors only from its extension parent", async () => {
+  const page = start(true);
+  page.window.postMessage = mock.fn();
+  await load(page, [product("A")]);
+  page.queries[0].resolve([]);
+  await settle();
+  const [failure, targetOrigin] = page.window.postMessage.mock.calls[0].arguments;
+  assert.equal(targetOrigin, origin);
+  message(page.window, new EventTarget(), "chrome-extension://test", failure);
+  message(page.window, page.panel, origin, failure);
+  assert.equal(page.ui.statusMessage.textContent, "");
+
+  message(page.window, page.panel, "chrome-extension://test", failure);
+  assert.match(page.ui.statusMessage.textContent, /active tab/i);
+});
+
+/**
  * Retrying must discard messages that the previous document posted just before the click.
  *
  * @returns {Promise<void>} Resolves after replaying both connections' messages. Rejects

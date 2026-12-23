@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 from collections import Counter
+from http import HTTPStatus
 from importlib.resources import files
+from io import BytesIO
 from pathlib import Path
 from typing import Any, cast
 from unittest.mock import MagicMock, patch
+
+import pytest
 
 from tests.helpers import ROOT, _object
 from z_mount_product_database.repository import (
@@ -16,10 +21,16 @@ from z_mount_product_database.repository import (
     load_json,
     record_paths,
 )
-from z_mount_product_database.review import build_catalog, main, open_in_vscode
+from z_mount_product_database.review import (
+    ReviewRequestHandler,
+    build_catalog,
+    main,
+    open_in_vscode,
+)
 from z_mount_product_database.validation import Diagnostic
 
 AURORA_ID = "sirui-aurora-85mm-f1-4-full-frame-autofocus-lens"
+RECORD_REQUEST = {"dataset": "lenses", "id": "sample", "kind": "record"}
 
 
 def test_review_catalog_contains_every_research_result_and_optional_record() -> None:
@@ -265,6 +276,121 @@ def test_review_opens_the_standalone_ui_only_when_requested() -> None:
     ):
         main()
     open_browser.assert_called_once_with("http://127.0.0.1:8765/")
+
+
+def _post_editor_request(
+    body: bytes, status: HTTPStatus, origin: str | None = "http://127.0.0.1:9000"
+) -> MagicMock:
+    """Send an in-memory HTTP request through the handler without opening a socket or editor.
+
+    Args:
+        body: Request bytes used to compute Content-Length.
+        status: Expected HTTP response status.
+        origin: Sender origin, defaulting to the test server. None omits the header.
+
+    Returns:
+        The editor mock with all calls made while handling this request.
+
+    Raises:
+        AssertionError: The handler did not send exactly one response with the expected status.
+    """
+    headers = "POST /api/open-vscode HTTP/1.0\r\n"
+    if origin is not None:
+        headers += f"Origin: {origin}\r\n"
+    headers += f"Content-Length: {len(body)}\r\n\r\n"
+    connection = MagicMock()
+    connection.makefile.return_value = BytesIO(headers.encode() + body)
+    server = MagicMock(
+        root=ROOT,
+        server_port=9000,
+        review_files={
+            ("lenses", "sample", "record"): ROOT / "lens.json",
+            ("lenses", "sample", "research"): ROOT / "lens-research.json",
+            ("adapters", "sample", "research"): ROOT / "adapter-research.json",
+        },
+    )
+    with (
+        patch.object(ReviewRequestHandler, "send_response") as respond,
+        patch("z_mount_product_database.review.open_in_vscode") as editor,
+    ):
+        ReviewRequestHandler(connection, ("127.0.0.1", 12345), server)
+    respond.assert_called_once_with(status)
+    return editor
+
+
+@pytest.mark.parametrize("origin", ["http://127.0.0.1:9000", "http://localhost:9000", None])
+def test_local_or_absent_origin_opens_the_catalog_record_at_the_default_line(
+    origin: str | None,
+) -> None:
+    """Accept a 4096-byte request for a known record and default to line one.
+
+    Args:
+        origin: Local origin with the server port, or None to omit the header.
+    """
+    body = json.dumps(RECORD_REQUEST).encode().ljust(4096)
+    editor = _post_editor_request(body, HTTPStatus.OK, origin)
+    editor.assert_called_once_with(ROOT, ROOT / "lens.json", 1)
+
+
+@pytest.mark.parametrize(
+    ("dataset", "filename"),
+    [("lenses", "lens-research.json"), ("adapters", "adapter-research.json")],
+)
+def test_editor_request_selects_research_by_dataset_and_accepts_the_maximum_line(
+    dataset: str, filename: str
+) -> None:
+    """Open the correct research file when a lens and an adapter share an ID.
+
+    Args:
+        dataset: Dataset selected in the review page.
+        filename: Expected research file in that dataset.
+    """
+    body = {"dataset": dataset, "id": "sample", "kind": "research", "line": 1_000_000}
+    editor = _post_editor_request(json.dumps(body).encode(), HTTPStatus.OK)
+    editor.assert_called_once_with(ROOT, ROOT / filename, 1_000_000)
+
+
+@pytest.mark.parametrize(
+    "origin", ["http://example.org:9000", "https://127.0.0.1:9000", "http://localhost:8765", "null"]
+)
+def test_disallowed_origin_cannot_open_a_known_record(origin: str) -> None:
+    """Reject an otherwise valid request before calling the editor.
+
+    Args:
+        origin: Origin with a different host, scheme or port, or an opaque origin.
+    """
+    editor = _post_editor_request(json.dumps(RECORD_REQUEST).encode(), HTTPStatus.FORBIDDEN, origin)
+    editor.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"dataset": "adapters"},
+        {"kind": "unknown"},
+        {"id": "lens.json"},
+        {"line": True},
+        {"line": "1"},
+        {"line": 0},
+        {"line": 1_000_001},
+    ],
+)
+def test_unknown_catalog_key_or_invalid_line_never_opens_the_editor(changes: JsonObject) -> None:
+    """Reject unknown file selections and non-integer or out-of-range line numbers.
+
+    Args:
+        changes: Fields that make a valid record request invalid.
+    """
+    body = json.dumps(RECORD_REQUEST | changes).encode()
+    editor = _post_editor_request(body, HTTPStatus.BAD_REQUEST)
+    editor.assert_not_called()
+
+
+def test_oversized_request_cannot_open_a_known_record() -> None:
+    """Reject valid JSON one byte beyond the 4096-byte request limit."""
+    body = json.dumps(RECORD_REQUEST).encode().ljust(4097)
+    editor = _post_editor_request(body, HTTPStatus.BAD_REQUEST)
+    editor.assert_not_called()
 
 
 def test_open_in_vscode_reuses_the_active_window_and_targets_a_line() -> None:
