@@ -38,5 +38,8 @@ jobs:
       - name: Run checks
         run: uv run --locked tools/check.py
 
+      - name: Test Z Product Compare interactions
+        run: node --test tests/review-ui.test.mjs
+
       - name: Build documentation
         run: uv run --locked tools/docs.py
