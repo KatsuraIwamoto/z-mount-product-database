@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 from referencing import Registry, Resource
 from referencing.exceptions import Unresolvable
+from referencing.jsonschema import DRAFT202012, Schema
 
 from z_mount_product_database.generation import SCHEMA_BASE_URL
 from z_mount_product_database.repository import JsonObject, load_json
@@ -45,21 +46,23 @@ SEMVER_PATTERN = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)")
 CALVER_PATTERN = re.compile(r"\d{4}\.\d{2}\.\d{2}")
 
 
-def _schema_refs(value: Any) -> list[str]:
-    """Collect references from a schema and its nested definitions.
+def _schema_refs(schema: Schema) -> set[str]:
+    """Collect references from a Draft 2020-12 schema and its subschemas.
 
     Args:
-        value: A decoded schema or one of its nested values.
+        schema: A structurally valid object or boolean schema.
 
     Returns:
-        String values of $ref in traversal order, including duplicates, or an empty list.
+        Distinct $ref values, or an empty set if there are none.
     """
-    if isinstance(value, dict):
-        own = [value["$ref"]] if isinstance(value.get("$ref"), str) else []
-        return own + [ref for child in value.values() for ref in _schema_refs(child)]
-    if isinstance(value, list):
-        return [ref for child in value for ref in _schema_refs(child)]
-    return []
+    if isinstance(schema, bool):
+        return set()
+    ref = schema.get("$ref")
+    refs = {ref} if isinstance(ref, str) else set()
+    # Literal $ref keys in examples and defaults belong to the data.
+    for child in DRAFT202012.subresources_of(schema):
+        refs.update(_schema_refs(child))
+    return refs
 
 
 def _schema_registry(root: Path) -> tuple[dict[str, JsonObject], Registry[Any]]:
@@ -94,57 +97,66 @@ def _schema_set_diagnostics(
     root: Path,
     schemas: dict[str, JsonObject],
     registry: Registry[Any],
-    schema_version: str | None,
-) -> list[Diagnostic]:
-    """Check the schema dialect, structure, references, and versioned public IDs.
+) -> tuple[list[Diagnostic], bool]:
+    """Check the structure, dialect, and references of the repository schemas.
 
     Args:
         root: Repository root used to resolve references in schemas without an ID.
-        schemas: All required schemas keyed by path within schemas/.
+        schemas: Repository schemas keyed by path within schemas/.
         registry: Local resources for resolving references between schemas.
-        schema_version: Configured version, or None to skip the public ID comparison
-            when the version itself is invalid.
 
     Returns:
-        Diagnostics for invalid schemas, unresolved references, or ID mismatches.
-        An empty list means all applicable checks passed.
+        Diagnostics and whether document validation can proceed. A malformed schema or
+        a reference to a non-schema value stops validation. A missing reference is
+        reported here and raises Unresolvable only if a document needs it.
 
     Raises:
-        KeyError: A required schema is missing from the supplied mapping.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.
     """
     diagnostics: list[Diagnostic] = []
-    for name in SCHEMA_PATHS:
-        display_path = f"schemas/{name}"
-        schema = schemas[name]
-        if schema.get("$schema") != DRAFT202012_SCHEMA:
-            diagnostics.append(
-                Diagnostic(f"{display_path}/$schema", f"must be {DRAFT202012_SCHEMA!r}")
-            )
+    for name, schema in schemas.items():
         try:
             Draft202012Validator.check_schema(schema)
         except SchemaError as error:
             diagnostics.append(
-                Diagnostic(display_path, f"invalid Draft 2020-12 schema: {error.message}")
+                Diagnostic(
+                    f"schemas/{name}",
+                    f"invalid Draft 2020-12 schema: {error.message} (at {error.json_path})",
+                )
             )
+    # A valid schema may reference a malformed subschema in another file.
+    if diagnostics:
+        return diagnostics, False
 
+    valid_targets = True
+    for name, schema in schemas.items():
+        display_path = f"schemas/{name}"
+        if schema.get("$schema") != DRAFT202012_SCHEMA:
+            diagnostics.append(
+                Diagnostic(f"{display_path}/$schema", f"must be {DRAFT202012_SCHEMA!r}")
+            )
         schema_id = schema.get("$id")
         base_uri = (
             schema_id if isinstance(schema_id, str) else (root / display_path).resolve().as_uri()
         )
         resolver = registry.resolver(base_uri=base_uri)
-        for ref in sorted(set(_schema_refs(schema))):
+        for ref in sorted(_schema_refs(schema)):
             try:
-                resolver.lookup(ref)
+                target = resolver.lookup(ref).contents
             except Unresolvable as error:
                 diagnostics.append(Diagnostic(display_path, f"unresolvable $ref {ref!r}: {error}"))
-
-    if schema_version is not None:
-        for name in PUBLIC_SCHEMA_PATHS:
-            expected_id = f"{SCHEMA_BASE_URL}/{schema_version}/{name}"
-            if schemas[name].get("$id") != expected_id:
-                diagnostics.append(Diagnostic(f"schemas/{name}/$id", f"must be {expected_id!r}"))
-    return diagnostics
+                continue
+            # A JSON Pointer can resolve to metadata. Boolean schemas are valid targets.
+            if not isinstance(target, dict | bool):
+                valid_targets = False
+                diagnostics.append(
+                    Diagnostic(
+                        display_path,
+                        f"invalid Draft 2020-12 schema: $ref {ref!r} must resolve "
+                        "to an object or boolean",
+                    )
+                )
+    return diagnostics, valid_targets
 
 
 def _schema_diagnostics(
@@ -157,7 +169,7 @@ def _schema_diagnostics(
 
     Args:
         instance: Decoded document to validate, including any malformed fields.
-        schema: Draft 2020-12 schema for this document.
+        schema: Structurally valid Draft 2020-12 schema for this document.
         registry: Local resources used to resolve schema references.
         display_path: Repository-relative file path to prefix each field location.
 
@@ -167,8 +179,6 @@ def _schema_diagnostics(
     Raises:
         Unresolvable: Validation needs a schema reference the registry cannot resolve.
         UnknownType: Validation encounters a type name the schema dialect does not support.
-        AttributeError: The validator encounters a null subschema for a property
-            present in the document and stops before returning diagnostics.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.
     """
     validator = Draft202012Validator(
@@ -189,14 +199,12 @@ def _schema_diagnostics(
 def _configuration_diagnostics(
     root: Path,
     schemas: dict[str, JsonObject],
-    registry: Registry[Any],
 ) -> tuple[list[Diagnostic], date | None]:
     """Check the version file and the schema declarations that depend on it.
 
     Args:
         root: Repository root containing config/versions.json.
         schemas: All required schemas keyed by path within schemas/.
-        registry: Local resources used to check schema references.
 
     Returns:
         A possibly empty list of configuration and schema diagnostics, and the data
@@ -205,7 +213,6 @@ def _configuration_diagnostics(
     Raises:
         RepositoryError: The version file cannot be read as a JSON object.
         KeyError: A required schema is missing from the supplied mapping.
-        ValueError: A schema $id or $ref contains a URI the resolver cannot parse.
     """
     path = "config/versions.json"
     config = _json_object(load_json(root / path), path)
@@ -215,12 +222,11 @@ def _configuration_diagnostics(
     schema_version = config.get("schemaVersion")
     if not isinstance(schema_version, str) or SEMVER_PATTERN.fullmatch(schema_version) is None:
         diagnostics.append(Diagnostic(f"{path}/schemaVersion", "must be major.minor.patch SemVer"))
-    valid_schema_version = (
-        schema_version
-        if isinstance(schema_version, str) and SEMVER_PATTERN.fullmatch(schema_version)
-        else None
-    )
-    diagnostics.extend(_schema_set_diagnostics(root, schemas, registry, valid_schema_version))
+    else:
+        for name in PUBLIC_SCHEMA_PATHS:
+            expected_id = f"{SCHEMA_BASE_URL}/{schema_version}/{name}"
+            if schemas[name].get("$id") != expected_id:
+                diagnostics.append(Diagnostic(f"schemas/{name}/$id", f"must be {expected_id!r}"))
     for name in INTERNAL_SCHEMA_PATHS:
         if "$id" in schemas[name]:
             diagnostics.append(

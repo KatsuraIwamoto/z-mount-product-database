@@ -9,7 +9,8 @@ from typing import Any
 import pytest
 from referencing import Registry
 
-from z_mount_product_database.validation import Diagnostic
+from tests.helpers import copy_repository_metadata
+from z_mount_product_database.validation import Diagnostic, validate_repository
 from z_mount_product_database.validation.records import (
     _load_record_set,
     _official_name_diagnostics,
@@ -303,6 +304,47 @@ def test_lens_semantics_do_not_match_specialized_name_substrings(tmp_path: Path)
     }
 
     assert _record_semantics(tmp_path, path, record, set()) == []
+
+
+def test_hood_model_lookup_checks_strings_alongside_invalid_options(tmp_path: Path) -> None:
+    """Report malformed options and flag only the host with an unknown hood model.
+
+    Args:
+        tmp_path: Temporary repository for a lens with two filter interfaces.
+
+    Raises:
+        OSError: Preparing the temporary repository failed.
+        RepositoryError: A repository input could not be read.
+        Unresolvable: A copied schema reference could not be resolved.
+        AssertionError: Validation missed the type error or flagged the wrong host.
+    """
+    copy_repository_metadata(tmp_path)
+    path = "data/records/lenses/example/a.json"
+    interfaces = [
+        {
+            "type": "front-thread",
+            "diameterMm": 52,
+            "host": {"kind": "accessory", "category": "lens-hood", "modelNumberOptions": options},
+        }
+        for options in ([{}, "H1"], [[], "H2"])
+    ]
+    record = {
+        "id": "a",
+        "physical": {"filterInterfaces": interfaces},
+        "accessories": {"lensHoods": [{"modelNumberOptions": ["H1"]}]},
+    }
+    (tmp_path / path).parent.mkdir(parents=True)
+    (tmp_path / path).write_text(json.dumps(record), encoding="utf-8")
+
+    diagnostics = validate_repository(tmp_path, include_generated=False)
+
+    filters = f"{path}/physical/filterInterfaces"
+    assert any(error.path == filters for error in diagnostics)
+    assert [error for error in diagnostics if error.path.endswith("/host")] == [
+        Diagnostic(
+            f"{filters}/1/host", "lens-hood model numbers must resolve in accessories.lensHoods"
+        )
+    ]
 
 
 def test_optical_construction_groups_must_not_exceed_elements(tmp_path: Path) -> None:

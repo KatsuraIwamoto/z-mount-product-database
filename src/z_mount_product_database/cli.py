@@ -13,6 +13,7 @@ def generate_main() -> None:
     """Validate the source data and report how many public files were generated.
 
     Existing outputs may be stale, so only the inputs are checked before generation.
+    Invalid schema structures or reference target types stop generation before any writes.
     All three distributions must pass schema validation before file replacement begins.
 
     Raises:
@@ -20,9 +21,6 @@ def generate_main() -> None:
             or a generation error, including any rollback and cleanup failures.
         OSError: Directory comparison or path resolution failed before staging.
         ValueError: A schema URI cannot be parsed or a value cannot be encoded.
-        TypeError: Validation encountered an unsupported field structure.
-        AttributeError: A null property schema interrupts validation before the
-            command can print diagnostics or write any output files.
         Unresolvable: A reference needed for validation cannot be resolved.
         UnknownType: A schema uses an unsupported type name.
         KeyboardInterrupt: An interruption during replacement triggers rollback.
@@ -42,6 +40,8 @@ def generate_main() -> None:
 def validate_main() -> None:
     """Check inputs and committed outputs, printing diagnostics and their count on failure.
 
+    Invalid schema structures or reference target types are reported before checking any records.
+
     Raises:
         SystemExit: Exit 1 after reporting a repository error or validation failures.
         OSError: A dataset directory comparison or a committed file read failed.
@@ -49,9 +49,6 @@ def validate_main() -> None:
         Unresolvable: A reference needed for validation cannot be resolved.
         UnknownType: A schema uses an unsupported type name.
         ValueError: A schema URI cannot be parsed.
-        TypeError: Validation encountered an unsupported field structure.
-        AttributeError: A null property schema interrupts validation before the
-            command can print the diagnostics it has collected.
     """
     try:
         root = find_repository_root()

@@ -29,6 +29,7 @@ from z_mount_product_database.validation.schemas import (
     SCHEMA_PATHS,
     _configuration_diagnostics,
     _schema_registry,
+    _schema_set_diagnostics,
 )
 
 __all__ = ["Diagnostic", "validate_repository"]
@@ -44,6 +45,8 @@ def validate_repository(root: Path, *, include_generated: bool = True) -> list[D
 
     Returns:
         Unique diagnostics sorted by path and message, or an empty list on success.
+        Invalid schema structures or reference target types stop validation before
+        any product data is checked.
 
     Raises:
         RepositoryError: An input or distribution cannot be read as a JSON object.
@@ -52,26 +55,35 @@ def validate_repository(root: Path, *, include_generated: bool = True) -> list[D
         Unresolvable: A reference needed to validate a document cannot be resolved.
         UnknownType: A schema uses an unsupported type name during validation.
         ValueError: A schema $id or $ref contains a URI the resolver cannot parse.
-        TypeError: A lens hood model number in a filter host is a list or object.
-        AttributeError: Applying a null property schema to a field stops validation
-            before it can return the diagnostics collected so far.
     """
     schemas, registry = _schema_registry(root)
-    diagnostics, data_version_date = _configuration_diagnostics(root, schemas, registry)
+    diagnostics, can_validate = _schema_set_diagnostics(root, schemas, registry)
+    if not can_validate:
+        return sorted(diagnostics)
+    configuration_errors, data_version_date = _configuration_diagnostics(root, schemas)
+    diagnostics.extend(configuration_errors)
     expected_schema_paths = {root / "schemas" / path for path in SCHEMA_PATHS}
     actual_schema_paths = set((root / "schemas").rglob("*.schema.json"))
     for path in sorted(actual_schema_paths - expected_schema_paths):
         diagnostics.append(Diagnostic(_relative(root, path), "obsolete or unsupported schema"))
 
     supported_record_paths = {*record_paths(root), *adapter_record_paths(root)}
-    for path in sorted((root / "data" / "records").rglob("*.json")):
-        if path not in supported_record_paths:
-            diagnostics.append(
-                Diagnostic(
-                    _relative(root, path),
-                    "records must be data/records/<lenses|adapters>/<brand-id>/<record-id>.json",
-                )
+    records_root = root / "data" / "records"
+    actual_record_paths = set(records_root.rglob("*.json"))
+    # Match the two directory levels followed by the record loaders. Following links
+    # recursively below the brands could loop back to an ancestor.
+    for dataset in ("lenses", "adapters"):
+        directory = records_root / dataset
+        for candidate in (directory, *directory.glob("*")):
+            if candidate.is_symlink() and candidate.is_dir():
+                actual_record_paths.update(candidate.rglob("*.json"))
+    for path in sorted(actual_record_paths - supported_record_paths):
+        diagnostics.append(
+            Diagnostic(
+                _relative(root, path),
+                "records must be data/records/<lenses|adapters>/<brand-id>/<record-id>.json",
             )
+        )
     lens_records, lens_record_diagnostics = _load_record_set(
         root,
         Path("data/records/lenses"),
