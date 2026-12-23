@@ -3,11 +3,23 @@
 from __future__ import annotations
 
 import json
+import shutil
+from io import BytesIO
 from pathlib import Path
+from textwrap import dedent
 from typing import Any
+from unittest.mock import patch
+
+import pytest
+from jsonschema import ValidationError
 
 from tests.helpers import ROOT, _object
-from z_mount_product_database.generation import ADAPTER_FULL_PATH, FULL_PATH, LIGHT_PATH
+from z_mount_product_database.generation import (
+    ADAPTER_FULL_PATH,
+    FULL_PATH,
+    LIGHT_PATH,
+    _content_hash,
+)
 from z_mount_product_database.validation.schemas import PUBLIC_SCHEMA_PATHS
 
 
@@ -167,6 +179,147 @@ def test_distribution_metadata_examples_are_current() -> None:
             if array_name in block and "dataVersion" in block
         }
         assert documented_model_metadata == expected_model_metadata
+
+
+@pytest.mark.parametrize("language", ["ja", "en"])
+@pytest.mark.parametrize("path, array", [(FULL_PATH, "products"), (ADAPTER_FULL_PATH, "adapters")])
+@pytest.mark.parametrize("distinct_ids", [False, True], ids=["published", "distinct-ids"])
+def test_python_example_prints_first_product(
+    language: str,
+    path: Path,
+    array: str,
+    distinct_ids: bool,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Check that the reader resolves manufacturer and brand names from their respective IDs.
+
+    Args:
+        language: Documentation edition to exercise.
+        path: Repository-relative path to the Full distribution.
+        array: Root array containing the records in this distribution.
+        distinct_ids: Use a single record with different manufacturer and brand IDs.
+        tmp_path: Isolated directory for the downloaded file.
+        monkeypatch: Restores the working directory after the test.
+        capsys: Captures the JSON printed by the example.
+
+    Raises:
+        OSError: The guide or the temporary distribution could not be read or written.
+        UnicodeDecodeError: The guide or the temporary distribution is not valid UTF-8.
+        RepositoryError: The committed distribution could not be decoded.
+        IndexError: A code block or the first record is missing.
+        KeyError: A required field or reference is missing.
+        ValueError: The example did not print valid JSON.
+        SyntaxError: The published code does not compile.
+    """
+    guide = ROOT / "docs" / language / "use-data.md"
+    section = guide.read_text().split("{#read-data}", 1)[1].split("\n## ", 1)[0]
+    reader = dedent(section.split("```python\n", 1)[1].split("```", 1)[0])
+    data = _object(ROOT / path)
+    first = data[array][0]
+    identity = first["identity"]
+    references = data["referenceData"]
+    if distinct_ids:
+        # The published first record can have identical IDs and names, hiding swapped lookups.
+        identity["manufacturerId"] = "example-maker"
+        identity["brandId"] = "example-brand"
+        references["manufacturers"] = {"example-maker": {"name": "Example Manufacturer"}}
+        references["brands"] = {"example-brand": {"name": "Example Brand"}}
+        data[array] = [first]
+        data["recordCount"] = 1
+        (tmp_path / path.name).write_text(json.dumps(data), encoding="utf-8")
+    else:
+        shutil.copyfile(ROOT / path, tmp_path / path.name)
+    monkeypatch.chdir(tmp_path)
+    exec(compile(reader.replace(FULL_PATH.name, path.name), f"{guide}#read-data", "exec"), {})
+    output = json.loads(capsys.readouterr().out)
+
+    expected = {
+        "id": first["id"],
+        "identity": {
+            "manufacturerId": identity["manufacturerId"],
+            "manufacturerName": references["manufacturers"][identity["manufacturerId"]]["name"],
+            "brandId": identity["brandId"],
+            "brandName": references["brands"][identity["brandId"]]["name"],
+            "productName": identity["productName"],
+        },
+    }
+    if path == FULL_PATH:
+        expected["productType"] = first["productType"]
+        if not distinct_ids:
+            assert output == _json_object_code_blocks(section)[0]
+    assert output == {
+        "dataVersion": data["dataVersion"],
+        "recordCount": len(data[array]),
+        "firstProduct": expected,
+    }
+
+
+@pytest.mark.parametrize("language", ["ja", "en"])
+@pytest.mark.parametrize("case", ["valid", "component-schema", "invalid-product"])
+def test_update_example_replaces_only_valid_lens_full(
+    language: str, case: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Download Lens Full from the selected release and replace the file only after validation.
+
+    The example leaves the previous file intact if schema loading or validation fails.
+
+    Args:
+        language: Documentation edition to exercise.
+        case: Valid download or the single schema violation to introduce.
+        tmp_path: Isolated directory for local schemas and the current file.
+        monkeypatch: Restores the working directory after the test.
+
+    Raises:
+        OSError: Reading the guide or accessing temporary files failed.
+        UnicodeDecodeError: The guide or a local schema is not valid UTF-8.
+        RepositoryError: A committed distribution or schema could not be decoded.
+        IndexError: The validation example or first product is missing.
+        KeyError: The fixture lacks a required field.
+        GenerationError: The fixture cannot be hashed.
+        SyntaxError: The published code does not compile.
+        SchemaError: A local schema fails the Draft 2020-12 schema check.
+        Unresolvable: A schema reference cannot be resolved from the local files.
+        ValueError: The example rejects valid metadata or a matching hash.
+        ValidationError: The example rejects a valid distribution.
+    """
+    guide = ROOT / "docs" / language / "use-data.md"
+    section = guide.read_text().split("{#validate-data}", 1)[1].split("\n## ", 1)[0]
+    example = section.split("```python\n", 1)[1].split("```", 1)[0]
+    data = _object(ROOT / FULL_PATH)
+    script = compile(
+        example.replace("YYYY.MM.DD", data["dataVersion"]), f"{guide}#validate-data", "exec"
+    )
+    data["products"] = data["products"][:1]
+    data["recordCount"] = 1
+    if case == "component-schema":
+        data["$schema"] = _object(ROOT / "schemas/lenses/product-components.schema.json")["$id"]
+    elif case == "invalid-product":
+        del data["products"][0]["id"]
+    # Keep the count and hash valid so only schema validation can reject the modified record.
+    data["contentHash"] = _content_hash(
+        {"referenceData": data["referenceData"], "products": data["products"]}
+    )
+    raw = json.dumps(data).encode()
+    shutil.copytree(ROOT / "schemas", tmp_path / "schemas")
+    monkeypatch.chdir(tmp_path)
+    current = tmp_path / "current" / FULL_PATH.name
+    current.parent.mkdir()
+    current.write_bytes(b"previous")
+    with patch("urllib.request.urlopen", return_value=BytesIO(raw)) as download:
+        if case == "valid":
+            exec(script, {})
+            assert current.read_bytes() == raw
+        else:
+            with pytest.raises(ValueError if case == "component-schema" else ValidationError):
+                exec(script, {})
+            assert current.read_bytes() == b"previous"
+    download.assert_called_once_with(
+        "https://github.com/KatsuraIwamoto/z-mount-product-database/"
+        f"releases/download/{data['dataVersion']}/{FULL_PATH.name}",
+        timeout=30,
+    )
 
 
 def test_schema_fields_are_documented_in_both_languages() -> None:

@@ -53,35 +53,64 @@ When changing dependencies, run `uv lock`, review the `uv.lock` diff, and includ
 
 Edit the applicable source files.
 See [Edit files directly](contribute.md#direct-edit) to identify the JSON files for a change.
+If you changed research results, find the latest `reviewedOn` date (`YYYY-MM-DD`) across both datasets before generating the files.
+If that date is later than `dataVersion` in `config/versions.json`, temporarily set `dataVersion` to that date in `YYYY.MM.DD` format for pull request validation.
+For publication, use the [release date in Japan](#generation-and-release).
 
 !!! warning "Do not edit generated files directly"
 
     The three distributions under `dist/` and `PRODUCTS.md` are generated from canonical records and other sources.
     Edit the corresponding source files, then update the generated files with `uv run --locked zproduct-generate`.
 
-After making changes, run the following commands in order, from formatting to the documentation build.
+First, format the source JSON, regenerate the three distributions and product list, and review the diff.
 
 ```bash
 uv run --locked tools/format_json.py
 uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
+```
+
+For canonical record changes, review `PRODUCTS.md` and the relevant distributions, either Lens Full and Light or Mount adapter Full.
+Confirm that the diff contains only the intended changes, then [update the distribution examples](#distribution-examples) as needed before running `check.py`.
+
+`check.py` checks the code, source JSON, licenses, and repository-wide consistency and runs the Python tests.
+Then `docs.py` builds both documentation editions.
+
+```bash
 uv run --locked tools/check.py
 uv run --locked tools/docs.py
 ```
 
-1. `format_json.py` formats the source JSON managed by the repository.
-2. `zproduct-generate` builds the three distributions and product list.
-3. `git diff` confirms that the generated files contain only the intended changes.
-4. `check.py` validates the code, source JSON, licenses, tests, and repository-wide consistency.
-5. `docs.py` builds the Japanese and English documentation.
+### Update the distribution examples { #distribution-examples }
+
+`zproduct-generate` does not update the documentation.
+Compare the examples with the regenerated JSON files in `dist/` and update changed values by hand in `docs/ja/` first, then in `docs/en/`.
+On both pages, check the data version in the text accompanying the examples.
+
+- In `use-data.md`, check the [root metadata](use-data.md#root-metadata) for all three distributions and the [output printed by the Lens Full examples](use-data.md#read-data).
+- In [`data-model.md`](data-model.md), check `dataVersion`, `datasetVariant`, and `recordCount` for Lens Full and Mount adapter Full. If a featured product or display name changes, update the affected excerpts and explanations too.
+
+| Change | What to check |
+| --- | --- |
+| Add or remove products | Check `recordCount` and `contentHash` for the affected distributions. If the first product in Lens Full changes, update `firstProduct` in the sample output too. |
+| Correct product specifications or change a registry display name | Check `contentHash` wherever the product array or `referenceData` changes. Correcting a specification found only in Lens Full leaves the Lens Light hash unchanged. |
+| Change only research results | If `dataVersion` stays the same, `PRODUCTS.md` is the only generated file that may change. |
+| Change only `dataVersion` | All three distributions have a new `dataVersion`, and links in `PRODUCTS.md` change. Both `recordCount` and `contentHash` stay the same. |
+
+Run the JavaScript example tests separately from `check.py` and the [Z Product Compare interaction tests](#review-interaction-tests).
+They use only the standard library in Node.js 22 or later.
+
+```bash
+node --test tests/distribution-examples.test.mjs
+```
+
+### If a command fails
 
 Generation validates all inputs first and writes the three distributions and product list to temporary files before replacing their existing copies.
 If an error or interruption occurs during replacement, the generator works through the updated files in reverse order and tries to restore their original contents and permissions.
 It tries to remove files created by this run. It skips files that have since been deleted or replaced by another file.
 If restoration or temporary file removal fails, the generator reports the failed operation and path alongside the original update error.
 If the operating system or process terminates before restoration can run, rerun `uv run --locked zproduct-generate` to bring the generated files back into sync.
-
-### If a command fails
 
 Before validating product data, `zproduct-generate` and `zproduct-validate` check the structure of each JSON Schema and the target of each `$ref`.
 If a schema has a structural error or a `$ref` points to a value other than an object or a boolean, the command reports `invalid Draft 2020-12 schema` and stops.
@@ -97,13 +126,13 @@ Fix the reported problem, then rerun the complete `check.py` script.
 | `check.py` | The first reported failure. If you use an individual command for diagnosis, rerun the complete `check.py` after the fix. |
 | `docs.py` | Changed Markdown, links, and Zensical configuration. Check both the Japanese and English editions. |
 
-After making all fixes, repeat the five commands in the [basic change workflow](#workflow) from the beginning.
+After making all fixes, repeat the [basic change workflow](#workflow) from the beginning.
 
 ## Command reference
 
 Run `uv run --locked tools/check.py` for a normal change.
 `check.py` ignores the `PYTEST_ADDOPTS` environment variable to run all Python tests, including repository validation.
-Run the [Z Product Compare interaction tests](#review-interaction-tests) separately from `check.py`.
+Run the [JavaScript example tests](#distribution-examples) and the [Z Product Compare interaction tests](#review-interaction-tests) separately from `check.py`.
 To rerun only a failed check during diagnosis, use the corresponding individual command.
 
 | Command | Purpose |

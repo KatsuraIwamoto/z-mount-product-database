@@ -64,6 +64,7 @@ Corrections and updates are published in a new `dataVersion` GitHub Release, and
     Avoid designs that access GitHub Releases directly from the browser on every page view.
 
 The following examples read a downloaded or deployed Lens Full file and print the data version, number of included products, and key identity fields for the first product.
+They assume that the distribution contains at least one product.
 
 === "JavaScript"
 
@@ -78,7 +79,8 @@ The following examples read a downloaded or deployed Lens Full file and print th
     }
 
     const dataset = await response.json();
-    const firstProduct = dataset.products[0];
+    const records = dataset.products ?? dataset.adapters;
+    const firstProduct = records[0];
     const manufacturerId = firstProduct.identity.manufacturerId;
     const brandId = firstProduct.identity.brandId;
     const output = {
@@ -86,7 +88,6 @@ The following examples read a downloaded or deployed Lens Full file and print th
       recordCount: dataset.recordCount,
       firstProduct: {
         id: firstProduct.id,
-        productType: firstProduct.productType,
         identity: {
           manufacturerId,
           manufacturerName: dataset.referenceData.manufacturers[manufacturerId].name,
@@ -97,6 +98,9 @@ The following examples read a downloaded or deployed Lens Full file and print th
       },
     };
 
+    if ("productType" in firstProduct) {
+      output.firstProduct.productType = firstProduct.productType;
+    }
     console.log(JSON.stringify(output, null, 2));
     ```
 
@@ -112,7 +116,8 @@ The following examples read a downloaded or deployed Lens Full file and print th
     with path.open(encoding="utf-8") as file:
         dataset = json.load(file)
 
-    first_product = dataset["products"][0]
+    records = dataset["products"] if "products" in dataset else dataset["adapters"]
+    first_product = records[0]
     manufacturer_id = first_product["identity"]["manufacturerId"]
     brand_id = first_product["identity"]["brandId"]
     output = {
@@ -120,7 +125,6 @@ The following examples read a downloaded or deployed Lens Full file and print th
         "recordCount": dataset["recordCount"],
         "firstProduct": {
             "id": first_product["id"],
-            "productType": first_product["productType"],
             "identity": {
                 "manufacturerId": manufacturer_id,
                 "manufacturerName": dataset["referenceData"]["manufacturers"][manufacturer_id]["name"],
@@ -131,6 +135,8 @@ The following examples read a downloaded or deployed Lens Full file and print th
         },
     }
 
+    if "productType" in first_product:
+        output["firstProduct"]["productType"] = first_product["productType"]
     print(json.dumps(output, ensure_ascii=False, indent=2))
     ```
 
@@ -144,14 +150,14 @@ For Lens Full data version `2026.12.22`, both examples print:
   "recordCount": 623,
   "firstProduct": {
     "id": "7artisans-24mm-f1-4",
-    "productType": "lens",
     "identity": {
       "manufacturerId": "7artisans",
       "manufacturerName": "7Artisans",
       "brandId": "7artisans",
       "brandName": "7Artisans",
       "productName": "7Artisans 24mm F1.4"
-    }
+    },
+    "productType": "lens"
   }
 }
 ```
@@ -160,16 +166,16 @@ For Lens Full data version `2026.12.22`, both examples print:
 `firstProduct` collects the fields used in this example from `products[0]`, the first included product.
 The examples read manufacturer and brand IDs from the product and resolve their display names through `referenceData` in the same distribution JSON.
 
-### Root product arrays
+### Read the mount adapter distribution
 
-| Distribution | Root array containing included products |
-| --- | --- |
-| Lens Full | `products` |
-| Lens Light | `products` |
-| Mount adapter Full | `adapters` |
+To read Mount adapter Full, change the filename in the JavaScript `fetch()` call or the Python `Path()` call above to `z-mount-adapters.full.json`.
+Both examples select the array for the distribution they read. Mount adapters have no `productType` field, so the examples omit it from the output.
 
-To read Mount adapter Full, change the file to `z-mount-adapters.full.json` and read `adapters` instead of `products`.
-The root product-array names differ, but the metadata fields described below are shared by all three distributions.
+| Distribution | Filename | Root product array | `productType` |
+| --- | --- | --- | --- |
+| Lens Full | `z-mount-lenses.full.json` | `products` | Present |
+| Lens Light | `z-mount-lenses.light.json` | `products` | Present |
+| Mount adapter Full | `z-mount-adapters.full.json` | `adapters` | Absent |
 
 ### Search for matching lenses
 
@@ -318,7 +324,8 @@ Compare `dataVersion` to check for an update, and compare `contentHash` to check
 ## Check compatibility when schemas change {#schema-versioning}
 
 The three distributions share the same `schemaVersion`, but the lens dataset and mount adapter dataset use different JSON Schemas.
-For validation, use the URL given in the distribution's `$schema`.
+Select the JSON Schema for the distribution format from the Git tag matching the distribution.
+Check that the distribution's `$schema` matches the selected schema's `$id`.
 
 Published versioned JSON Schema URLs and their contents do not change.
 When schema structure or constraints change, `schemaVersion` is updated and earlier versions remain available.
@@ -343,7 +350,7 @@ See the [JSON Schema reference](reference/schemas/index.md) for exact types and 
 
 In a production workflow, do not overwrite the current file with a newly obtained file.
 Validate the new file separately, then switch to it.
-The following Lens Full example replaces the current file only after validation against the JSON Schema named by the distribution's `$schema` and successful checks of `recordCount` and `contentHash`.
+The following example replaces the current file only after validation against the Lens Full JSON Schema and successful checks of `recordCount` and `contentHash`.
 If download, JSON parsing, validation, or comparison fails, it leaves the previous file in place.
 
 First, choose one GitHub Release to validate.
@@ -371,7 +378,8 @@ python -m pip install "jsonschema>=4.23,<5" "referencing>=0.28.4,<1" "rfc3986-va
 ```
 
 After storing the complete matching JSON Schema set under `schemas/`, run this code.
-It stops the update when it finds an unknown `$schema` instead of retrieving that schema automatically.
+The example validates the distribution against `schemas/lenses/dataset-full.schema.json`. It stops the update if the distribution's `$schema` differs from the `$id` in that file.
+It uses other schemas only to resolve `$ref` references and does not fetch schemas from the network.
 It also rejects duplicate object keys and the values `NaN`, `Infinity`, and `-Infinity` while parsing JSON.
 The example installs `rfc3986-validator` and passes an explicit `FormatChecker` so that Draft 2020-12 `format` values are checked as URIs.
 
@@ -406,7 +414,8 @@ data_url = (
 )
 current_path = Path("current/z-mount-lenses.full.json")
 
-schemas = {}
+lens_full_path = Path("schemas/lenses/dataset-full.schema.json")
+lens_full_schema = None
 resources = []
 for path in Path("schemas").rglob("*.schema.json"):
     schema = json.loads(
@@ -418,8 +427,12 @@ for path in Path("schemas").rglob("*.schema.json"):
         raise ValueError(f"unsupported schema dialect: {path}")
     Draft202012Validator.check_schema(schema)
     if isinstance(schema.get("$id"), str):
-        schemas[schema["$id"]] = schema
         resources.append((schema["$id"], Resource.from_contents(schema)))
+        if path == lens_full_path:
+            lens_full_schema = schema
+
+if lens_full_schema is None:
+    raise ValueError(f"missing schema or $id: {lens_full_path}")
 
 with urlopen(data_url, timeout=30) as response:
     raw = response.read()
@@ -439,12 +452,11 @@ if (candidate.get("datasetName"), candidate.get("datasetVariant")) != (
 ):
     raise ValueError("unexpected distribution")
 
-schema_url = candidate.get("$schema")
-if not isinstance(schema_url, str) or schema_url not in schemas:
-    raise ValueError(f"unsupported schema: {schema_url}")
+if candidate.get("$schema") != lens_full_schema["$id"]:
+    raise ValueError("expected the Lens Full schema")
 
 Draft202012Validator(
-    schemas[schema_url],
+    lens_full_schema,
     registry=Registry().with_resources(resources),
     format_checker=FormatChecker(),
 ).validate(candidate)

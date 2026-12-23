@@ -53,35 +53,64 @@ uvは`.python-version`で指定したPython 3.15を使い、必要に応じて�
 
 変更対象のソースファイルを編集します。
 変更内容に対応するJSONファイルは、[ファイルを直接編集する](contribute.md#direct-edit)で確認できます。
+調査結果を変更した場合は、生成前に両データセットを通じて最も新しい`reviewedOn`（`YYYY-MM-DD`）を確認します。
+その日付が`config/versions.json`の`dataVersion`より後なら、Pull Requestの検証用に`dataVersion`をその日付（`YYYY.MM.DD`）に暫定的に更新します。
+公開時は[日本時間のリリース日](#generation-and-release)を使います。
 
 !!! warning "生成ファイルは直接編集しません"
 
     `dist/`にある三つの配布データと`PRODUCTS.md`は、収録製品データなどから自動生成されます。
     対応するソースファイルを修正してから、`uv run --locked zproduct-generate`で更新してください。
 
-変更後は、次の順序で整形からビルドまでを実行します。
+まず、ソースJSONを整形し、三つの配布データと製品一覧を再生成して差分を確認します。
 
 ```bash
 uv run --locked tools/format_json.py
 uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
+```
+
+収録製品データを変更した場合は、レンズならFull版とLight版、マウントアダプターならFull版に加えて、`PRODUCTS.md`の差分も確認します。
+意図した変更だけが含まれることを確認し、`check.py`を実行する前に[配布データの掲載例](#distribution-examples)を必要に応じて更新します。
+
+`check.py`でコード、ソースJSON、ライセンス、リポジトリ全体の整合性を検証し、Pythonのテストを実行します。
+続いて、`docs.py`で日英のドキュメントをビルドします。
+
+```bash
 uv run --locked tools/check.py
 uv run --locked tools/docs.py
 ```
 
-1. `format_json.py`で、リポジトリが管理するソースJSONを整形します。
-2. `zproduct-generate`で、三つの配布データと製品一覧を生成します。
-3. `git diff`で、生成ファイルに意図した変更だけが含まれることを確認します。
-4. `check.py`で、コード、ソースJSON、ライセンス、テスト、リポジトリ全体の整合性を検証します。
-5. `docs.py`で、日本語版と英語版のドキュメントをビルドします。
+### 配布データの掲載例を更新する { #distribution-examples }
+
+`zproduct-generate`はドキュメントを更新しません。
+再生成した`dist/`の各JSONと掲載例を照合し、値が変わった箇所を`docs/ja/`、`docs/en/`の順に手作業で修正します。
+どちらのページも、例の説明文に記載したデータバージョンを確認してください。
+
+- `use-data.md`では、三つの配布データの[ルートのメタデータ](use-data.md#root-metadata)と、レンズFull版の[読み込み例の出力](use-data.md#read-data)を確認します。
+- [`data-model.md`](data-model.md)では、レンズFull版とマウントアダプターFull版の`dataVersion`、`datasetVariant`、`recordCount`を照合します。例に使った製品や表示名が変わった場合は、該当する抜粋と説明も更新します。
+
+| 変更内容 | 確認する差分 |
+| --- | --- |
+| 収録製品の追加・削除 | 対象の配布データの`recordCount`と`contentHash`。レンズFull版の先頭の製品が変われば、出力例の`firstProduct`も更新します。 |
+| 製品仕様の訂正、レジストリの表示名の変更 | 製品配列や`referenceData`が変わった配布データの`contentHash`。レンズFull版だけに含まれる仕様の訂正では、Light版のハッシュ値は変わりません。 |
+| 調査結果のみの変更 | `dataVersion`が同じなら、`PRODUCTS.md`だけが変わる場合があります。 |
+| `dataVersion`のみの変更 | 三つの配布データの`dataVersion`と`PRODUCTS.md`のリンクが変わります。`recordCount`と`contentHash`は変わりません。 |
+
+JavaScriptの読み込み例は、`check.py`や[Z Product Compareの操作テスト](#review-interaction-tests)とは別にテストします。
+Node.js 22以降の標準ライブラリだけを使います。
+
+```bash
+node --test tests/distribution-examples.test.mjs
+```
+
+### 失敗した場合
 
 生成処理は入力を先に検証し、三つの配布データと製品一覧を一時ファイルへ書き出してから置き換えます。
 置き換え中にエラーや割り込みが発生すると、更新したファイルを逆順にたどり、元の内容とアクセス権の復元を試みます。
 今回新しく作成したファイルは削除の対象です。更新後に削除されたファイルや、別のファイルに差し替えられたものは復元の対象外です。
 復元や一時ファイルの削除に失敗した場合は、更新時のエラーとともに、失敗した処理と対象のパスが表示されます。
 OSやプロセスが強制終了して復元処理を実行できなかった場合は、`uv run --locked zproduct-generate`を再実行して生成ファイルを揃えてください。
-
-### 失敗した場合
 
 `zproduct-generate`と`zproduct-validate`は、製品データの検証前にJSON Schemaの構造と`$ref`の参照先を確認します。
 スキーマの構造に誤りがある場合や、`$ref`の参照先がオブジェクトでも真偽値でもない場合は、`invalid Draft 2020-12 schema`と表示して停止します。
@@ -97,13 +126,13 @@ OSやプロセスが強制終了して復元処理を実行できなかった場
 | `check.py` | 最初に表示された失敗。個別コマンドで確認した場合も、修正後は`check.py`全体を再実行します。 |
 | `docs.py` | 変更したMarkdown、リンク、Zensical設定。日本語版と英語版の両方を確認します。 |
 
-すべての修正後に、[変更の基本手順](#workflow)の五つの操作を先頭から実行します。
+すべての修正後に、[変更の基本手順](#workflow)を先頭から実行します。
 
 ## コマンド一覧
 
 通常の変更では`uv run --locked tools/check.py`を実行します。
 `check.py`は全件検証を含むすべてのPythonテストを実行するため、環境変数`PYTEST_ADDOPTS`を無視します。
-[Z Product Compareの操作テスト](#review-interaction-tests)は、`check.py`とは別に実行します。
+[JavaScriptの読み込み例](#distribution-examples)と[Z Product Compareの操作](#review-interaction-tests)は、`check.py`とは別にテストします。
 失敗した検証だけを再実行したい場合は、対応する個別コマンドを使えます。
 
 | コマンド | 役割 |

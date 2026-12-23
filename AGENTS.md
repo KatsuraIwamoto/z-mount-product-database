@@ -67,12 +67,18 @@ routine runs and syncs. Keep `uv.lock` in Git. When dependencies change, run `uv
 and review the lockfile diff.
 
 Run the [change workflow](docs/en/development.md#workflow) from the repository root.
-Review the generated diff for unintended changes before continuing.
 
 ```bash
 uv run --locked tools/format_json.py
 uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
+```
+
+Review the generated diff for unintended changes. Before running `check.py`,
+[update affected distribution examples](docs/en/development.md#distribution-examples)
+by hand in both documentation editions.
+
+```bash
 uv run --locked tools/check.py
 uv run --locked tools/docs.py
 ```
