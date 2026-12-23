@@ -331,7 +331,7 @@ Record lens retention under the applicable `mountConfigurations[].lensRetention`
 | `physical.dimensionMeasurements[].note` | string | Source-explicit measurement condition or definition that structured fields cannot represent |
 | `physical.weightMeasurements` | weightMeasurement[] or `null` | Official weight. At least one entry when known |
 | `physical.weightMeasurements[].grams` | positive number | Weight in grams. Required in every entry |
-| `physical.weightMeasurements[].approximate` | boolean | Whether the source qualifies the value as approximate; omission means that it does not |
+| `physical.weightMeasurements[].approximate` | boolean | Set to `true` when the source explicitly gives an approximate weight or when [converting ounces or pounds to grams](../../../value-rules.md#numbers-and-conditions) and rounding to whole grams |
 | `physical.weightMeasurements[].conditions` | weightMeasurementConditions | Weight conditions; required in every entry |
 | `physical.weightMeasurements[].conditions.variantId` | ID string | Product variant to which the weight applies |
 | `physical.weightMeasurements[].conditions.componentStates` | measurementComponentStates | Whether each stated component was attached during measurement |

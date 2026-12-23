@@ -176,7 +176,7 @@ Other fields are present only for products to which they structurally apply.
 | `physical.dimensionMeasurements[].conditions.attachedComponents` | enum[] | Components attached during measurement |
 | `physical.weightMeasurements` | measurement[] or `null` | Official weights. If known, the array contains at least one entry |
 | `physical.weightMeasurements[].grams` | positive number | Weight in grams |
-| `physical.weightMeasurements[].approximate` | boolean | Record only when the source explicitly states that the weight is approximate |
+| `physical.weightMeasurements[].approximate` | boolean | Set to `true` when the source explicitly gives an approximate weight or when [converting ounces or pounds to grams](../../../value-rules.md#numbers-and-conditions) and rounding to whole grams |
 | `physical.weightMeasurements[].conditions.attachedComponents` | enum[] | Components included in the weight. After checking the attached components, use `[]` if none apply |
 | `physical.weightMeasurements[].conditions.variantId` | ID string | ID used when the weight applies only to a specific variant |
 

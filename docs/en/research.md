@@ -190,7 +190,7 @@ Write strings under `reason`, `notes`, `unresolved`, and `sources[].note` in Eng
 | `reviewedOn` | Date on which the decision and sources were last checked |
 | `decision` | Included, excluded, or needs-review decision |
 | `sources` | URLs used for the decision or product information, the publisher relationship, page type, and elements checked on each page |
-| `notes` | Brief factual context explicitly stated by a source and needed to interpret the evidence |
+| `notes` | Brief context stated by a source or the method used to convert a mass to grams |
 | `unresolved` | Specific questions about the evidence needed for a decision or value |
 
 `reviewedOn` records the date on which the decision and sources were actually checked, in `YYYY-MM-DD` format.
@@ -198,7 +198,8 @@ Changing `checked` alone does not justify updating `reviewedOn`.
 When an established canonical value or its `checked` coverage changes, recheck the affected sources and record the date on which the current decision and sources were actually checked.
 It must not be later than the date encoded by `dataVersion` in `config/versions.json`.
 
-Use `notes` only for facts explicitly stated by a source, such as a measurement basis or the scope of an officially named variant.
+Use the research result's `notes` for facts explicitly stated by a source, such as a measurement basis or the scope of an officially named variant.
+Only when [converting mass from ounces or pounds to grams](value-rules.md#numbers-and-conditions), also record the conversion factor and rounding method alongside the published value and unit.
 Do not use `notes` for value-selection rationale, source comparison, human judgment, or follow-up questions.
 Keep follow-up questions under `unresolved`.
 

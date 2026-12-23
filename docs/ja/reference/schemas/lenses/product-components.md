@@ -176,7 +176,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、収録製品データでの配置を示�
 | `physical.dimensionMeasurements[].conditions.attachedComponents` | 列挙値[] | 測定時に装着していた部品 |
 | `physical.weightMeasurements` | measurement[]または`null` | 公式重量。判明している場合は1件以上 |
 | `physical.weightMeasurements[].grams` | 正数 | 重量g |
-| `physical.weightMeasurements[].approximate` | 真偽値 | 情報源が重量を概算と明示した場合だけ記録する |
+| `physical.weightMeasurements[].approximate` | 真偽値 | 情報源が概算と明示した場合、または[oz・lbからgへの換算](../../../value-rules.md#numbers-and-conditions)で整数に丸めた場合は`true` |
 | `physical.weightMeasurements[].conditions.attachedComponents` | 列挙値[] | 重量に含まれる部品。装着部品を確認し、該当する部品がない場合は`[]` |
 | `physical.weightMeasurements[].conditions.variantId` | ID文字列 | 重量が特定のバリエーションにだけ適用される場合のID |
 

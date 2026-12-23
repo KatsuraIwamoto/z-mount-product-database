@@ -331,7 +331,7 @@ ID、文字列、地域コード、言語タグなどの小さな定義は、[�
 | `physical.dimensionMeasurements[].note` | 文字列 | 構造化フィールドで表せない、情報源が明示した測定条件や定義 |
 | `physical.weightMeasurements` | weightMeasurement[]または`null` | 公式重量。判明している場合は1件以上 |
 | `physical.weightMeasurements[].grams` | 正数 | 重量g。各要素で必須 |
-| `physical.weightMeasurements[].approximate` | 真偽値 | 公表値が概算表記か。省略時は、情報源に概算表記がない |
+| `physical.weightMeasurements[].approximate` | 真偽値 | 情報源が概算と明示した場合、または[oz・lbからgへの換算](../../../value-rules.md#numbers-and-conditions)で整数に丸めた場合は`true` |
 | `physical.weightMeasurements[].conditions` | weightMeasurementConditions | 重量の測定条件。各要素で必須 |
 | `physical.weightMeasurements[].conditions.variantId` | ID文字列 | 重量が適用される製品バリエーション |
 | `physical.weightMeasurements[].conditions.componentStates` | measurementComponentStates | 測定時に各部品が取り付けられていたか |
