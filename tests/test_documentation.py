@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from io import BytesIO
 from pathlib import Path
@@ -179,6 +180,62 @@ def test_distribution_metadata_examples_are_current() -> None:
             if array_name in block and "dataVersion" in block
         }
         assert documented_model_metadata == expected_model_metadata
+
+
+@pytest.mark.parametrize("language", ["ja", "en"])
+@pytest.mark.parametrize(
+    "page",
+    [
+        "research.md",
+        "reference/schemas/lenses/research-result.md",
+        "reference/schemas/adapters/research-result.md",
+    ],
+)
+def test_research_examples_match_cited_results(language: str, page: str) -> None:
+    """Check that each decision has one example matching its cited research result.
+
+    Args:
+        language: Documentation edition to check.
+        page: Markdown path relative to that edition.
+
+    Raises:
+        OSError: The page cannot be read.
+        UnicodeDecodeError: The page cannot be decoded as text.
+        ValueError: A tab lacks a unique citation or a complete JSON example.
+        RepositoryError: A cited result cannot be read as JSON.
+        KeyError: A required or documented field is missing.
+        TypeError: An example has an unexpected JSON type.
+    """
+    tabs = (ROOT / "docs" / language / page).read_text().split("\n=== ")[1:]
+    assert len(tabs) == 3
+    statuses = set()
+    for tab in tabs:
+        intro, block = tab.split("```json")
+        (path,) = re.findall(r"`(research/results/(?:lenses|adapters)/[\w-]+/[\w-]+\.json)`", intro)
+        result = _object(ROOT / path)
+        subject = result["subject"]
+        assert any(name in intro for name in [subject["name"], *subject.get("aliases", [])]), path
+
+        payload, _ = block.split("```", 1)
+        example = json.loads(payload)
+        status = example["decision"]["status"]
+        statuses.add(status)
+        if status == "needs-review":
+            assert "unresolved" in example, path
+        if page == "research.md":
+            assert {"$schema", "id", "subject", "reviewedOn", "sources"} <= example.keys(), path
+        for field, value in example.items():
+            # The guide omits aliases and selects individual sources from the full list.
+            if field == "subject":
+                assert {"manufacturerId", "brandId", "name"} <= value.keys(), path
+                assert value == {key: subject[key] for key in value}, path
+            elif field == "sources":
+                assert isinstance(value, list) and bool(value) == bool(result["sources"]), path
+                for source in value:
+                    assert source in result["sources"], path
+            else:
+                assert value == result[field], (path, field)
+    assert statuses == {"included", "excluded", "needs-review"}
 
 
 @pytest.mark.parametrize("language", ["ja", "en"])
