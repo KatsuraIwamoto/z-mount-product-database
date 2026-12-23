@@ -51,9 +51,9 @@ IDをオブジェクトのキーにするため、配列を検索せずに表示
 - `data/product-manufacturer-brand-registry.json`
 - `data/mount-system-registry.json`
 
-各配布用JSONには、そのデータセットで参照する項目だけを収録します。
-レンズFull版とLight版の`referenceData`は同一です。
-リポジトリ検証では、参照するすべてのIDが存在すること、未使用の項目がないこと、表示名が基準レジストリと一致することを確認します。
+データセットごとに、Full版の製品が参照する項目だけを収録します。
+レンズLight版では、Full版と同じ`referenceData`を使います。たとえば、Light版で省略した別名（`identity.alternateNames[].brandId`）だけが参照するブランドも残ります。
+リポジトリ検証では、Full版の参照に対して項目の過不足がないこと、表示名が基準レジストリと一致すること、レンズFull版とLight版の`referenceData`が同一であることを確認します。
 
 `contentHash`は`referenceData`も対象に含めます。
 表示名が変わった場合も、内容の変更として検出できます。

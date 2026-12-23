@@ -361,7 +361,8 @@ Brand usage also includes brand IDs recorded in canonical alternate names.
 Mount-system usage comes from canonical records.
 Their structure is validated by repository-only JSON Schemas under `schemas/internal/`.
 They are not separate distribution files.
-Each distributed JSON instead embeds only the referenced entries in a root `referenceData` object.
+Each distribution embeds a root `referenceData` object containing only the entries referenced by products in the Full version of that dataset.
+Lens Light includes the same [`referenceData`](reference/schemas/shared/reference-data.md) as Lens Full.
 For example, a consumer can resolve `product.identity.brandId` through `referenceData.brands[brandId].name`.
 Each `referenceData` entry is currently an object containing only `name`.
 This shape allows future display metadata to be added without replacing a string value with an object.

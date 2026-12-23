@@ -360,7 +360,8 @@ NIKKOR Z 24-70mm f/2.8 S IIでは、`lens`ブロックがこれに当たりま�
 ブランドについては、収録製品データの別名に記録されたブランドIDも参照として数えます。
 マウントシステムは、収録製品データからの参照を数えます。
 基準レジストリの構造は、`schemas/internal/`にあるリポジトリ限定のJSON Schemaで検証します。
-レジストリ自体は独立した配布ファイルにせず、各配布用JSONのルートに、そのファイルで参照する項目だけを`referenceData`として埋め込みます。
+レジストリ自体は独立したファイルとして配布しません。データセットごとにFull版の製品が参照する項目だけを選び、配布用JSONのルートに`referenceData`として埋め込みます。
+レンズLight版には、レンズFull版と同じ[`referenceData`](reference/schemas/shared/reference-data.md)を収録します。
 利用者は、たとえば`product.identity.brandId`を`referenceData.brands[brandId].name`で表示名へ変換できます。
 `referenceData`の各項目は、現在は`name`だけを持つオブジェクトです。
 将来、表示に必要な属性を追加しても、IDからオブジェクトを参照する構造は維持できます。

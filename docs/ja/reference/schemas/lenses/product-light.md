@@ -120,6 +120,10 @@ Light版は開放F値の`2.8`と測定条件をそのまま保持し、最小絞
 | `physical.filterInterfaces[].sheetDimensionsMm.width` | 正数 | 後部ゼラチンフィルターの幅mm |
 | `physical.filterInterfaces[].sheetDimensionsMm.height` | 正数 | 後部ゼラチンフィルターの高さmm |
 
+`physical.dimensionMeasurements`と`physical.weightMeasurements`の各測定値には、`conditions.variantId`が残る場合があります。
+Light版には`identity.variants`がないため、バリエーション名を調べるには、同じ`dataVersion`のFull版で製品の`id`を照合します。
+その製品の`identity.variants`から、`variantId`が測定条件と一致する要素の`name`を参照します。
+
 ## レンズ
 
 `lens`では、光学系の概要とWeb表示に使う存在情報を保持します。
