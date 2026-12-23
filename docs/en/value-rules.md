@@ -12,10 +12,15 @@ Field omission, `null`, an empty array, and `false` have different meanings.
 
 | Representation | Meaning | Example |
 | --- | --- | --- |
-| Field omitted | Structurally inapplicable to the product | A product whose `productType` is `lens` has no `teleconverter` block |
+| Field omitted | Structurally inapplicable to the product | A prime lens has no `lens.zoom` block |
+| Field omitted | The conditions for recording an optional field are unmet | Omit `officialName` if no [consistent official name](#official-names) can be confirmed |
+| Field omitted | Outside the scope of the distribution variant | [Lens Light](#lens-full-and-light) omits `controls` and `accessories` |
 | `null` | Applicable, but no value can be confirmed from accepted published evidence | `modelNumberOptions` is `null` because no model number can be confirmed from accepted published evidence |
 | `[]` | The collection was checked and contains no matching entries | `mechanisms` is an empty array because the adapter was confirmed to have none |
 | `false` | A negative fact has been confirmed | `conversionOptics.present` is `false` because the adapter has no conversion optics |
+
+Omission alone does not establish whether a feature is present.
+For example, in Lens Full, you [may omit `electronicServices`](reference/schemas/lenses/product-full.md#electronic-services-condition) when `mount.electronicContacts` is `null` and no product-side connection service can be confirmed.
 
 Only a mount adapter's `electronics.electronicContacts` field allows a finding of absence based on the [research criteria](research.md#adapter-electronic-contacts) when the sources do not mention contacts.
 

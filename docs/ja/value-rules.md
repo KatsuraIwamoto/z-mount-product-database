@@ -12,10 +12,15 @@
 
 | 表現 | 意味 | 例 |
 | --- | --- | --- |
-| 項目を省略 | その製品の構造には適用されない | `productType`が`lens`の製品には`teleconverter`ブロックを記録しない |
+| 項目を省略 | 製品の構造に適用されない | 単焦点レンズには`lens.zoom`を記録しない |
+| 項目を省略 | 任意項目の記録条件を満たさない | [一貫した公式名称](#official-names)を確認できない場合は`officialName`を省略する |
+| 項目を省略 | 配布版の収録対象に含まれない | [レンズLight版](#lens-full-and-light)には`controls`や`accessories`を収録しない |
 | `null` | 項目は適用されるが、採用できる公開情報では値を確認できない | 根拠となる公開情報で型番を確認できないため`modelNumberOptions`が`null` |
 | `[]` | 一覧を確認し、該当する要素がない | 機構を持たないことを確認したため`mechanisms`が空配列 |
 | `false` | 否定の事実を確認済み | 変換光学系を持たないため`conversionOptics.present`が`false` |
+
+項目の省略だけでは、機能の有無は判断できません。
+たとえば、レンズFull版では、`mount.electronicContacts`が`null`で、製品側の接続サービスも確認できない場合、[`electronicServices`を省略できます](reference/schemas/lenses/product-full.md#electronic-services-condition)。
 
 マウントアダプターの`electronics.electronicContacts`に限り、[調査ガイドの条件](research.md#adapter-electronic-contacts)を満たせば、電子接点の記載がなくても非搭載と判定します。
 
