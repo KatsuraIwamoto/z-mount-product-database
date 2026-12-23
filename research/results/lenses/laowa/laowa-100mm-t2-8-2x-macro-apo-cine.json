@@ -4,17 +4,54 @@
   "subject": {
     "manufacturerId": "venus-optics",
     "brandId": "laowa",
-    "name": "LAOWA 100mm T2.8 2X Macro APO Cine"
+    "name": "LAOWA 100mm T2.9 2x Macro APO Cine"
   },
-  "reviewedOn": "2026-09-02",
+  "reviewedOn": "2026-12-23",
   "decision": {
     "status": "excluded",
-    "reason": "The cine product is officially designated 100mm T2.9 and is offered in PL, Sony E, and Canon EF mounts, not Nikon Z. The separate 100mm F2.8 still-photo lens must not be conflated with this cine candidate."
+    "reason": "LAOWA's product page and the Japanese launch announcement list five mounts for this lens (ARRI PL, Canon EF, Canon RF, Sony E and L). Neither lists a Nikon Z version. The 100mm F2.8 2x Ultra Macro APO and the Sword 100mm T2.9 2x Macro Cine are separate products."
   },
   "sources": [
     {
+      "url": "https://laowacine.com.cn/cinema-lens-63",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://www.laowa.jp/news/2023/03/laowa-100mm-t29-2x-macro-apo-cine.html",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "announcement",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "availability",
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://www.laowa.jp/cat/3725bbe6c86c88beb6861f2b24d92ae57ff38fb1.html",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
       "url": "https://laowa.com.pl/produkt/100mm-t29-cine-macro-apo/",
-      "publisherRelationship": "unknown",
+      "publisherRelationship": "authorized-distributor",
       "sourceType": "product-page",
       "checked": [
         "identity",
@@ -23,7 +60,8 @@
       ],
       "decisionChecks": [
         "availability"
-      ]
+      ],
+      "note": "The mount row in the specifications includes Nikon Z. The product description, mount selector and dimensions list only ARRI PL, Sony E and Canon EF."
     },
     {
       "url": "https://www.fotopolis.pl/newsy-sprzetowe/obiektywy/36216-obiektywy-laowa-65-mm-i-100-mm-macro-apo-w-filmowych-wersjach-cine",
@@ -36,7 +74,8 @@
       "decisionChecks": [
         "availability",
         "release-status"
-      ]
+      ],
+      "note": "The article refers to the 100mm cine lens as T2.8."
     }
   ]
 }

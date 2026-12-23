@@ -6,7 +6,7 @@
     "brandId": "yeenon",
     "name": "YEENON LM-NZ Leica M VM to Nikon Z camera Close Focus adapter Black（macro）"
   },
-  "reviewedOn": "2026-09-16",
+  "reviewedOn": "2026-12-23",
   "decision": {
     "status": "included",
     "recordId": "yeenon-lm-nz-m"
@@ -19,7 +19,6 @@
       "checked": [
         "identity",
         "identity.modelNumberOptions",
-        "officialProductPages",
         "mountConfigurations",
         "electronics",
         "mechanisms"
@@ -28,7 +27,25 @@
         "availability",
         "release-status"
       ],
-      "note": "The adapter extends axially by 8 mm for macro photography."
+      "note": "The seller, GZYeenon, identifies itself as Guangzhou YEENON Photographic Equipment Co., Ltd. and states that YEENON designs and manufactures the adapters in its own factory. The adapter extends axially by 8 mm for macro photography."
+    },
+    {
+      "url": "https://www.ebay.de/itm/404236342718",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity"
+      ],
+      "note": "The seller information lists the business name as guang zhou yi neng she ying qi cai you xian gong si."
+    },
+    {
+      "url": "https://sw.gz.gov.cn/ztzl/spjck/myfzxxpt/dwmyjyzba/content/post_7293122.html",
+      "publisherRelationship": "independent-publication",
+      "sourceType": "other",
+      "checked": [
+        "identity"
+      ],
+      "note": "The Guangzhou Municipal Commerce Bureau lists 广州艺能摄影器材有限公司 in its April 2021 register of foreign trade operators."
     },
     {
       "url": "https://www.mkkcamera.com/yeenon-leica-m-to-nikon-z-adapter-macro-black-lm-nz-m-6mb/",
@@ -59,9 +76,11 @@
       "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "image",
       "checked": [
+        "identity",
         "electronics",
         "conversionOptics"
-      ]
+      ],
+      "note": "The image labels the LM-NZ (macro) adapter with both YEENON and 艺能."
     },
     {
       "url": "https://i.ebayimg.com/images/g/8GUAAOSwE5NkMOCs/s-l500.webp",

@@ -55,7 +55,7 @@ flowchart LR
 
 NIKKOR Z 24-70mm f/2.8 S IIを例に、調査結果データ、収録製品データ、配布データのつながりを示します。
 このページに掲載するJSONは、実際のファイルから説明に必要な項目や配列の要素だけを抜き出したもので、いずれも完全なファイルではありません。
-配布データの例は、`dist/`にあるデータバージョン `2026.12.22` のファイルから抜き出しています。
+配布データの例は、`dist/`にあるデータバージョン `2026.12.23` のファイルから抜き出しています。
 別のバージョンでは、収録件数や製品情報が異なる場合があります。
 
 === "調査結果データ"
@@ -129,7 +129,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、調査結果データ、収録製品デ�
 
     ```json
     {
-      "dataVersion": "2026.12.22",
+      "dataVersion": "2026.12.23",
       "datasetVariant": "full",
       "recordCount": 623,
       "referenceData": {
@@ -296,7 +296,7 @@ NIKKOR Z 24-70mm f/2.8 S IIでは、`lens`ブロックがこれに当たりま�
 
     ```json
     {
-      "dataVersion": "2026.12.22",
+      "dataVersion": "2026.12.23",
       "datasetVariant": "full",
       "recordCount": 447,
       "referenceData": {
