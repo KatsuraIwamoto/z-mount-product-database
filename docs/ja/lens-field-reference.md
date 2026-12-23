@@ -740,8 +740,8 @@ LAOWA 24mm F14 2x Macro Probeを例に、複数の特徴と、レンズFull版�
 #### 内蔵テレコンバーターの使用時仕様
 
 NIKKOR Z 400mm f/2.8 TC VR Sを例に、内蔵テレコンバーターの通常時と使用時の仕様をどこに記録するか説明します。
-通常時の焦点距離と開放F値は`lens`直下に置きます。
-テレコンバーター使用時の値は`builtInTeleconverter.engagedSpecifications`に記録します。
+通常時の焦点距離は`lens.focalLength`、開放F値は`lens.aperture.fNumber.maximumAperture`に記録します。
+テレコンバーター使用時の値は`lens.specialized.builtInTeleconverter.engagedSpecifications`内の`focalLength`と`aperture.fNumber.maximumAperture`に記録します。
 
 参照元：`data/records/lenses/nikkor/nikkor-z-400mm-f2p8-tc-vr-s.json`
 

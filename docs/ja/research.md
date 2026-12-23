@@ -295,6 +295,7 @@ Issueで気づいた点を報告するだけの場合は、事前の調査は不
 判断や収録値の根拠として使った情報源は、別の情報源と同じ要素を扱っている場合や、掲載内容が異なる場合も削除しません。
 
 レンズとマウントアダプターの情報源では、`publisherRelationship`に発行者とメーカー・ブランドとの関係、`sourceType`にページ種別、`checked`にそのページで確認した収録製品データの項目を記録します。
+各情報源には`checked`と`decisionChecks`の少なくとも一方を記録します。両方を記録する場合も、各配列に重複のない値が1件以上必要です。空配列は使わず、該当しない項目は省略します。
 `checked`は`lens.focus`、`mountConfigurations`、`electronics`、`physical.dimensionMeasurements`のように、製品用JSON Schemaのフィールドへ対応する中粒度のパスを使用します。
 JSON Schemaに親と子のパスが別々に定義されている場合は、実際に確認した格納先と同じパスを記録します。
 たとえば、`physical`は`physical.weightMeasurements`を、`mount`は`mount.electronicContacts`を確認した記録の代わりにはなりません。

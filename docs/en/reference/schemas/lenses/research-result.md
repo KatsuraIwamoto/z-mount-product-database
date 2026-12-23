@@ -147,7 +147,8 @@ The following values are available for `sourceType`:
 - `manual`, `news-report`, `product-page`, `retailer-listing`
 - `specification`, `support-page`, `technical-page`, `video`, `other`
 
-Every `source` requires at least one of `checked` or `decisionChecks`.
+Every `source` requires `checked`, `decisionChecks`, or both.
+Each array you include must contain at least one entry and no duplicates. Omit an inapplicable field instead of using `[]`.
 Entries under `checked` correspond to canonical-record field names without descending to individual numbers or array elements.
 When parent and child paths are listed separately, the parent path does not stand in for the child path.
 

@@ -295,6 +295,7 @@ Store a `sources[].url` without tracking parameters or fragments, and do not dup
 Keep every material source used for a decision or canonical value, even when another source checks the same element or publishes different information.
 
 For a lens or mount-adapter source, use `publisherRelationship` for the publisher's relationship to the manufacturer or brand, `sourceType` for the kind of page, and `checked` for the canonical-record fields checked on that page.
+Each source requires `checked`, `decisionChecks`, or both. Each array you include must contain at least one entry and no duplicates. Omit an inapplicable field instead of using `[]`.
 Use medium-grained product JSON Schema field paths such as `lens.focus`, `mountConfigurations`, `electronics`, or `physical.dimensionMeasurements` under `checked`.
 When the JSON Schema lists parent and child paths separately, record the path that matches the canonical destination actually checked.
 For example, `physical` does not stand in for `physical.weightMeasurements`, and `mount` does not stand in for `mount.electronicContacts`.

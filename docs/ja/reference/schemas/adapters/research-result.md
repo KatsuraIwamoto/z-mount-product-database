@@ -145,7 +145,8 @@
 - `manual`、`news-report`、`product-page`、`retailer-listing`
 - `specification`、`support-page`、`technical-page`、`video`、`other`
 
-各`source`には`checked`または`decisionChecks`の少なくとも一方が必要です。
+各`source`には`checked`と`decisionChecks`の少なくとも一方が必要です。両方を記録することもできます。
+記録する配列にはそれぞれ重複のない値を1件以上入れます。該当しない項目は`[]`にせず省略します。
 `checked`は、次のフィールドパスから選びます。
 親と子が個別に列挙されている場合、親パスは子パスの代わりになりません。
 

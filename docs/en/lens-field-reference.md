@@ -740,8 +740,8 @@ The LAOWA 24mm F14 2x Macro Probe illustrates how multiple features are recorded
 #### Specifications with the built-in teleconverter engaged
 
 The following example shows where the NIKKOR Z 400mm f/2.8 TC VR S records its specifications with the built-in teleconverter disengaged and engaged.
-The normal focal length and maximum aperture are placed directly under `lens`.
-Values with the teleconverter engaged are recorded under `builtInTeleconverter.engagedSpecifications`.
+With the teleconverter disengaged, record the focal length in `lens.focalLength` and the maximum aperture in `lens.aperture.fNumber.maximumAperture`.
+With it engaged, record the values in `focalLength` and `aperture.fNumber.maximumAperture` under `lens.specialized.builtInTeleconverter.engagedSpecifications`.
 
 Source: `data/records/lenses/nikkor/nikkor-z-400mm-f2p8-tc-vr-s.json`
 
