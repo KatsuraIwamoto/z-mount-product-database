@@ -84,9 +84,9 @@
 ### Needs attention / 対応が必要な調査結果
 
 > [!WARNING]
-> **Needs attention:** 29 `needs-review` results and 525 included results still have unresolved questions.
+> **Needs attention:** Results with unresolved questions include 29 marked `needs-review`, 525 marked `included`, and 1 marked `excluded`.
 >
-> **対応が必要:** `needs-review` が 29件、未解決事項が残る `included` が 525件あります。
+> **対応が必要:** 未解決事項が残る調査結果は、`needs-review` が 29件、`included` が 525件、`excluded` が 1件です。
 
 | Decision / 判断 | Product or candidate / 製品・候補 | Reviewed on / 最終確認日 | Unresolved / 未解決事項 | Sources / 情報源 |
 | --- | --- | --- | --- | --- |
@@ -1555,9 +1555,9 @@
 ### Needs attention / 対応が必要な調査結果
 
 > [!WARNING]
-> **Needs attention:** 28 `needs-review` results and 207 included results still have unresolved questions.
+> **Needs attention:** Results with unresolved questions include 28 marked `needs-review`, 207 marked `included`, and 0 marked `excluded`.
 >
-> **対応が必要:** `needs-review` が 28件、未解決事項が残る `included` が 207件あります。
+> **対応が必要:** 未解決事項が残る調査結果は、`needs-review` が 28件、`included` が 207件、`excluded` が 0件です。
 
 | Decision / 判断 | Product or candidate / 製品・候補 | Reviewed on / 最終確認日 | Unresolved / 未解決事項 | Sources / 情報源 |
 | --- | --- | --- | --- | --- |
