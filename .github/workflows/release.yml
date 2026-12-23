@@ -50,6 +50,7 @@ jobs:
           PY
 
       - name: Verify public repository, documentation, licenses, and schemas
+        shell: bash
         run: |
           curl -fsSL --retry 3 --output /dev/null \
             https://github.com/KatsuraIwamoto/z-mount-product-database
@@ -61,12 +62,11 @@ jobs:
             https://katsuraiwamoto.github.io/z-mount-product-database/license/
           curl -fsSL --retry 3 --output /dev/null \
             https://katsuraiwamoto.github.io/z-mount-product-database/ja/license/
-          curl -fsSL --retry 3 \
-            "https://raw.githubusercontent.com/KatsuraIwamoto/z-mount-product-database/${GITHUB_REF_NAME}/LICENSING.md" \
-            | cmp -s LICENSING.md -
-          curl -fsSL --retry 3 \
-            "https://raw.githubusercontent.com/KatsuraIwamoto/z-mount-product-database/${GITHUB_REF_NAME}/LICENSES/MIT.txt" \
-            | cmp -s LICENSES/MIT.txt -
+          for license in LICENSING.md LICENSES/MIT.txt LICENSES/CC-BY-4.0.txt; do
+            curl -fsSL --retry 3 \
+              "https://raw.githubusercontent.com/KatsuraIwamoto/z-mount-product-database/${GITHUB_REF_NAME}/${license}" \
+              | cmp "$license" -
+          done
           find schemas/lenses schemas/adapters schemas/shared \
             -type f -name '*.schema.json' -print0 | while IFS= read -r -d '' schema; do
             schema_url="$(python -c \
