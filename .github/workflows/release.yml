@@ -12,15 +12,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Create release
+  verify:
+    name: Verify release
     permissions:
-      contents: write # Required to create the GitHub Release.
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Check out tagged commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Python
@@ -71,10 +72,29 @@ jobs:
             curl -fsSL --retry 3 "$schema_url" | cmp -s "$schema" -
           done
 
+  release:
+    name: Create release
+    needs: verify
+    permissions:
+      contents: write # Required to create the GitHub Release.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out verified commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # --verify-tag checks existence, but the tag could have moved during verification.
+          tag_commit=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_REF}" --jq .sha)
+          if [[ "$tag_commit" != "$(git rev-parse HEAD)" ]]; then
+            echo "Release tag ${GITHUB_REF_NAME} no longer points to the verified commit." >&2
+            exit 1
+          fi
           gh release create "${GITHUB_REF_NAME}" \
             dist/z-mount-lenses.full.json \
             dist/z-mount-lenses.light.json \
@@ -82,5 +102,6 @@ jobs:
             PRODUCTS.md \
             LICENSES/CC-BY-4.0.txt \
             LICENSING.md \
+            --verify-tag \
             --generate-notes \
             --title "Z Mount Product Database ${GITHUB_REF_NAME}"
