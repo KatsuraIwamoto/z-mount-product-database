@@ -147,13 +147,13 @@ def test_review_catalog_includes_validation_errors(tmp_path: Path) -> None:
 
 
 def test_review_html_has_the_primary_controls() -> None:
-    """Check the packaged review page for controls, empty-value handling, and load order.
+    """Check that the packaged review page includes the standalone controls and styles.
 
     Raises:
         OSError: The bundled HTML file cannot be read.
         UnicodeDecodeError: The file is not valid UTF-8.
-        IndexError: The empty-value helper is missing.
-        ValueError: The catalog assignment or the loaded notification is missing.
+        AssertionError: A required control, setting, or style is missing, or the page
+            contains a retired control or an embedded browser frame.
     """
     html = files("z_mount_product_database").joinpath("review.html").read_text(encoding="utf-8")
     for expected in (
@@ -174,13 +174,13 @@ def test_review_html_has_the_primary_controls() -> None:
         'id="openVSCode"',
         'id="dataKindSelect"',
         'id="toggleEmpty"',
+        'id="catalogError"',
+        'id="retryCatalog"',
+        'id="noProducts"',
         'id="recordTable"',
         'id="jsonView"',
-        'type: "zproduct:navigate"',
         'localStorage.setItem("zproduct-review-theme"',
         'language: localStorage.getItem("zproduct-review-language") || "en"',
-        "kind: state.dataKind",
-        "dataset: state.product.dataset",
         'dataset: ["lenses", "adapters"].includes(savedDataset) ? savedDataset : "lenses"',
         'scope: "included"',
         "light-dark(",
@@ -191,12 +191,6 @@ def test_review_html_has_the_primary_controls() -> None:
     assert 'id="sourceFrame"' not in html
     assert 'class="divider"' not in html
     assert "<iframe" not in html
-
-    empty_value_function = html.split("const isEmptyValue", 1)[1].split("const flatten", 1)[0]
-    assert "value === false" not in empty_value_function
-    assert html.index('type: "zproduct:loaded"') > html.index(
-        "state.catalog = await response.json()"
-    )
 
 
 def test_browser_extension_uses_the_native_side_panel_without_extra_permissions() -> None:

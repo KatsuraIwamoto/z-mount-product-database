@@ -98,7 +98,8 @@ After making all fixes, repeat the five commands in the [basic change workflow](
 ## Command reference
 
 Run `uv run --locked tools/check.py` for a normal change.
-`check.py` ignores the `PYTEST_ADDOPTS` environment variable to run the full test suite, including repository validation.
+`check.py` ignores the `PYTEST_ADDOPTS` environment variable to run all Python tests, including repository validation.
+Run the [Z Product Compare interaction tests](#review-interaction-tests) separately from `check.py`.
 To rerun only a failed check during diagnosis, use the corresponding individual command.
 
 | Command | Purpose |
@@ -215,6 +216,9 @@ Then select a brand and product to see the inclusion decision, decision reason o
 
 Selecting a product or source opens an available evidence source in the current tab.
 A research result without sources shows `0 / 0` and does not navigate the current tab.
+If a source URL is invalid, the panel displays the recorded URL and leaves the current tab unchanged.
+You can still select another source or inspect the product data and validation results.
+If no products match the selected filters, the panel clears the previous product and disables copying and **Open in VS Code**.
 Use the arrow buttons in the product selector or the left and right arrow keys to move between products in the selected scope.
 Use the arrow buttons in the source selector to move between sources recorded for the same product.
 
@@ -251,9 +255,21 @@ uv run --locked zproduct-review --open
 ```
 
 In the standalone screen, copy an evidence-source URL and open it in another tab.
+If the product data fails to load, check that the local server is running and select **Retry**.
+The error message stays visible until the data loads successfully.
 You can change the server port with a command such as `uv run --locked zproduct-review --port 9000`.
 The extension connects to the default port `8765`.
 If you use another port, use the standalone screen instead of the extension.
+
+### Run interaction tests { #review-interaction-tests }
+
+CI tests how the page handles cases such as a delayed response after switching products or sources.
+The tests simulate browser and local server responses without opening actual tabs or VS Code.
+To run the same tests locally, use the following command with Node.js 22 or later. No additional packages are required.
+
+```bash
+node --test tests/review-ui.test.mjs
+```
 
 ## Rebuild generated files and environments
 
