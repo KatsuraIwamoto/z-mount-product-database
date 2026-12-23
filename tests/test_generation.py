@@ -6,6 +6,7 @@ import hashlib
 import os
 import stat
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 from typing import Any, cast
 
@@ -24,6 +25,7 @@ from z_mount_product_database.generation import (
     _content_hash,
     _greatest_reproduction_magnifications,
     _json_bytes,
+    _lifecycle_statistics,
     _write_transaction,
     build_artifacts,
 )
@@ -398,6 +400,34 @@ def test_transaction_rejects_external_destinations(tmp_path: Path) -> None:
         assert not list(external.glob("*.tmp"))
 
 
+def test_lifecycle_statistics_count_each_designation_once_per_product() -> None:
+    """Count one product per designation type even when two regions report it.
+
+    Raises:
+        AssertionError: The count includes the same product twice or omits a product or type.
+    """
+    records: list[dict[str, Any]] = [
+        {
+            "lifecycle": {
+                "announcementDate": None,
+                "officialDesignations": [
+                    {"type": "discontinued", "region": "JP"},
+                    {"type": "discontinued", "region": "US"},
+                    {"type": "sales-ended", "region": "JP"},
+                ],
+            }
+        },
+        {
+            "lifecycle": {
+                "announcementDate": None,
+                "officialDesignations": [{"type": "discontinued", "region": "JP"}],
+            }
+        },
+    ]
+    _, _, _, counts = _lifecycle_statistics(records)
+    assert counts == {"discontinued": 2, "sales-ended": 1}
+
+
 def test_products_markdown_is_a_linked_brand_inventory() -> None:
     """Check both inventories, research counts, and versioned links against the source files.
 
@@ -439,11 +469,6 @@ def test_products_markdown_is_a_linked_brand_inventory() -> None:
     product_type_counts = Counter(record["productType"] for record in records)
     published_announcement_dates = sum(
         record["lifecycle"]["announcementDate"] is not None for record in records
-    )
-    designation_counts = Counter(
-        designation["type"]
-        for record in records
-        for designation in record["lifecycle"]["officialDesignations"] or []
     )
     data_version = _object(ROOT / "config" / "versions.json")["dataVersion"]
     blob_url = f"https://github.com/KatsuraIwamoto/z-mount-product-database/blob/{data_version}"
@@ -519,11 +544,17 @@ def test_products_markdown_is_a_linked_brand_inventory() -> None:
     assert (
         f"| `announcementDate: null` | {len(records) - published_announcement_dates} |" in markdown
     )
-    for designation in ("legacy-product", "sales-ended", "production-ended", "discontinued"):
-        assert (
-            f"| `officialDesignations: {designation}` | {designation_counts[designation]} |"
-            in lens_section
-        )
+    for section, products in ((lens_section, records), (adapter_section, adapters)):
+        for designation in ("legacy-product", "sales-ended", "production-ended", "discontinued"):
+            # A product can carry the same designation in multiple regions.
+            count = sum(
+                any(
+                    item["type"] == designation
+                    for item in record["lifecycle"]["officialDesignations"] or []
+                )
+                for record in products
+            )
+            assert f"| `officialDesignations: {designation}` | {count} |" in section
     assert f"| Research results / 調査結果データ | {len(lens_research_results)} |" in lens_section
     assert (
         f"| Research results / 調査結果データ | {len(adapter_research_results)} |"
@@ -674,11 +705,20 @@ def test_full_datasets_reject_record_schema_markers() -> None:
 
 
 def test_light_preserves_tied_maximum_magnifications_in_full_order() -> None:
-    """Retain both measurements when a single value ties the highest value in a list."""
-    single: dict[str, Any] = {"value": 0.5}
-    multiple: dict[str, Any] = {"values": [0.4, 0.5]}
-    measurements = [single, {"value": 0.25}, multiple]
-    assert _greatest_reproduction_magnifications(measurements) == [single, multiple]
+    """Keep tied maxima in Full order without changing any input measurements.
+
+    Raises:
+        AssertionError: The selected measurements, their order, or the input values changed.
+    """
+    # A maximum in the middle exposes both sorting in place and picking the last ratio.
+    measurements: list[dict[str, Any]] = [
+        {"kind": "maximum", "value": 0.5, "conditions": {}},
+        {"kind": "fixed", "value": 0.25, "conditions": {}},
+        {"kind": "discrete", "values": [0.4, 0.5, 0.3], "conditions": {}},
+    ]
+    original = deepcopy(measurements)
+    assert _greatest_reproduction_magnifications(measurements) == [original[0], original[2]]
+    assert measurements == original
 
 
 def test_light_focus_arrays_follow_the_existing_website_contract() -> None:
