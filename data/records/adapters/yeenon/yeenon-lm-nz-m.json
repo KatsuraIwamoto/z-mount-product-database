@@ -15,20 +15,7 @@
     "announcementDate": null,
     "officialDesignations": null
   },
-  "officialProductPages": [
-    {
-      "url": "https://www.ebay.com/itm/404236342718",
-      "pageFamilies": [
-        "global"
-      ],
-      "region": null,
-      "language": "en",
-      "publisher": {
-        "type": "manufacturer-or-brand",
-        "name": "YEENON"
-      }
-    }
-  ],
+  "officialProductPages": [],
   "mountConfigurations": [
     {
       "lensSideMountSystemId": "leica-m",

@@ -3,13 +3,13 @@
   "datasetName": "Z Mount Adapter Database",
   "datasetVariant": "full",
   "schemaVersion": "1.0.0",
-  "dataVersion": "2026.12.22",
+  "dataVersion": "2026.12.23",
   "creator": "Katsura Iwamoto",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
   "recordCount": 447,
-  "contentHash": "sha256:0b9dc72ccf7dd943183e81c6c4da7945b2986d14802e20755f361151d5467d8a",
+  "contentHash": "sha256:794c30d63fd5ed4ed6fc595509d4b1157f10b0f6cc51d13cc62ab0bc2d410ce1",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -34087,20 +34087,7 @@
         "announcementDate": null,
         "officialDesignations": null
       },
-      "officialProductPages": [
-        {
-          "url": "https://www.ebay.com/itm/404236342718",
-          "pageFamilies": [
-            "global"
-          ],
-          "region": null,
-          "language": "en",
-          "publisher": {
-            "type": "manufacturer-or-brand",
-            "name": "YEENON"
-          }
-        }
-      ],
+      "officialProductPages": [],
       "mountConfigurations": [
         {
           "lensSideMountSystemId": "leica-m",
