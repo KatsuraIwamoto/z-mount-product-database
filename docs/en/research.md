@@ -23,14 +23,14 @@ In the JSON, `decision` records the inclusion decision, `sources` records the ev
 
 `decision.status` records one of three decisions: included, excluded, or needs review.
 
-| Decision | Information required for the decision | Canonical record |
+| Decision | Additional fields required for each decision | Canonical record |
 | --- | --- | --- |
-| Included (`included`) | Canonical record ID under `recordId` | Create |
-| Excluded (`excluded`) | Reason the candidate does not meet the inclusion criteria under `reason` | Do not create |
-| Needs review (`needs-review`) | Specific questions for the next review under `unresolved` | Do not create |
+| Included (`included`) | Canonical record ID in `decision.recordId` | Create |
+| Excluded (`excluded`) | Reason the candidate does not meet the inclusion criteria in `decision.reason` | Do not create |
+| Needs review (`needs-review`) | At least one specific question for the next review in the root `unresolved` array | Do not create |
 
 Included and excluded results require at least one supporting entry in `sources`.
-A needs-review result requires at least one specific question under `unresolved`.
+For `needs-review`, `decision` contains only `status`.
 When sources have been checked for a needs-review result, retain them under `sources`.
 `sources` may be an empty array only when no source can be recorded.
 
