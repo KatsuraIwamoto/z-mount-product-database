@@ -49,10 +49,13 @@ Only `included` results have a canonical record and `decision.recordId`.
 
 - Apply the [value rules](../../../../docs/en/value-rules.md) to all canonical fields,
   including the [official name rules](../../../../docs/en/value-rules.md#official-names)
-  for `officialName`. If only a specification is unknown, keep `included` and state
-  the question in `unresolved` when the schema can represent the unknown value.
-  Otherwise, [defer both records and request human review](../../../../docs/en/research.md#unknown-required-specs)
-  for that product. Continue with the others.
+  for `officialName`.
+- Decide inclusion first. If inclusion is uncertain, use `needs-review` even if a
+  required specification is unknown. For a product that meets the inclusion criteria,
+  keep `included` and record the question in `unresolved` when the schema allows the
+  unknown value. If the schema cannot represent an unknown required specification
+  for that eligible product, [defer both records and request human review](../../../../docs/en/research.md#unknown-required-specs).
+  Continue with the other products.
 - Retain each material source. Record the field groups actually checked in `checked`
   and inclusion checks without a corresponding field in `decisionChecks`. Cover
   confirmed negatives and empty collections. For `officialProductPages`, coverage

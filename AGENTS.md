@@ -18,8 +18,9 @@ the sections that apply to the request. Respect any scope the user has already s
   regenerate outputs, and run checks. This also applies to research on a single
   field, such as a lens's weight. If the user asks for findings only or rules out
   edits, report the evidence and proposed changes without modifying files.
-  If the schema cannot represent an unknown required specification, follow the
-  [deferral procedure](docs/en/research.md#unknown-required-specs) for that product.
+  Follow the [deferral procedure](docs/en/research.md#unknown-required-specs) only
+  when the product meets the inclusion criteria and the schema cannot represent
+  an unknown required specification.
 
 Schemas and executable validation define the data contracts and cross-file constraints.
 The linked project documentation defines editorial and engineering rules. Use either

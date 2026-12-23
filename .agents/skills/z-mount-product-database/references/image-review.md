@@ -60,9 +60,10 @@ comparisons and review rationale out of canonical notes and source notes. Use ne
 actionable `unresolved` questions in research results. Continue work on other products
 and fields while the question remains open.
 
-Reserve `needs-review` for unresolved inclusion decisions. For an unknown specification,
-follow the [rules for missing specifications](../../../../docs/en/research.md#unknown-required-specs).
-Defer both records for that product if the schema cannot represent the unknown value.
+Use `needs-review` when inclusion is uncertain, even if a required specification is
+also unknown. [Defer both records](../../../../docs/en/research.md#unknown-required-specs)
+only when the product meets the inclusion criteria and the schema cannot represent
+an unknown required specification.
 Do not invent a control type to fill an array, use `[]` for an unchecked collection, or
 delete supported facts merely because new photographs omit them. Human judgment alone
 cannot establish a fact without accepted evidence.
