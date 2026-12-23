@@ -37,9 +37,10 @@ states and use [human review](image-review.md#escalate-the-uncertain-finding-not
 when material ambiguity remains. Do not remove an existing question just because the
 current pass did not investigate it.
 
-Use `needs-review` when the inclusion decision remains unresolved. If inclusion is
-established and only a specification is unknown, retain `included` and record the
-field-level question in `unresolved` under the repository rules.
+Use `needs-review` when the inclusion decision remains unresolved. For an unknown
+specification on an eligible product, follow the [rules for missing specifications](../../../../docs/en/research.md#unknown-required-specs).
+If the schema cannot represent the unknown value, leave both records and `reviewedOn`
+unchanged and report the specific question for human review.
 
 ## Review date and completion
 

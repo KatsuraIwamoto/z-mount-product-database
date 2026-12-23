@@ -83,6 +83,7 @@ Distribution data and the product list are generated, so do not edit them direct
 Record the investigation of each candidate product in one research result.
 An `included` decision requires a corresponding canonical record.
 Do not create a canonical record for an `excluded` or `needs-review` decision.
+If a product qualifies for inclusion but the [schema cannot represent an unknown required specification](research.md#unknown-required-specs), defer registration or updates for that product.
 
 See [Research results](research.md) for how to record the decision, sources, `reviewedOn`, and `unresolved`, and see [Scope and principles](overview.md) for the inclusion rules.
 

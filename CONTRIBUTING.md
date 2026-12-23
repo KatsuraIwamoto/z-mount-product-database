@@ -50,6 +50,7 @@ If the latest `reviewedOn` across both datasets is later than `dataVersion` in `
 Record the research for each candidate product in one research result.
 Every product with an `included` decision requires a corresponding canonical record.
 Do not create a canonical record for an `excluded` or `needs-review` result.
+If a product qualifies for inclusion but the [schema cannot represent an unknown required specification](https://katsuraiwamoto.github.io/z-mount-product-database/research/#unknown-required-specs), defer registration or updates for that product.
 
 Record the official product name and values confirmed by the supporting sources.
 Do not guess values that the sources do not confirm or silently choose among conflicting values. Record the question under `unresolved` instead.

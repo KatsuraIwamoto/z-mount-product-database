@@ -309,11 +309,6 @@ Record values such as dimensions, weight, dates, and identifiers in the canonica
 Under `checked`, do not descend to individual numeric leaves; choose a unit such as `lens.stabilization`, `electronics`, `physical.weightMeasurements`, or `controls` that still identifies the destination in the canonical record.
 Do not compare sources, allege an error, justify a value choice, or narrate the research workflow under `sources`.
 
-When the checked sources do not establish a single value, do not choose one without evidence.
-Apply the normal [value states](value-rules.md#value-states) in the canonical record and state the evidence still needed as a neutral question under `unresolved`.
-When inclusion is established but an individual specification remains unknown, retain `included`, leave that field unestablished under the value rules, and record the necessary question under `unresolved`.
-Use `needs-review` when evidence needed for inclusion, such as product identity, release status, or the Nikon Z configuration, cannot be established.
-If human review does not provide accepted evidence, leave the fact unresolved.
 A deleted official product page alone does not establish that a product was discontinued.
 
 The distinction between `officialProductPages` in a canonical record and `sources` in a research result is explained under [URLs and sources](value-rules.md#urls).
@@ -322,6 +317,20 @@ The distinction between `officialProductPages` in a canonical record and `source
 
     Do not record AI conversations, prompts, model names, batch research tracking logs, duplicated retrieval logs, or guessed conclusions in research results.
     Retain only the conclusions, sources, and unresolved questions needed to review the decision again.
+
+## When inclusion or a specification is uncertain {#unknown-required-specs}
+
+Use `needs-review` when evidence needed for inclusion, such as product identity, release status, or the Nikon Z configuration, cannot be established.
+Once the product meets the inclusion criteria, an unknown specification alone does not justify changing the decision to `needs-review` or `excluded`.
+
+- **If the schema can represent the unknown value**, use `included` and follow the [value rules](value-rules.md#value-states), using `null` or omitting the field where permitted. State the evidence still needed as a neutral question in the research result's `unresolved` array.
+- **If a required specification is unknown and the schema cannot represent that state**, defer registration or updates for that product alone. Do not create just one of the two records or supply a placeholder. Leave existing research and canonical records unchanged, including `reviewedOn`, and continue with other products.
+
+For example, an [independently sold teleconverter](reference/schemas/lenses/product-type-teleconverter.md) allows `null` for unknown autofocus support (`teleconverter.supportsAutofocus`).
+Its magnification (`teleconverter.magnification`) must be positive and its aperture loss in stops (`teleconverter.apertureLossStops`) must be nonnegative. Defer registration or updates if either value cannot be established.
+
+For a deferred product, report the product name, field path, sources checked, missing evidence, and a specific question for human review.
+Keep the change on hold if that review yields no accepted evidence.
 
 ## File placement and JSON Schema
 
@@ -336,7 +345,7 @@ Place one research result file for each candidate product in the directory for i
 Use the brand ID from the manufacturer and brand registry for `<brand-directory>`.
 Place a candidate whose brand has not been identified under `unattributed/`.
 
-For an included result, make its `id` and `recordId` match the `id` of the corresponding canonical record.
+For an included result, make its `id` and `decision.recordId` match the `id` of the corresponding canonical record.
 The manufacturer ID, brand ID, and product name in the research result must also match the corresponding canonical record.
 The corresponding canonical record's `lifecycle.announcementDate` and `lifecycle.officialDesignations[].observedOn` cannot be later than the research result's `reviewedOn`.
 Excluded and needs-review results do not have corresponding canonical records.
