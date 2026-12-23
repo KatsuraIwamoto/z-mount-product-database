@@ -21,6 +21,8 @@ A candidate whose inclusion cannot yet be decided remains a `needs-review` resea
 If a tab, an image, or a footnote contains the information, tell us where you found it.
 You do not need to check other sites before filing an issue.
 
+If you include third-party text, images, logos, or similar material in an issue, identify the rights holder, source, terms of use, and any parts outside the permission granted.
+
 You may use AI to help format your report.
 Do not ask it to guess facts such as URLs, product names, or numbers. Submit only information you have verified.
 
@@ -79,7 +81,7 @@ The [development and validation guide](https://katsuraiwamoto.github.io/z-mount-
 2. Create a working branch.
 3. Install uv 0.14.0 or later and run `uv sync --locked`. Before editing, run `uv run --locked tools/check.py` and `uv run --locked tools/docs.py` to verify a clean baseline.
 4. Edit the required files, run the checks below, and commit only the intended source and generated changes.
-5. Push the branch and open a pull request. Describe the changes, provide the source URLs used as evidence, list unresolved questions, and state which checks you ran.
+5. Push the branch and open a pull request. Follow the [submission instructions](#submitting-a-pull-request) for your changes.
 
 ## Checking the inclusion scope
 
@@ -121,23 +123,24 @@ uv run --locked tools/docs.py
 
 Include only the generated files that changed in the same pull request as their source files.
 
-When changing documentation, update the corresponding Japanese and English editions in the same pull request.
+For documents with Japanese and English editions, update both in the same pull request and have a person verify that both convey the same meaning.
 See [Documentation maintenance](https://katsuraiwamoto.github.io/z-mount-product-database/development/#documentation-maintenance) for the primary edition of each document and how to validate both editions.
 
 ## Submitting a pull request
 
-Include the following information in the pull request:
+In every pull request, describe what changed and why, list unresolved questions (write `None` if there are none), and report the checks you ran and their results.
+Include the following details when applicable.
 
-1. What you changed and why
-2. The source URLs used as evidence
-3. Any unresolved questions
-4. The checks you ran
+| Change | Additional information |
+| --- | --- |
+| Product data | Each evidence URL and what that source establishes |
+| Third-party text, images, logos, or similar material | Rights holder, source, terms of use, and any parts outside the permission granted |
+| Translation updates | The primary-edition file or the source commit |
 
 ## License
 
 Contributions to research results, canonical records, and registries are provided under CC BY 4.0.
 Contributions to code, JSON Schemas, tests, tools, configuration, and documentation are provided under the MIT License.
 Submit only material that you have the right to provide under the applicable project license.
-If you include third-party text, images, logos, or similar material, identify the rights holder, source, terms of use, and any parts not covered by the permission.
 Images and other material attached to an issue as research evidence are not copied directly into public documentation.
 See [Licensing](https://katsuraiwamoto.github.io/z-mount-product-database/license/) and [LICENSING.md](LICENSING.md) for the exact scope.

@@ -54,7 +54,7 @@ body:
     id: official_sources
     attributes:
       label: Official sources / 公式情報
-      description: Add URLs for the manufacturer's official product pages, specification sheets, or manuals if available. You can submit the report without them. / メーカー公式ページ、仕様書、マニュアルのURLがあれば記載してください。なくても報告できます。
+      description: If known, add URLs for official product pages, specifications, or manuals from the manufacturer or brand. URLs are optional. No extra research is needed. / メーカーまたはブランドの公式製品ページ、仕様書、マニュアルなどのURLが分かれば記載してください。URLは任意です。報告のために調べる必要はありません。
       placeholder: https://
 
   - type: textarea

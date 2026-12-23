@@ -41,8 +41,10 @@ If you do not know which dataset applies, choose "Unsure".
 !!! info "You can report even if you are unsure"
 
     You can report a product that may be missing or a value that appears to differ from an official product page.
-    If you cannot find an official product page or another source, the product name and what you noticed are enough.
+    Source URLs are optional. You do not need to check other sites before filing an issue.
     When the inclusion decision remains uncertain, the project continues the research with a `needs-review` result.
+
+If you include third-party text, images, logos, or similar material in an issue, identify the rights holder, source, terms of use, and any parts outside the permission granted.
 
 You may use AI to edit the wording of your report.
 Do not ask it to invent facts such as URLs, product names, or numeric values; submit only information you could verify.
@@ -128,22 +130,23 @@ uv run --locked tools/docs.py
 
 Include only the generated files that changed in the same pull request as their source files.
 
-When changing documentation, update the corresponding Japanese and English files in the same pull request.
+For documents with Japanese and English editions, update both in the same pull request and have a person verify that both convey the same meaning.
 See [Documentation maintenance](development.md#documentation-maintenance) for the primary edition and validation method for each document pair.
 
 ## Open a pull request
 
-Describe:
+In every pull request, describe what changed and why, list unresolved questions (write `None` if there are none), and report the checks you ran and their results.
+Include the following details when applicable.
 
-1. What changed and why
-2. The source URLs used for verification
-3. Any unresolved questions
-4. The checks you ran
+| Change | Additional information |
+| --- | --- |
+| Product data | Each evidence URL and what that source establishes |
+| Third-party text, images, logos, or similar material | Rights holder, source, terms of use, and any parts outside the permission granted |
+| Translation updates | The primary-edition file or the source commit |
 
 Contributions to research results, canonical records, and registries are provided under CC BY 4.0.
 Contributions to code, JSON Schema, tests, tools, configuration, and documentation are provided under the MIT License.
 Submit only material that you have the right to provide under the applicable project license.
-If you include third-party text, images, logos, or similar material, identify the rights holder, source, terms of use, and any portions not covered by the permission in the pull request or issue.
 Images and other material attached to an issue as research evidence are not copied directly into public documentation.
 See [Licensing](license.md) for the exact scope.
 
