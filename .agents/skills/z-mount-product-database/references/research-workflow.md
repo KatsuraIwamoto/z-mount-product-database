@@ -65,8 +65,11 @@ Only `included` results have a canonical record and `decision.recordId`.
 
 ## Verify and report
 
-Run the [repository checks](../../../../AGENTS.md#after-editing) after edits. Compare
-the final diff with the state before the investigation. Call out values changed to
+Run the [repository checks](../../../../AGENTS.md#after-editing) after edits.
+After reviewing the generated diff and before running `check.py`, update any affected
+[distribution examples](../../../../docs/en/development.md#distribution-examples)
+in both languages by hand.
+Compare the final diff with the state before the investigation. Call out values changed to
 `null`, removed facts or official URLs, and added or removed research notes.
 Report the scope checked, established facts, remaining gaps, and check results.
 Mention any images or sections you could not inspect and, when a retailer check

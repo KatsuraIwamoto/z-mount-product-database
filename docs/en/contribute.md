@@ -96,10 +96,11 @@ Use the [field reference for lenses and related optical products](lens-field-ref
 
 ### Last-reviewed date and data version
 
-Set the research result's last-reviewed date, `reviewedOn`, to the date on which you actually checked the decision and its sources.
+Set the research result's last-reviewed date, `reviewedOn`, to the date on which you actually checked the decision and its sources, in `YYYY-MM-DD` format.
 Changing `checked` alone does not justify updating `reviewedOn`.
 When an established canonical value or its `checked` coverage changes, recheck the affected sources and record the date on which the current decision and sources were actually checked.
-If `reviewedOn` is later than the current `dataVersion`, temporarily set `dataVersion` in `config/versions.json` to the same date as the latest `reviewedOn` so the pull request can pass validation.
+Before [generating the distributions](development.md#workflow), compare the latest `reviewedOn` across both datasets with `dataVersion` in `config/versions.json`.
+If `reviewedOn` is later, temporarily set `dataVersion` to that date in `YYYY.MM.DD` format for pull request validation.
 The published `dataVersion` is the release date in Asia/Tokyo.
 
 ## Validate changes
@@ -107,19 +108,24 @@ The published `dataVersion` is the release date in Asia/Tokyo.
 Use uv 0.14.0 or later. It sets up Python 3.15 and the locked dependencies.
 See [Development and validation](development.md) for environment setup.
 
-Run JSON formatting, distribution generation, repository validation, and the documentation build in this order:
+Format the JSON, regenerate the distributions and product list, and review the diff.
 
 ```bash
 uv run --locked tools/format_json.py
 uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
+```
+
+Confirm that the generated files contain only the intended changes.
+Before running `check.py`, [compare the distribution examples](development.md#distribution-examples) with the generated files and update changed values by hand in Japanese first, then in English.
+Then validate the repository and build the documentation.
+
+```bash
 uv run --locked tools/check.py
 uv run --locked tools/docs.py
 ```
 
-After generation, confirm that the generated files contain only the intended changes.
-A research-only change may update `PRODUCTS.md`; a canonical lens record change may update Lens Full, Lens Light, and `PRODUCTS.md`; and a canonical mount adapter record change may update Mount adapter Full and `PRODUCTS.md`.
-Include only the generated files that actually differ in the same pull request as the research result, canonical record, or registry that caused the change.
+Include only the generated files that changed in the same pull request as their source files.
 
 When changing documentation, update the corresponding Japanese and English files in the same pull request.
 See [Documentation maintenance](development.md#documentation-maintenance) for the primary edition and validation method for each document pair.

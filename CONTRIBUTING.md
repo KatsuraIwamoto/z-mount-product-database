@@ -45,6 +45,7 @@ Choose the file to edit based on the type of change:
 
 Set `reviewedOn` only after rechecking the current decision and the affected sources.
 Changing `checked` alone does not count as a recheck.
+If the latest `reviewedOn` across both datasets is later than `dataVersion` in `config/versions.json`, [update the version before generation](https://katsuraiwamoto.github.io/z-mount-product-database/development/#workflow).
 
 Record the research for each candidate product in one research result.
 Every product with an `included` decision requires a corresponding canonical record.
@@ -100,19 +101,24 @@ The [research results guide](https://katsuraiwamoto.github.io/z-mount-product-da
 Use uv 0.14.0 or later. It sets up Python 3.15 and the locked dependencies.
 See [Development and validation](https://katsuraiwamoto.github.io/z-mount-product-database/development/) to prepare the environment.
 
-Run JSON formatting, distribution generation, repository checks, and the documentation build in this order:
+Format the JSON, regenerate the distributions and product list, and review the diff.
 
 ```bash
 uv run --locked tools/format_json.py
 uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
+```
+
+Confirm that the generated files contain only the intended changes.
+Before running `check.py`, [compare the distribution examples](https://katsuraiwamoto.github.io/z-mount-product-database/development/#distribution-examples) with the generated files and update changed values by hand in Japanese first, then in English.
+Then validate the repository and build the documentation.
+
+```bash
 uv run --locked tools/check.py
 uv run --locked tools/docs.py
 ```
 
-After generation, confirm that the intended changes appear in the generated files.
-A research-only change may update `PRODUCTS.md`; a canonical lens record change may update Lens Full, Lens Light, and `PRODUCTS.md`; and a canonical mount adapter record change may update Mount adapter Full and `PRODUCTS.md`.
-Include only changed generated files in the same pull request as the research result, canonical record, or registry that caused the changes.
+Include only the generated files that changed in the same pull request as their source files.
 
 When changing documentation, update the corresponding Japanese and English editions in the same pull request.
 See [Documentation maintenance](https://katsuraiwamoto.github.io/z-mount-product-database/development/#documentation-maintenance) for the primary edition of each document and how to validate both editions.

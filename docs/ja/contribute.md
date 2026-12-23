@@ -98,10 +98,11 @@ AIを使って報告文を整えても構いません。
 
 ### 最終確認日とデータバージョン
 
-調査結果データの最終確認日（`reviewedOn`）には、判断と情報源を実際に確認した日を記録します。
+調査結果データの最終確認日（`reviewedOn`）には、判断と情報源を実際に確認した日を`YYYY-MM-DD`形式で記録します。
 `checked`を変更しただけでは、`reviewedOn`を更新しません。
 収録製品データの確定値または`checked`の対象を変更する場合は、関係する情報源を再確認し、現在の判断と情報源を実際に確認した日を記録します。
-`reviewedOn`が現在の`dataVersion`より後になる場合は、Pull Requestでの検証のため、`config/versions.json`の`dataVersion`を最新の`reviewedOn`と同じ日付へ暫定的に更新します。
+[配布データを生成する前](development.md#workflow)に、両データセットで最も新しい`reviewedOn`と`config/versions.json`の`dataVersion`を比較します。
+`reviewedOn`の方が新しい場合は、Pull Requestの検証用に`dataVersion`をその日付（`YYYY.MM.DD`）に暫定的に更新します。
 公開版の`dataVersion`には、リリース日（Asia/Tokyo）を使用します。
 
 ## 変更を検証する
@@ -109,19 +110,24 @@ AIを使って報告文を整えても構いません。
 uv 0.14.0以降を使います。uvがPython 3.15と`uv.lock`に記録された依存パッケージを用意します。
 環境の準備は[開発と検証](development.md)を参照してください。
 
-次の順序で、JSONの整形、配布データの生成、リポジトリ検証、ドキュメントのビルドを実行します。
+JSONを整形し、配布データと製品一覧を再生成して差分を確認します。
 
 ```bash
 uv run --locked tools/format_json.py
 uv run --locked zproduct-generate
 git diff -- dist PRODUCTS.md
+```
+
+生成ファイルに意図した変更だけが含まれることを確認します。
+`check.py`を実行する前に、[配布データの掲載例](development.md#distribution-examples)を照合し、値が変わった箇所を日本語版、英語版の順に手作業で更新します。
+その後、リポジトリを検証し、ドキュメントをビルドします。
+
+```bash
 uv run --locked tools/check.py
 uv run --locked tools/docs.py
 ```
 
-生成後は、意図した変更が生成ファイルへ反映されていることを確認します。
-調査結果データだけの変更では`PRODUCTS.md`、レンズの収録製品データ変更ではレンズFull版、Light版、`PRODUCTS.md`、マウントアダプターの収録製品データ変更ではマウントアダプターFull版と`PRODUCTS.md`に差分が生じる場合があります。
-実際に差分がある生成ファイルだけを、その変更元となった調査結果データ、収録製品データ、またはレジストリと同じPull Requestへ含めます。
+生成ファイルは、実際に差分があるものだけを変更元のファイルと同じPull Requestに含めます。
 
 ドキュメントを変更する場合は、対応する日本語版と英語版を同じPull Requestで更新します。
 各文書の基準版と検証方法は、[ドキュメントの保守](development.md#documentation-maintenance)を参照してください。
