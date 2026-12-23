@@ -173,7 +173,7 @@ See the [shared definition of `modelNumberOptions`](../shared/shared-definitions
 | `identity.manufacturerId` | ID string | ID of the entity that manufactures the product, registered in the manufacturer and brand registry |
 | `identity.brandId` | ID string | ID of the brand displayed on the product and used to identify it commercially, registered in the manufacturer and brand registry |
 | `identity.productName` | string | Official product name, including its capitalization and punctuation |
-| `identity.modelNumberOptions` | string[] or `null` | Model numbers confirmed in official sources |
+| `identity.modelNumberOptions` | string[] or `null` | Model numbers assigned by the manufacturer or brand |
 | `identity.alternateNames` | alternateName[] or `null` | Officially confirmed alternate names, such as regional or former names |
 | `identity.alternateNames[].name` | string | Alternate name. Required in every entry |
 | `identity.alternateNames[].brandId` | ID string | Brand ID used with the alternate name when it differs from `identity.brandId` |

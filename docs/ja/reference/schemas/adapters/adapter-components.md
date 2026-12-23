@@ -173,7 +173,7 @@ ID、文字列、地域コード、言語タグなどの小さな定義は、[�
 | `identity.manufacturerId` | ID文字列 | メーカー・ブランドレジストリに登録された、製品を製造する主体のID |
 | `identity.brandId` | ID文字列 | メーカー・ブランドレジストリに登録された、製品に表示され販売上の識別に使われるブランドのID |
 | `identity.productName` | 文字列 | 大文字小文字や記号を含む公式製品名 |
-| `identity.modelNumberOptions` | 文字列[]または`null` | 公式資料で確認できた型番の一覧 |
+| `identity.modelNumberOptions` | 文字列[]または`null` | メーカーまたはブランドが定めた型番の一覧 |
 | `identity.alternateNames` | alternateName[]または`null` | 地域名、旧名など、公式に確認できる別名 |
 | `identity.alternateNames[].name` | 文字列 | 別名。各要素で必須 |
 | `identity.alternateNames[].brandId` | ID文字列 | `identity.brandId`と異なるブランドを使う別名のブランドID |

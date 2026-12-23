@@ -136,8 +136,10 @@ An empty `conditions` object means that there are no additional focal-length, fo
 | `language` | language tag | Language notation such as `ja`, `en`, or `en-US` |
 | `imageFormat` | `full-frame` / `aps-c` / `super-35` / `other` | Image-format category |
 | `coverage` | `{ "format": imageFormat }` or `null` | Largest image format covered by the product; `null` when accepted published evidence is unavailable |
-| `modelNumberOptions` | string[] or `null` | Identifiers confirmed as model numbers in official sources; values cannot be duplicated. Use `null` when no model number can be confirmed from accepted published evidence |
+| `modelNumberOptions` | string[] or `null` | Identifiers that accepted evidence confirms are the manufacturer's or brand's model numbers. Duplicates are not allowed. Use `null` when no model number can be confirmed from accepted published evidence |
 
+If you cannot verify the model number with the manufacturer, brand, or authorized distributors, you may use B&H under the [source rules](../../../research.md#record-sources).
+Verify that the model, generation, mount, and sales configuration match and that the identifier is the manufacturer's or brand's model number.
 Do not record JAN, EAN, or UPC codes, barcodes, SKUs, product numbers, catalog numbers, article numbers, or similar identifiers in `modelNumberOptions` unless the manufacturer or brand explicitly identifies them as model numbers.
 
 ## Focal lengths and conditions {#focal-length-and-conditions}
@@ -374,7 +376,7 @@ These shapes are mutually exclusive, and `values` must contain at least one valu
 | --- | --- | --- |
 | `host.kind` | `product` / `accessory` | Product itself or an external accessory |
 | `host.category` | `lens-hood` / `other` | Type of host when `kind` is `accessory` |
-| `host.modelNumberOptions` | string[] or `null` | Model numbers confirmed in official material for the host accessory |
+| `host.modelNumberOptions` | string[] or `null` | Model numbers assigned by the manufacturer or brand of the host accessory |
 
 When `kind` is `product`, record only `kind`.
 When it is `accessory`, `category` and `modelNumberOptions` are also required.

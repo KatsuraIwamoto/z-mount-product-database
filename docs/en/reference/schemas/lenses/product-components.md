@@ -79,7 +79,7 @@ See the [shared definition of `modelNumberOptions`](../shared/shared-definitions
 | `identity.manufacturerId` | ID string | ID of the entity that manufactures the product, registered in the manufacturer and brand registry |
 | `identity.brandId` | ID string | ID of the brand shown on the product and used to identify it commercially, registered in the manufacturer and brand registry |
 | `identity.productName` | string | Official product name, including its capitalization and symbols |
-| `identity.modelNumberOptions` | string[] or `null` | Model numbers confirmed in official materials |
+| `identity.modelNumberOptions` | string[] or `null` | Model numbers assigned by the manufacturer or brand |
 | `identity.alternateNames` | alternateName[] or `null` | Officially confirmed alternate names, such as regional or former names |
 | `identity.alternateNames[].name` | string | Alternate name. Required in every entry |
 | `identity.alternateNames[].brandId` | ID string | Brand ID used with the alternate name when it differs from `identity.brandId` |
@@ -141,7 +141,7 @@ Both `publisher.type` and `publisher.name` are required within `publisher`.
 | `mount.adapter.dedicatedToProduct` | boolean or `null` | Whether the adapter is dedicated to the product or an officially identified product series |
 | `mount.adapter.nativeMountSystemId` | mount-system ID or `null` | Lens-side mount system before the adapter is attached |
 | `mount.adapter.name` | string or `null` | Official name of the adapter |
-| `mount.adapter.modelNumberOptions` | string[] or `null` | Model numbers for the adapter confirmed in official materials |
+| `mount.adapter.modelNumberOptions` | string[] or `null` | Model numbers assigned by the manufacturer or brand of the adapter |
 
 ### Electronic-contact conditions
 
@@ -278,7 +278,7 @@ When it is an object, it contains all six fields directly under it, and every fi
 | `accessories.lensCases` | caseAccessory[] or `null` | Soft or hard cases |
 | `accessories.lensStraps` | relationship[] or `null` | Lens straps |
 | `accessories.protectiveWraps` | relationship[] or `null` | Protective wraps |
-| `accessories.*[].modelNumberOptions` | string[] or `null` | Model numbers for the accessory confirmed in official materials. Required in every entry |
+| `accessories.*[].modelNumberOptions` | string[] or `null` | Model numbers assigned by the manufacturer or brand of the accessory. Required in every entry |
 | `accessories.*[].quantity` | integer of 1 or greater | Quantity. Required in every entry |
 | `relationship` for `accessories.lensHoods[]` and similar arrays | `supplied` / `optional` / `integrated` / `null` | Relationship between the product and its hood, cap, strap, or wrap |
 | `accessories.lensCases[].relationship` | `supplied` / `optional` / `null` | Relationship between the product and the case |
