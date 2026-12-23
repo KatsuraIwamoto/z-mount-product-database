@@ -64,6 +64,7 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
     ページを表示するたびに、ブラウザからGitHub Releasesへ直接アクセスする構成は避けてください。
 
 次の例は、ダウンロードまたは配置したレンズFull版を読み込み、データバージョン、収録製品数、最初の製品の主な識別情報を表示します。
+収録製品が1件以上あることを前提とします。
 
 === "JavaScript"
 
@@ -78,7 +79,8 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
     }
 
     const dataset = await response.json();
-    const firstProduct = dataset.products[0];
+    const records = dataset.products ?? dataset.adapters;
+    const firstProduct = records[0];
     const manufacturerId = firstProduct.identity.manufacturerId;
     const brandId = firstProduct.identity.brandId;
     const output = {
@@ -86,7 +88,6 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
       recordCount: dataset.recordCount,
       firstProduct: {
         id: firstProduct.id,
-        productType: firstProduct.productType,
         identity: {
           manufacturerId,
           manufacturerName: dataset.referenceData.manufacturers[manufacturerId].name,
@@ -97,6 +98,9 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
       },
     };
 
+    if ("productType" in firstProduct) {
+      output.firstProduct.productType = firstProduct.productType;
+    }
     console.log(JSON.stringify(output, null, 2));
     ```
 
@@ -112,7 +116,8 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
     with path.open(encoding="utf-8") as file:
         dataset = json.load(file)
 
-    first_product = dataset["products"][0]
+    records = dataset["products"] if "products" in dataset else dataset["adapters"]
+    first_product = records[0]
     manufacturer_id = first_product["identity"]["manufacturerId"]
     brand_id = first_product["identity"]["brandId"]
     output = {
@@ -120,7 +125,6 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
         "recordCount": dataset["recordCount"],
         "firstProduct": {
             "id": first_product["id"],
-            "productType": first_product["productType"],
             "identity": {
                 "manufacturerId": manufacturer_id,
                 "manufacturerName": dataset["referenceData"]["manufacturers"][manufacturer_id]["name"],
@@ -131,6 +135,8 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
         },
     }
 
+    if "productType" in first_product:
+        output["firstProduct"]["productType"] = first_product["productType"]
     print(json.dumps(output, ensure_ascii=False, indent=2))
     ```
 
@@ -144,14 +150,14 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
   "recordCount": 623,
   "firstProduct": {
     "id": "7artisans-24mm-f1-4",
-    "productType": "lens",
     "identity": {
       "manufacturerId": "7artisans",
       "manufacturerName": "7Artisans",
       "brandId": "7artisans",
       "brandName": "7Artisans",
       "productName": "7Artisans 24mm F1.4"
-    }
+    },
+    "productType": "lens"
   }
 }
 ```
@@ -160,16 +166,16 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
 `firstProduct` は、最初の収録製品である `products[0]` から、例で使う項目をまとめた出力です。
 メーカーとブランドのIDは製品から取得し、表示名は同じ配布用JSONの`referenceData`から参照しています。
 
-### ルート直下の製品配列の違い
+### マウントアダプターの配布データを読み込む
 
-| 配布データ | 収録製品が入るルート直下の配列 |
-| --- | --- |
-| レンズFull版 | `products` |
-| レンズLight版 | `products` |
-| マウントアダプターFull版 | `adapters` |
+マウントアダプターFull版を読むには、上の例でJavaScriptの`fetch()`またはPythonの`Path()`に指定したファイル名を`z-mount-adapters.full.json`に変更します。
+どちらの例も、配布データに応じて読み込む配列を選びます。マウントアダプターには`productType`がないため、出力からもこの項目を省きます。
 
-マウントアダプターFull版を読む場合は、読み込むファイルを `z-mount-adapters.full.json` に変更し、`products` の代わりに `adapters` を読みます。
-ルート直下の製品配列の名前は異なりますが、次に示すメタデータ項目は3つの配布データに共通します。
+| 配布データ | ファイル名 | ルート直下の製品配列 | `productType` |
+| --- | --- | --- | --- |
+| レンズFull版 | `z-mount-lenses.full.json` | `products` | あり |
+| レンズLight版 | `z-mount-lenses.light.json` | `products` | あり |
+| マウントアダプターFull版 | `z-mount-adapters.full.json` | `adapters` | なし |
 
 ### 条件に合うレンズを検索する
 
@@ -314,7 +320,8 @@ print(json.dumps(matches, ensure_ascii=False, indent=2))
 ## スキーマ変更では互換性を確認する {#schema-versioning}
 
 3つの配布データは同じ `schemaVersion` を共有しますが、レンズデータセットとマウントアダプターのデータセットでは異なるJSON Schemaを使います。
-検証には、配布データの `$schema` に記載されたURLを使ってください。
+配布データと同じGitタグから、配布形式に対応するJSON Schemaを選びます。
+配布データの`$schema`と、選んだスキーマの`$id`が一致することを確認してください。
 
 公開済みのバージョン付きJSON Schemaは、URLと内容を変更しません。
 スキーマの構造や制約を変更するときは `schemaVersion` を更新し、旧版も引き続き公開します。
@@ -337,7 +344,7 @@ print(json.dumps(matches, ensure_ascii=False, indent=2))
 ## JSON Schemaで検証してから更新する {#validate-data}
 
 継続運用では、新しく取得したファイルをそのまま現在使用中のファイルへ上書きせず、別の場所で検証してから切り替えます。
-次の例はレンズFull版を対象に、配布データの`$schema`が示すJSON Schemaによる検証、`recordCount`と`contentHash`の照合がすべて成功した場合だけ、現在使用中のファイルを置き換えます。
+次の例では、レンズFull版のJSON Schemaによる検証と、`recordCount`、`contentHash`の照合がすべて成功した場合だけ、現在使用中のファイルを置き換えます。
 取得、JSONの解析、検証、照合のいずれかに失敗した場合は、以前のファイルを残します。
 
 最初に、検証するGitHub Releaseを一つ選びます。
@@ -364,7 +371,8 @@ python -m pip install "jsonschema>=4.23,<5" "referencing>=0.28.4,<1" "rfc3986-va
 ```
 
 対応する版のJSON Schema一式を`schemas/`に保存してから、次のコードを実行します。
-未知の`$schema`は自動取得せず、更新を停止します。
+検証には`schemas/lenses/dataset-full.schema.json`を使います。配布データの`$schema`がこのファイルの`$id`と異なる場合は、更新を停止します。
+ほかのスキーマは`$ref`の参照先としてのみ使い、外部から自動取得しません。
 重複したオブジェクトキーと`NaN`、`Infinity`、`-Infinity`もJSONの解析時に拒否します。
 Draft 2020-12の`format`をURI検査に使うため、`rfc3986-validator`をインストールし、検証時に`FormatChecker`を明示します。
 
@@ -399,7 +407,8 @@ data_url = (
 )
 current_path = Path("current/z-mount-lenses.full.json")
 
-schemas = {}
+lens_full_path = Path("schemas/lenses/dataset-full.schema.json")
+lens_full_schema = None
 resources = []
 for path in Path("schemas").rglob("*.schema.json"):
     schema = json.loads(
@@ -411,8 +420,12 @@ for path in Path("schemas").rglob("*.schema.json"):
         raise ValueError(f"unsupported schema dialect: {path}")
     Draft202012Validator.check_schema(schema)
     if isinstance(schema.get("$id"), str):
-        schemas[schema["$id"]] = schema
         resources.append((schema["$id"], Resource.from_contents(schema)))
+        if path == lens_full_path:
+            lens_full_schema = schema
+
+if lens_full_schema is None:
+    raise ValueError(f"missing schema or $id: {lens_full_path}")
 
 with urlopen(data_url, timeout=30) as response:
     raw = response.read()
@@ -432,12 +445,11 @@ if (candidate.get("datasetName"), candidate.get("datasetVariant")) != (
 ):
     raise ValueError("unexpected distribution")
 
-schema_url = candidate.get("$schema")
-if not isinstance(schema_url, str) or schema_url not in schemas:
-    raise ValueError(f"unsupported schema: {schema_url}")
+if candidate.get("$schema") != lens_full_schema["$id"]:
+    raise ValueError("expected the Lens Full schema")
 
 Draft202012Validator(
-    schemas[schema_url],
+    lens_full_schema,
     registry=Registry().with_resources(resources),
     format_checker=FormatChecker(),
 ).validate(candidate)
