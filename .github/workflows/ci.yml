@@ -41,5 +41,8 @@ jobs:
       - name: Test Z Product Compare interactions
         run: node --test tests/review-ui.test.mjs
 
+      - name: Test JavaScript distribution examples
+        run: node --test tests/distribution-examples.test.mjs
+
       - name: Build documentation
         run: uv run --locked tools/docs.py
