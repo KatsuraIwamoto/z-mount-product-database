@@ -310,7 +310,7 @@ Record values such as dimensions, weight, dates, and identifiers in the canonica
 Under `checked`, do not descend to individual numeric leaves; choose a unit such as `lens.stabilization`, `electronics`, `physical.weightMeasurements`, or `controls` that still identifies the destination in the canonical record.
 Do not compare sources, allege an error, justify a value choice, or narrate the research workflow under `sources`.
 
-A deleted official product page alone does not establish that a product was discontinued.
+A deleted official product page alone does not establish that sales have ended.
 
 The distinction between `officialProductPages` in a canonical record and `sources` in a research result is explained under [URLs and sources](value-rules.md#urls).
 

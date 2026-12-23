@@ -98,7 +98,7 @@ Identity, publication information, mount, physical characteristics, controls, an
 | `identity` | Manufacturer ID, brand ID, official product name, official model numbers, official alternate names, and variants of the same product |
 | `lifecycle` | Official product release announcement date and official status designations from the manufacturer or brand, such as legacy, sales ended, production ended, or discontinued |
 | `officialProductPages` | Official main pages for the product, together with their region, language, and publisher |
-| `mount` | Mount system, attachment method, electronic contacts, and a Z-mount adapter supplied with or officially designated for the product |
+| `mount` | Mount system, attachment method, electronic contacts, and a Z-mount adapter supplied with or dedicated to the product |
 | `electronicServices` | Whether a firmware update has been published and connections used for updates, configuration, or control |
 | `physical` | Dimensions, weight, official environmental-protection claims, filter attachment interfaces, tripod support, and external changes during zoom or focus |
 | `controls` | Controls such as focus rings, buttons, and switches |
@@ -188,7 +188,7 @@ Here, `mount-owner` means that the product manufacturer also provides the Nikon 
 #### Adapters recorded under `mount.adapter`
 
 `mount.adapter` records a Z-mount adapter supplied with the product.
-It also covers a Z-mount adapter officially designated by the manufacturer for that lens or product series.
+It also covers a Z-mount adapter dedicated to that lens or to a product series officially identified by the manufacturer.
 This is mounting information in a canonical record for a lens or related optical product, not a canonical mount adapter record.
 Adapters intended for a broad range of lenses, such as FTZ, are not recorded under `mount.adapter`.
 

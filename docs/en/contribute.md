@@ -90,7 +90,7 @@ See [Research results](research.md) for how to record the decision, sources, `re
 ### Record product information
 
 Preserve the official product name and the values confirmed by supporting sources.
-Do not guess unpublished values or arbitrarily choose one of several conflicting values.
+Do not guess values that the supporting sources do not confirm or arbitrarily choose one of several conflicting values.
 
 Follow [Value-state rules](value-rules.md) to distinguish field omission, `null`, empty arrays, and `false`.
 Use the [field reference for lenses and related optical products](lens-field-reference.md) or [mount adapter field reference](adapter-field-reference.md) for field meanings, and the [JSON Schema reference](reference/schemas/index.md) for exact types, required fields, and permitted values.

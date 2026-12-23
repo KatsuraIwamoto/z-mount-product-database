@@ -355,7 +355,7 @@ Research results use the same IDs in `subject.manufacturerId` and `subject.brand
 Lenses and related optical products use mount-system IDs in `mount.systemId` and, for a supplied or dedicated adapter, `mount.adapter.nativeMountSystemId`. Mount adapters use mount-system IDs in `mountConfigurations`.
 
 The two source registries support research, authoring, validation, and distribution generation.
-Before the first release, a source registry contains only entries referenced by canonical records or research results.
+Until an ID first appears in an official GitHub Release asset, keep it in the source registry only while canonical records or research results reference it.
 Manufacturer and brand usage includes references from research results with any decision: included, excluded, or needs review.
 Brand usage also includes brand IDs recorded in canonical alternate names.
 Mount-system usage comes from canonical records.
@@ -369,8 +369,8 @@ This shape allows future display metadata to be added without replacing a string
 
 Manufacturer, brand, and mount-system IDs become fixed on their first appearance in an official GitHub Release asset, even if a display name later changes.
 Published IDs are not renamed or reused.
-If a published ID later becomes unreferenced, this stability rule takes precedence.
-When that first occurs, add a mechanism that retains and validates the published ID explicitly.
+Current validation flags every unreferenced ID in a source registry as an error, regardless of publication status.
+When a published ID first loses its last reference, extend validation to retain and validate that ID.
 
 ## File layout
 
