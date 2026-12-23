@@ -192,7 +192,7 @@ def test_distribution_metadata_examples_are_current() -> None:
     ],
 )
 def test_research_examples_match_cited_results(language: str, page: str) -> None:
-    """Check that each decision example matches its cited result and lists each source at most once.
+    """Check decision tabs against their headings, datasets, cited results, and unique source URLs.
 
     Args:
         language: Documentation edition to check.
@@ -203,16 +203,20 @@ def test_research_examples_match_cited_results(language: str, page: str) -> None
         UnicodeDecodeError: The page cannot be decoded as text.
         ValueError: A tab lacks a unique citation or a complete JSON example.
         RepositoryError: A cited result cannot be read as JSON.
-        KeyError: A required or documented field is missing.
+        KeyError: A field is missing or a decision has no matching label.
         TypeError: An example has an unexpected JSON type.
         AssertionError: A cited result is not an object or an example violates the checks.
     """
     tabs = (ROOT / "docs" / language / page).read_text().split("\n=== ")[1:]
     assert len(tabs) == 3
+    japanese_labels = {"included": "収録", "excluded": "除外", "needs-review": "要確認"}
     statuses = set()
     for tab in tabs:
         intro, block = tab.split("```json")
         (path,) = re.findall(r"`(research/results/(?:lenses|adapters)/[\w-]+/[\w-]+\.json)`", intro)
+        # Only the general research guide draws its examples from both datasets.
+        if page != "research.md":
+            assert path.startswith(f"research/results/{Path(page).parent.name}/"), path
         result = _object(ROOT / path)
         subject = result["subject"]
         assert isinstance(subject, dict), path
@@ -221,6 +225,14 @@ def test_research_examples_match_cited_results(language: str, page: str) -> None
         payload, _ = block.split("```", 1)
         example = json.loads(payload)
         status = example["decision"]["status"]
+        assert isinstance(status, str), path
+        if language == "ja":
+            title = f"{japanese_labels[status]}（{status}）"
+        else:
+            title = status.replace("-", " ").capitalize()
+            if page == "research.md":
+                title += f" (`{status}`)"
+        assert intro.partition("\n")[0].strip() == f'"{title}"', path
         statuses.add(status)
         if status == "needs-review":
             assert "unresolved" in example, path
