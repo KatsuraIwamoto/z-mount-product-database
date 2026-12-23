@@ -17,9 +17,8 @@ def generate_main() -> None:
 
     Raises:
         SystemExit: Exit 1 after printing a repository error, validation diagnostics,
-            or a generation error. Failed replacements trigger rollback.
-        OSError: Directory comparison, rollback, or cleanup failed. Output files
-            or temporary files may remain after a failed rollback or cleanup.
+            or a generation error, including any rollback and cleanup failures.
+        OSError: Directory comparison or path resolution failed before staging.
         ValueError: A schema URI cannot be parsed or a value cannot be encoded.
         TypeError: Validation encountered an unsupported field structure.
         AttributeError: A null property schema interrupts validation before the
