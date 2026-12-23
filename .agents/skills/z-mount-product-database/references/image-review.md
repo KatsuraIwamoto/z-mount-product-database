@@ -60,10 +60,10 @@ comparisons and review rationale out of canonical notes and source notes. Use ne
 actionable `unresolved` questions in research results. Continue work on other products
 and fields while the question remains open.
 
-Use `needs-review` for an unresolved inclusion decision, not as a generic flag for every
-unknown specification. If inclusion is established, retain `included` and represent the
-unknown field using the schema's value states, with an `unresolved` question. Do not
-invent a control type to fill an array, use `[]` for an unchecked collection, or delete
-supported facts merely because new photographs omit them. If the schema cannot express
-a partially known finding, leave the affected value unestablished and report the limit.
-Human judgment alone cannot establish a fact without accepted evidence.
+Use `needs-review` when inclusion is uncertain, even if a required specification is
+also unknown. [Defer both records](../../../../docs/en/research.md#unknown-required-specs)
+only when the product meets the inclusion criteria and the schema cannot represent
+an unknown required specification.
+Do not invent a control type to fill an array, use `[]` for an unchecked collection, or
+delete supported facts merely because new photographs omit them. Human judgment alone
+cannot establish a fact without accepted evidence.

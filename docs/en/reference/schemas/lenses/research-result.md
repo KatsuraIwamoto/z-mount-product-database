@@ -49,9 +49,9 @@ The examples below use a different candidate product for each state and show onl
 
 === "Needs review"
 
-    Product: SIRUI Saturn V2 Full-Frame Anamorphic Lens Series
+    Product: NIKKOR Z CINEMA 50mm T1.9 VV
 
-    Source: `research/results/lenses/sirui/sirui-saturn-v2-full-frame-anamorphic-lens-series.json`
+    Source: `research/results/lenses/nikkor/nikkor-z-cinema-50mm-t1-9-vv.json`
 
     Excerpt: `decision`, `unresolved`
 
@@ -61,13 +61,12 @@ The examples below use a different candidate product for each state and show onl
         "status": "needs-review"
       },
       "unresolved": [
-        "Has SIRUI published a product release announcement or confirmed sale or availability for the Saturn V2 series?",
-        "Has SIRUI announced or offered a Nikon Z configuration for the Saturn V2 series?"
+        "Has Nikon issued an official product release announcement or confirmed sale of the NIKKOR Z CINEMA 50mm T1.9 VV?"
       ]
     }
     ```
 
-    In this example, a product release announcement or confirmed sale remains unverified, as does the existence of a Nikon Z-mount product.
+    In this example, neither an official release announcement from Nikon nor a sale has been verified.
 
 ## Requirements for each decision state
 
@@ -148,7 +147,8 @@ The following values are available for `sourceType`:
 - `manual`, `news-report`, `product-page`, `retailer-listing`
 - `specification`, `support-page`, `technical-page`, `video`, `other`
 
-Every `source` requires at least one of `checked` or `decisionChecks`.
+Every `source` requires `checked`, `decisionChecks`, or both.
+Each array you include must contain at least one entry and no duplicates. Omit an inapplicable field instead of using `[]`.
 Entries under `checked` correspond to canonical-record field names without descending to individual numbers or array elements.
 When parent and child paths are listed separately, the parent path does not stand in for the child path.
 

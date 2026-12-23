@@ -136,8 +136,10 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、共通定義が実際の値をどのよ�
 | `language` | 言語タグ | `ja`、`en`、`en-US`などの言語表記 |
 | `imageFormat` | `full-frame` / `aps-c` / `super-35` / `other` | 撮像フォーマットの分類 |
 | `coverage` | `{ "format": imageFormat }`または`null` | 製品がカバーする最大撮像フォーマット。採用できる公開情報で確認できない場合は`null` |
-| `modelNumberOptions` | 文字列[]または`null` | 公式資料で型番として確認できた識別子の一覧。重複は不可。採用できる公開情報で型番を確認できない場合は`null` |
+| `modelNumberOptions` | 文字列[]または`null` | 採用可能な情報源で、メーカーまたはブランドの型番と確認できた識別子の一覧。重複は不可。採用できる公開情報で型番を確認できない場合は`null` |
 
+メーカー、ブランド、正規代理店の資料で型番を確認できない場合は、[情報源の規則](../../../research.md#record-sources)に従ってB&Hの情報で補完できます。
+機種、世代、マウント、販売構成が一致し、メーカーまたはブランドの型番と確認できる場合に限ります。
 JAN、EAN、UPC、バーコード、SKU、商品番号、カタログ番号、記事番号などは、メーカーまたはブランドが型番として明示していない限り、`modelNumberOptions`に記録しません。
 
 ## 焦点距離と条件 {#focal-length-and-conditions}
@@ -374,7 +376,7 @@ JAN、EAN、UPC、バーコード、SKU、商品番号、カタログ番号、�
 | --- | --- | --- |
 | `host.kind` | `product` / `accessory` | 製品本体か外付けアクセサリーか |
 | `host.category` | `lens-hood` / `other` | `accessory`の場合の種類 |
-| `host.modelNumberOptions` | 文字列[]または`null` | 取付先アクセサリーについて公式資料で確認できた型番の一覧 |
+| `host.modelNumberOptions` | 文字列[]または`null` | 取付先アクセサリーのメーカーまたはブランドが定めた型番の一覧 |
 
 `kind`が`product`の場合は`kind`だけを記録します。
 `accessory`の場合は、`category`と`modelNumberOptions`も必要です。

@@ -120,6 +120,10 @@ A filter interface contains only the size field selected by `type`. When `sheetD
 | `physical.filterInterfaces[].sheetDimensionsMm.width` | positive number | Rear gelatin filter width in millimeters |
 | `physical.filterInterfaces[].sheetDimensionsMm.height` | positive number | Rear gelatin filter height in millimeters |
 
+Measurements in `physical.dimensionMeasurements` and `physical.weightMeasurements` may retain `conditions.variantId`.
+Light omits `identity.variants`. To find the variant name, look up the product by `id` in Full with the same `dataVersion`.
+In that product's `identity.variants`, read `name` from the entry whose `variantId` matches the measurement condition.
+
 ## Lens
 
 The `lens` block retains an overview of the optical system and the presence information used by the web display.

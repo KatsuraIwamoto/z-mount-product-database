@@ -173,7 +173,7 @@ See the [shared definition of `modelNumberOptions`](../shared/shared-definitions
 | `identity.manufacturerId` | ID string | ID of the entity that manufactures the product, registered in the manufacturer and brand registry |
 | `identity.brandId` | ID string | ID of the brand displayed on the product and used to identify it commercially, registered in the manufacturer and brand registry |
 | `identity.productName` | string | Official product name, including its capitalization and punctuation |
-| `identity.modelNumberOptions` | string[] or `null` | Model numbers confirmed in official sources |
+| `identity.modelNumberOptions` | string[] or `null` | Model numbers assigned by the manufacturer or brand |
 | `identity.alternateNames` | alternateName[] or `null` | Officially confirmed alternate names, such as regional or former names |
 | `identity.alternateNames[].name` | string | Alternate name. Required in every entry |
 | `identity.alternateNames[].brandId` | ID string | Brand ID used with the alternate name when it differs from `identity.brandId` |
@@ -331,7 +331,7 @@ Record lens retention under the applicable `mountConfigurations[].lensRetention`
 | `physical.dimensionMeasurements[].note` | string | Source-explicit measurement condition or definition that structured fields cannot represent |
 | `physical.weightMeasurements` | weightMeasurement[] or `null` | Official weight. At least one entry when known |
 | `physical.weightMeasurements[].grams` | positive number | Weight in grams. Required in every entry |
-| `physical.weightMeasurements[].approximate` | boolean | Whether the source qualifies the value as approximate; omission means that it does not |
+| `physical.weightMeasurements[].approximate` | boolean | Set to `true` when the source explicitly gives an approximate weight or when [converting ounces or pounds to grams](../../../value-rules.md#numbers-and-conditions) and rounding to whole grams |
 | `physical.weightMeasurements[].conditions` | weightMeasurementConditions | Weight conditions; required in every entry |
 | `physical.weightMeasurements[].conditions.variantId` | ID string | Product variant to which the weight applies |
 | `physical.weightMeasurements[].conditions.componentStates` | measurementComponentStates | Whether each stated component was attached during measurement |

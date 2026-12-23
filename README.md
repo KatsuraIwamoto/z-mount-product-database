@@ -97,7 +97,7 @@ Reports are welcome in Japanese or English.
 You do not need to edit JSON.
 
 Provide the product name and describe what caught your attention.
-Include the manufacturer's official page if you know its URL.
+If you know the URL of an official page from the manufacturer or brand, include it. You do not need to look it up.
 You can report an uncertain concern, such as a product that may be missing or a value that appears to differ from an official page.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to edit the data directly.

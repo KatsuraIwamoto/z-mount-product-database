@@ -326,7 +326,9 @@ AFとMFは、それぞれ次の3状態を使います。
 | `lens.specialized.builtInTeleconverter.engagedSpecifications.stabilizationRatings` | rating[]または`null` | 使用時の手ぶれ補正段数 |
 
 `engagedSpecifications`の6フィールドはすべて必須です。
-各値が公表されていない場合は`null`を使い、一覧を確認して該当する要素がない場合を表せる配列では`[]`も使用できます。
+確認できない値は`null`にします。
+`anglesOfView`、`minimumFocusDistances`、`reproductionMagnifications`を配列で記録する場合は、それぞれ1件以上の要素が必要です。
+4つの配列のうち、一覧を確認して該当する要素がない場合に`[]`を使えるのは`stabilizationRatings`だけです。
 
 ## 関連ページ
 

@@ -51,9 +51,9 @@ If more display metadata becomes necessary later, the entry objects can be exten
 - `data/product-manufacturer-brand-registry.json`
 - `data/mount-system-registry.json`
 
-Each distribution contains only entries referenced by that dataset.
-Lens Full and Lens Light have identical `referenceData`.
-Repository validation checks that every referenced ID resolves, no unused entry is included, and every display name matches the source registry.
+Each dataset includes only the entries referenced by products in its Full version.
+Lens Light uses the same `referenceData` as Lens Full. For example, a brand referenced only by an alternate name (`identity.alternateNames[].brandId`) remains in `referenceData` even though Light omits alternate names.
+Repository validation checks that the entries exactly match the IDs referenced in Full, that display names match the source registries, and that Lens Full and Lens Light have identical `referenceData`.
 
 `contentHash` includes `referenceData`, so a display-name update changes the content hash.
 

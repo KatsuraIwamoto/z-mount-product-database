@@ -173,7 +173,7 @@ ID、文字列、地域コード、言語タグなどの小さな定義は、[�
 | `identity.manufacturerId` | ID文字列 | メーカー・ブランドレジストリに登録された、製品を製造する主体のID |
 | `identity.brandId` | ID文字列 | メーカー・ブランドレジストリに登録された、製品に表示され販売上の識別に使われるブランドのID |
 | `identity.productName` | 文字列 | 大文字小文字や記号を含む公式製品名 |
-| `identity.modelNumberOptions` | 文字列[]または`null` | 公式資料で確認できた型番の一覧 |
+| `identity.modelNumberOptions` | 文字列[]または`null` | メーカーまたはブランドが定めた型番の一覧 |
 | `identity.alternateNames` | alternateName[]または`null` | 地域名、旧名など、公式に確認できる別名 |
 | `identity.alternateNames[].name` | 文字列 | 別名。各要素で必須 |
 | `identity.alternateNames[].brandId` | ID文字列 | `identity.brandId`と異なるブランドを使う別名のブランドID |
@@ -331,7 +331,7 @@ ID、文字列、地域コード、言語タグなどの小さな定義は、[�
 | `physical.dimensionMeasurements[].note` | 文字列 | 構造化フィールドで表せない、情報源が明示した測定条件や定義 |
 | `physical.weightMeasurements` | weightMeasurement[]または`null` | 公式重量。判明している場合は1件以上 |
 | `physical.weightMeasurements[].grams` | 正数 | 重量g。各要素で必須 |
-| `physical.weightMeasurements[].approximate` | 真偽値 | 公表値が概算表記か。省略時は、情報源に概算表記がない |
+| `physical.weightMeasurements[].approximate` | 真偽値 | 情報源が概算と明示した場合、または[oz・lbからgへの換算](../../../value-rules.md#numbers-and-conditions)で整数に丸めた場合は`true` |
 | `physical.weightMeasurements[].conditions` | weightMeasurementConditions | 重量の測定条件。各要素で必須 |
 | `physical.weightMeasurements[].conditions.variantId` | ID文字列 | 重量が適用される製品バリエーション |
 | `physical.weightMeasurements[].conditions.componentStates` | measurementComponentStates | 測定時に各部品が取り付けられていたか |

@@ -338,7 +338,7 @@ Do not add an adapter Light distribution without separate approval.
 Build each Lens Light product record by retaining only the fields defined by the current schema from the corresponding Full record.
 Preserve product order, `id`, `productType`, common block names, and the product-type block name; retained values and types must match.
 Apply the [Lens Full and Lens Light rules](value-rules.md#lens-full-and-light) when retaining arrays and values.
-Do not change which fields and array entries Light retains unless a separately approved website migration requires it.
+Keep the rules for selecting fields and array entries in Light unchanged unless migration of the existing website is separately approved.
 
 Generate `referenceData` according to the [shared registry rules](data-model.md#shared-registries), using identical contents in Lens Full and Lens Light.
 Do not publish the two source registries as standalone release assets.

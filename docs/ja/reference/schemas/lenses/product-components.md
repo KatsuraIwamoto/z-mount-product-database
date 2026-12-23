@@ -79,7 +79,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、収録製品データでの配置を示�
 | `identity.manufacturerId` | ID文字列 | メーカー・ブランドレジストリに登録された、製品を製造する主体のID |
 | `identity.brandId` | ID文字列 | メーカー・ブランドレジストリに登録された、製品に表示され販売上の識別に使われるブランドのID |
 | `identity.productName` | 文字列 | 大文字小文字や記号を含む公式製品名 |
-| `identity.modelNumberOptions` | 文字列[]または`null` | 公式資料で確認できた型番の一覧 |
+| `identity.modelNumberOptions` | 文字列[]または`null` | メーカーまたはブランドが定めた型番の一覧 |
 | `identity.alternateNames` | alternateName[]または`null` | 地域名、旧名など、公式に確認できる別名 |
 | `identity.alternateNames[].name` | 文字列 | 別名。各要素で必須 |
 | `identity.alternateNames[].brandId` | ID文字列 | `identity.brandId`と異なるブランドを使う別名のブランドID |
@@ -141,7 +141,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、収録製品データでの配置を示�
 | `mount.adapter.dedicatedToProduct` | 真偽値または`null` | 対象製品または公式に示された製品シリーズ専用か |
 | `mount.adapter.nativeMountSystemId` | マウントシステムIDまたは`null` | アダプター装着前のレンズ側マウントシステム |
 | `mount.adapter.name` | 文字列または`null` | アダプターの公式名称 |
-| `mount.adapter.modelNumberOptions` | 文字列[]または`null` | アダプターについて公式資料で確認できた型番の一覧 |
+| `mount.adapter.modelNumberOptions` | 文字列[]または`null` | アダプターのメーカーまたはブランドが定めた型番の一覧 |
 
 ### 電子接点の条件
 
@@ -176,7 +176,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、収録製品データでの配置を示�
 | `physical.dimensionMeasurements[].conditions.attachedComponents` | 列挙値[] | 測定時に装着していた部品 |
 | `physical.weightMeasurements` | measurement[]または`null` | 公式重量。判明している場合は1件以上 |
 | `physical.weightMeasurements[].grams` | 正数 | 重量g |
-| `physical.weightMeasurements[].approximate` | 真偽値 | 情報源が重量を概算と明示した場合だけ記録する |
+| `physical.weightMeasurements[].approximate` | 真偽値 | 情報源が概算と明示した場合、または[oz・lbからgへの換算](../../../value-rules.md#numbers-and-conditions)で整数に丸めた場合は`true` |
 | `physical.weightMeasurements[].conditions.attachedComponents` | 列挙値[] | 重量に含まれる部品。装着部品を確認し、該当する部品がない場合は`[]` |
 | `physical.weightMeasurements[].conditions.variantId` | ID文字列 | 重量が特定のバリエーションにだけ適用される場合のID |
 
@@ -278,7 +278,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、収録製品データでの配置を示�
 | `accessories.lensCases` | caseAccessory[]または`null` | ソフトケースまたはハードケース |
 | `accessories.lensStraps` | relationship[]または`null` | レンズストラップ |
 | `accessories.protectiveWraps` | relationship[]または`null` | 保護用ラップ |
-| `accessories.*[].modelNumberOptions` | 文字列[]または`null` | アクセサリーについて公式資料で確認できた型番の一覧。各要素で必須 |
+| `accessories.*[].modelNumberOptions` | 文字列[]または`null` | アクセサリーのメーカーまたはブランドが定めた型番の一覧。各要素で必須 |
 | `accessories.*[].quantity` | 1以上の整数 | 個数。各要素で必須 |
 | `accessories.lensHoods[]`などの`relationship` | `supplied` / `optional` / `integrated` / `null` | フード、キャップ、ストラップ、ラップと製品の関係 |
 | `accessories.lensCases[].relationship` | `supplied` / `optional` / `null` | ケースと製品の関係 |

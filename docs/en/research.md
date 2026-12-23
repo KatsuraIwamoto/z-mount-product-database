@@ -23,14 +23,14 @@ In the JSON, `decision` records the inclusion decision, `sources` records the ev
 
 `decision.status` records one of three decisions: included, excluded, or needs review.
 
-| Decision | Information required for the decision | Canonical record |
+| Decision | Additional fields required for each decision | Canonical record |
 | --- | --- | --- |
-| Included (`included`) | Canonical record ID under `recordId` | Create |
-| Excluded (`excluded`) | Reason the candidate does not meet the inclusion criteria under `reason` | Do not create |
-| Needs review (`needs-review`) | Specific questions for the next review under `unresolved` | Do not create |
+| Included (`included`) | Canonical record ID in `decision.recordId` | Create |
+| Excluded (`excluded`) | Reason the candidate does not meet the inclusion criteria in `decision.reason` | Do not create |
+| Needs review (`needs-review`) | At least one specific question for the next review in the root `unresolved` array | Do not create |
 
 Included and excluded results require at least one supporting entry in `sources`.
-A needs-review result requires at least one specific question under `unresolved`.
+For `needs-review`, `decision` contains only `status`.
 When sources have been checked for a needs-review result, retain them under `sources`.
 `sources` may be an empty array only when no source can be recorded.
 
@@ -190,7 +190,7 @@ Write strings under `reason`, `notes`, `unresolved`, and `sources[].note` in Eng
 | `reviewedOn` | Date on which the decision and sources were last checked |
 | `decision` | Included, excluded, or needs-review decision |
 | `sources` | URLs used for the decision or product information, the publisher relationship, page type, and elements checked on each page |
-| `notes` | Brief factual context explicitly stated by a source and needed to interpret the evidence |
+| `notes` | Brief context stated by a source or the method used to convert a mass to grams |
 | `unresolved` | Specific questions about the evidence needed for a decision or value |
 
 `reviewedOn` records the date on which the decision and sources were actually checked, in `YYYY-MM-DD` format.
@@ -198,7 +198,8 @@ Changing `checked` alone does not justify updating `reviewedOn`.
 When an established canonical value or its `checked` coverage changes, recheck the affected sources and record the date on which the current decision and sources were actually checked.
 It must not be later than the date encoded by `dataVersion` in `config/versions.json`.
 
-Use `notes` only for facts explicitly stated by a source, such as a measurement basis or the scope of an officially named variant.
+Use the research result's `notes` for facts explicitly stated by a source, such as a measurement basis or the scope of an officially named variant.
+Only when [converting mass from ounces or pounds to grams](value-rules.md#numbers-and-conditions), also record the conversion factor and rounding method alongside the published value and unit.
 Do not use `notes` for value-selection rationale, source comparison, human judgment, or follow-up questions.
 Keep follow-up questions under `unresolved`.
 
@@ -294,6 +295,7 @@ Store a `sources[].url` without tracking parameters or fragments, and do not dup
 Keep every material source used for a decision or canonical value, even when another source checks the same element or publishes different information.
 
 For a lens or mount-adapter source, use `publisherRelationship` for the publisher's relationship to the manufacturer or brand, `sourceType` for the kind of page, and `checked` for the canonical-record fields checked on that page.
+Each source requires `checked`, `decisionChecks`, or both. Each array you include must contain at least one entry and no duplicates. Omit an inapplicable field instead of using `[]`.
 Use medium-grained product JSON Schema field paths such as `lens.focus`, `mountConfigurations`, `electronics`, or `physical.dimensionMeasurements` under `checked`.
 When the JSON Schema lists parent and child paths separately, record the path that matches the canonical destination actually checked.
 For example, `physical` does not stand in for `physical.weightMeasurements`, and `mount` does not stand in for `mount.electronicContacts`.
@@ -308,12 +310,7 @@ Record values such as dimensions, weight, dates, and identifiers in the canonica
 Under `checked`, do not descend to individual numeric leaves; choose a unit such as `lens.stabilization`, `electronics`, `physical.weightMeasurements`, or `controls` that still identifies the destination in the canonical record.
 Do not compare sources, allege an error, justify a value choice, or narrate the research workflow under `sources`.
 
-When the checked sources do not establish a single value, do not choose one without evidence.
-Apply the normal [value states](value-rules.md#value-states) in the canonical record and state the evidence still needed as a neutral question under `unresolved`.
-When inclusion is established but an individual specification remains unknown, retain `included`, leave that field unestablished under the value rules, and record the necessary question under `unresolved`.
-Use `needs-review` when evidence needed for inclusion, such as product identity, release status, or the Nikon Z configuration, cannot be established.
-If human review does not provide accepted evidence, leave the fact unresolved.
-A deleted official product page alone does not establish that a product was discontinued.
+A deleted official product page alone does not establish that sales have ended.
 
 The distinction between `officialProductPages` in a canonical record and `sources` in a research result is explained under [URLs and sources](value-rules.md#urls).
 
@@ -321,6 +318,20 @@ The distinction between `officialProductPages` in a canonical record and `source
 
     Do not record AI conversations, prompts, model names, batch research tracking logs, duplicated retrieval logs, or guessed conclusions in research results.
     Retain only the conclusions, sources, and unresolved questions needed to review the decision again.
+
+## When inclusion or a specification is uncertain {#unknown-required-specs}
+
+Use `needs-review` when evidence needed for inclusion, such as product identity, release status, or the Nikon Z configuration, cannot be established.
+Once the product meets the inclusion criteria, an unknown specification alone does not justify changing the decision to `needs-review` or `excluded`.
+
+- **If the schema can represent the unknown value**, use `included` and follow the [value rules](value-rules.md#value-states), using `null` or omitting the field where permitted. State the evidence still needed as a neutral question in the research result's `unresolved` array.
+- **If a required specification is unknown and the schema cannot represent that state**, defer registration or updates for that product alone. Do not create just one of the two records or supply a placeholder. Leave existing research and canonical records unchanged, including `reviewedOn`, and continue with other products.
+
+For example, an [independently sold teleconverter](reference/schemas/lenses/product-type-teleconverter.md) allows `null` for unknown autofocus support (`teleconverter.supportsAutofocus`).
+Its magnification (`teleconverter.magnification`) must be positive and its aperture loss in stops (`teleconverter.apertureLossStops`) must be nonnegative. Defer registration or updates if either value cannot be established.
+
+For a deferred product, report the product name, field path, sources checked, missing evidence, and a specific question for human review.
+Keep the change on hold if that review yields no accepted evidence.
 
 ## File placement and JSON Schema
 
@@ -335,7 +346,7 @@ Place one research result file for each candidate product in the directory for i
 Use the brand ID from the manufacturer and brand registry for `<brand-directory>`.
 Place a candidate whose brand has not been identified under `unattributed/`.
 
-For an included result, make its `id` and `recordId` match the `id` of the corresponding canonical record.
+For an included result, make its `id` and `decision.recordId` match the `id` of the corresponding canonical record.
 The manufacturer ID, brand ID, and product name in the research result must also match the corresponding canonical record.
 The corresponding canonical record's `lifecycle.announcementDate` and `lifecycle.officialDesignations[].observedOn` cannot be later than the research result's `reviewedOn`.
 Excluded and needs-review results do not have corresponding canonical records.

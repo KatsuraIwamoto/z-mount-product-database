@@ -289,7 +289,7 @@ def _markdown_link_text(value: str) -> str:
 
 type InventoryEntry = tuple[str, str, str, str, str, list[JsonObject]]
 type AttentionEntry = tuple[int, str, str, str, list[str], str, list[JsonObject]]
-type ResearchSummary = tuple[Counter[str], list[AttentionEntry], int, int, int]
+type ResearchSummary = tuple[Counter[str], list[AttentionEntry], int, int]
 
 
 def _brand_inventory(
@@ -418,8 +418,8 @@ def _research_summary(
 
     Returns:
         Decision counts, rows with unresolved questions, the total number of questions,
-        the number of included products with questions, and the number of needs-review
-        results without sources. An empty directory yields empty collections and zero totals.
+        and the number of needs-review results without sources. An empty directory
+        yields empty collections and zero totals.
 
     Raises:
         RepositoryError: A research result cannot be read as JSON.
@@ -428,7 +428,6 @@ def _research_summary(
     status_counts: Counter[str] = Counter()
     attention: list[AttentionEntry] = []
     unresolved_question_count = 0
-    included_with_unresolved = 0
     needs_review_without_sources = 0
     for path in sorted((root / "research" / "results" / dataset).glob("*/*.json")):
         result = cast("JsonObject", load_json(path))
@@ -442,8 +441,6 @@ def _research_summary(
         if not unresolved:
             continue
         unresolved_question_count += len(unresolved)
-        if status == "included":
-            included_with_unresolved += 1
         subject = cast("JsonObject", result["subject"])
         attention.append(
             (
@@ -458,13 +455,7 @@ def _research_summary(
         )
     # List needs-review results first, then sort by name and use the URL to break ties.
     attention.sort(key=lambda entry: (entry[0], entry[2].casefold(), entry[3]))
-    return (
-        status_counts,
-        attention,
-        unresolved_question_count,
-        included_with_unresolved,
-        needs_review_without_sources,
-    )
+    return status_counts, attention, unresolved_question_count, needs_review_without_sources
 
 
 def _research_markdown_lines(
@@ -487,13 +478,9 @@ def _research_markdown_lines(
     Raises:
         KeyError: A source in an unresolved row lacks a URL.
     """
-    (
-        status_counts,
-        attention,
-        unresolved_question_count,
-        included_with_unresolved,
-        needs_review_without_sources,
-    ) = summary
+    status_counts, attention, unresolved_question_count, needs_review_without_sources = summary
+    # Excluded candidates can also have open questions. Count each displayed row once.
+    attention_counts = Counter(status for _, status, *_ in attention)
     lines = [
         f"#### Research results / 調査結果データ (`research/results/{dataset}/`)",
         "",
@@ -503,7 +490,7 @@ def _research_markdown_lines(
         f"| `included` | {status_counts['included']} |",
         f"| `excluded` | {status_counts['excluded']} |",
         f"| `needs-review` | {status_counts['needs-review']} |",
-        f"| Results with `unresolved` / 未解決事項あり | {len(attention)} |",
+        f"| Results with unresolved questions / 未解決事項あり | {len(attention)} |",
         f"| Unresolved questions / 未解決事項 | {unresolved_question_count} |",
         f"| `needs-review` with no sources / 情報源なし | {needs_review_without_sources} |",
         "",
@@ -518,11 +505,15 @@ def _research_markdown_lines(
             "### Needs attention / 対応が必要な調査結果",
             "",
             "> [!WARNING]",
-            f"> **Needs attention:** {status_counts['needs-review']} `needs-review` results and "
-            f"{included_with_unresolved} included results still have unresolved questions.",
+            "> **Needs attention:** Results with unresolved questions include "
+            f"{attention_counts['needs-review']} marked `needs-review`, "
+            f"{attention_counts['included']} marked `included`, and "
+            f"{attention_counts['excluded']} marked `excluded`.",
             ">",
-            f"> **対応が必要:** `needs-review` が {status_counts['needs-review']}件、"
-            f"未解決事項が残る `included` が {included_with_unresolved}件あります。",
+            "> **対応が必要:** 未解決事項が残る調査結果は、"
+            f"`needs-review` が {attention_counts['needs-review']}件、"
+            f"`included` が {attention_counts['included']}件、"
+            f"`excluded` が {attention_counts['excluded']}件です。",
             "",
             "| Decision / 判断 | Product or candidate / 製品・候補 | "
             "Reviewed on / 最終確認日 | Unresolved / 未解決事項 | Sources / 情報源 |",

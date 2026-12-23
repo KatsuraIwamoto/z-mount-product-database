@@ -49,9 +49,9 @@
 
 === "要確認（needs-review）"
 
-    製品：SIRUI Saturn V2 Full-Frame Anamorphic Lens Series
+    製品：NIKKOR Z CINEMA 50mm T1.9 VV
 
-    参照元：`research/results/lenses/sirui/sirui-saturn-v2-full-frame-anamorphic-lens-series.json`
+    参照元：`research/results/lenses/nikkor/nikkor-z-cinema-50mm-t1-9-vv.json`
 
     参照箇所：`decision`、`unresolved`
 
@@ -61,13 +61,12 @@
         "status": "needs-review"
       },
       "unresolved": [
-        "Has SIRUI published a product release announcement or confirmed sale or availability for the Saturn V2 series?",
-        "Has SIRUI announced or offered a Nikon Z configuration for the Saturn V2 series?"
+        "Has Nikon issued an official product release announcement or confirmed sale of the NIKKOR Z CINEMA 50mm T1.9 VV?"
       ]
     }
     ```
 
-    この例では、発売発表または販売の確認と、Zマウント用製品の有無が未解決です。
+    この例では、ニコンによる正式な発売発表も、販売の事実も確認できていません。
 
 ## 判断状態ごとの条件
 
@@ -148,7 +147,8 @@
 - `manual`、`news-report`、`product-page`、`retailer-listing`
 - `specification`、`support-page`、`technical-page`、`video`、`other`
 
-各`source`には`checked`または`decisionChecks`の少なくとも一方が必要です。
+各`source`には`checked`と`decisionChecks`の少なくとも一方が必要です。両方を記録することもできます。
+記録する配列にはそれぞれ重複のない値を1件以上入れます。該当しない項目は`[]`にせず省略します。
 `checked`は収録製品データのフィールド名に対応し、個々の数値や配列要素までは細分化しません。
 親と子が個別に列挙されている場合、親パスは子パスの代わりになりません。
 

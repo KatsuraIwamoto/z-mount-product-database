@@ -326,7 +326,9 @@ Use `{}` even when no viewing-direction or lighting information is available.
 | `lens.specialized.builtInTeleconverter.engagedSpecifications.stabilizationRatings` | rating[] or `null` | Image-stabilization ratings in stops with the teleconverter engaged |
 
 All six fields in `engagedSpecifications` are required.
-Use `null` when a value has not been published. Arrays that can represent a checked list with no applicable entries may also use `[]`.
+Use `null` when a value cannot be confirmed.
+When recorded as arrays, `anglesOfView`, `minimumFocusDistances`, and `reproductionMagnifications` must each have at least one entry.
+Of the four arrays, only `stabilizationRatings` allows `[]` when the list has been checked and no entries apply.
 
 ## Related pages
 

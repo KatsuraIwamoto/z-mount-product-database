@@ -22,10 +22,12 @@ from z_mount_product_database.generation import (
     LIGHT_PATH,
     PRODUCTS_PATH,
     GenerationError,
+    ResearchSummary,
     _content_hash,
     _greatest_reproduction_magnifications,
     _json_bytes,
     _lifecycle_statistics,
+    _research_markdown_lines,
     _write_transaction,
     build_artifacts,
 )
@@ -428,8 +430,37 @@ def test_lifecycle_statistics_count_each_designation_once_per_product() -> None:
     assert counts == {"discontinued": 2, "sales-ended": 1}
 
 
+def test_warning_counts_an_excluded_result_with_multiple_questions_once() -> None:
+    """Count only the excluded candidate with open questions, once in each language.
+
+    Raises:
+        KeyError: The example source lacks a URL.
+        AssertionError: A warning omits the excluded count or counts candidates incorrectly.
+    """
+    # Only one of the three excluded candidates appears in the attention table.
+    summary: ResearchSummary = (
+        Counter(excluded=3),
+        [
+            (
+                1,
+                "excluded",
+                "Example lens",
+                "https://example.org/result",
+                ["Which mounts were sold?", "Was a second version released?"],
+                "2026-01-01",
+                [{"url": "https://example.org/product"}],
+            )
+        ],
+        2,
+        0,
+    )
+    lines = _research_markdown_lines("lenses", summary)
+    assert any("1 marked `excluded`" in line for line in lines)
+    assert any("`excluded` が 1件" in line for line in lines)
+
+
 def test_products_markdown_is_a_linked_brand_inventory() -> None:
-    """Check both inventories, research counts, and versioned links against the source files.
+    """Check inventories, research totals, bilingual warnings, and links against the source files.
 
     Raises:
         OSError: The product list cannot be read.
@@ -460,12 +491,6 @@ def test_products_markdown_is_a_linked_brand_inventory() -> None:
     )
     lens_attention = [result for result in lens_research_results if result.get("unresolved")]
     adapter_attention = [result for result in adapter_research_results if result.get("unresolved")]
-    lens_included_with_unresolved = sum(
-        result["decision"]["status"] == "included" for result in lens_attention
-    )
-    adapter_included_with_unresolved = sum(
-        result["decision"]["status"] == "included" for result in adapter_attention
-    )
     product_type_counts = Counter(record["productType"] for record in records)
     published_announcement_dates = sum(
         record["lifecycle"]["announcementDate"] is not None for record in records
@@ -563,15 +588,27 @@ def test_products_markdown_is_a_linked_brand_inventory() -> None:
     for status in ("included", "excluded", "needs-review"):
         assert f"| `{status}` | {lens_status_counts[status]} |" in lens_section
         assert f"| `{status}` | {adapter_status_counts[status]} |" in adapter_section
-    assert f"| Results with `unresolved` / 未解決事項あり | {len(lens_attention)} |" in lens_section
-    assert (
-        f"| Results with `unresolved` / 未解決事項あり | {len(adapter_attention)} |"
-        in adapter_section
-    )
-    assert lens_section.count("\n| `needs-review` | [") == lens_status_counts["needs-review"]
-    assert adapter_section.count("\n| `needs-review` | [") == adapter_status_counts["needs-review"]
-    assert lens_section.count("\n| `included` | [") == lens_included_with_unresolved
-    assert adapter_section.count("\n| `included` | [") == adapter_included_with_unresolved
+    for section, attention, totals in (
+        (lens_section, lens_attention, lens_status_counts),
+        (adapter_section, adapter_attention, adapter_status_counts),
+    ):
+        assert (
+            f"| Results with unresolved questions / 未解決事項あり | {len(attention)} |" in section
+        )
+        counts = Counter(result["decision"]["status"] for result in attention)
+        assert counts["needs-review"] == totals["needs-review"]
+        for status in ("needs-review", "included", "excluded"):
+            assert section.count(f"\n| `{status}` | [") == counts[status]
+        assert (
+            "> **Needs attention:** Results with unresolved questions include "
+            f"{counts['needs-review']} marked `needs-review`, {counts['included']} marked "
+            f"`included`, and {counts['excluded']} marked `excluded`."
+        ) in section
+        assert (
+            "> **対応が必要:** 未解決事項が残る調査結果は、`needs-review` が "
+            f"{counts['needs-review']}件、`included` が {counts['included']}件、"
+            f"`excluded` が {counts['excluded']}件です。"
+        ) in section
     assert markdown.count("> [!WARNING]") == 3
     zeiss_count = sum(record["identity"]["brandId"] == "zeiss" for record in records)
     assert f"\n#### ZEISS ({zeiss_count})\n" in lens_section
