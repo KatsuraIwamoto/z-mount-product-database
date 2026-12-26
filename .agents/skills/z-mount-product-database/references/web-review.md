@@ -41,16 +41,20 @@ brand operates the store.
 
 ## Check retailers for missing evidence
 
+Use `retailer` for retail sources. The published 1.0.0 research schemas still
+list `authorized-retailer`, but the repository validator rejects this retired value
+even for sources used only for `decisionChecks`.
 Use `authorized-distributor` for a verified distributor of the brand even if it
 also sells directly to customers. Permission to sell alone does not establish
 that role.
+
 If a fact such as sale or availability remains unconfirmed or a necessary view is
 missing after you check the manufacturer, brand, and authorized distributors, check
 the exact product at every major retailer listed in the
 [source rules](../../../../docs/en/research.md#record-sources).
 A failed search or a listing for another mount does not establish a negative fact.
 
-- Use `retailer` for retail sources. In [the validator](../../../../src/z_mount_product_database/validation/research.py),
+- In [the validator](../../../../src/z_mount_product_database/validation/research.py),
   check each listing's hostname against `MAJOR_RETAILER_HOSTS` and each image's
   hostname against `MAJOR_RETAILER_IMAGE_HOSTS`.
   Use material from retailers on unlisted hosts only as leads.
