@@ -276,7 +276,7 @@ B&H is the only major retailer currently listed. Check the hostname of each prod
 For product pages, use `MAJOR_RETAILER_HOSTS` (`bhphotovideo.com` and `www.bhphotovideo.com`).
 For images (`sourceType: image`), use `MAJOR_RETAILER_IMAGE_HOSTS`, which includes both hosts and `static.bhphoto.com`.
 Before adding a major retailer, verify that its operator is identifiable and that it consistently publishes specialist product information. Update both the host list and this guide.
-Marketplace sellers and automated aggregators are ineligible.
+Marketplace sellers and automated aggregators do not qualify as listed major retailers. For marketplace listings from a manufacturer or brand, [verify who operates the store](#manufacturer-marketplace-listings).
 The validator checks source types and field coverage. During research, identify gaps, determine which sources take priority, and check for conflicts.
 
 Confirming a sale through a major retailer
@@ -312,6 +312,20 @@ Research leads
 : Treat unlisted retailers, review text, news, and forums as leads for further research.
   If you keep a lead in `sources`, its `checked` and `decisionChecks` entries show what you investigated on that page.
   Use only facts verified by an accepted source for inclusion decisions and product information.
+
+### Marketplace listings from manufacturers or brands {#manufacturer-marketplace-listings}
+
+When you verify that a manufacturer or brand directly operates a marketplace store, you may use the product information and images that seller published as evidence from the manufacturer or brand.
+Cross-check the seller's legal name or business details against sources such as official manufacturer or brand information or public business registers.
+A store name, brand logo, or claim to be an official store is insufficient on its own.
+When several sellers share a listing, also verify who published the product description and images.
+
+Record the listing and the sources used to verify the operator in `sources`.
+For example, if a business profile confirms the product's manufacturer, include `identity` in that source's `checked`.
+Use `sources[].note` for details needed to verify the operator, such as a legal name, when the structured fields cannot capture them.
+For the listing, use `publisherRelationship: manufacturer-or-brand` and `sourceType: retailer-listing`.
+For an image published by that seller and used separately as evidence, record its direct URL with the same `publisherRelationship` and `sourceType: image`.
+Exclude the listing from `officialProductPages` even when the manufacturer or brand operates the store. Use an empty array if no eligible official product page exists.
 
 ### Source URLs and checks {#source-urls-and-checks}
 

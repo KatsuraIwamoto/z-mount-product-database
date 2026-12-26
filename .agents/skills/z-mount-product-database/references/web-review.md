@@ -30,6 +30,15 @@ If a section or image fails to load, try another official route or retrieval met
 Report what you could not inspect and which findings it affects. An access failure
 does not establish absence. Do not claim full coverage while material is inaccessible.
 
+## Verify the publisher of a marketplace listing
+
+Check the seller's business identity against the
+[marketplace criteria](../../../../docs/en/research.md#manufacturer-marketplace-listings)
+before treating a listing or its images as manufacturer or brand evidence.
+Keep the listing and evidence of who operates the store in `sources`.
+Exclude the listing from `officialProductPages` even if the manufacturer or
+brand operates the store.
+
 ## Check retailers for missing evidence
 
 Use `authorized-distributor` for a verified distributor of the brand even if it
@@ -44,7 +53,7 @@ A failed search or a listing for another mount does not establish a negative fac
 - Use `retailer` for retail sources. In [the validator](../../../../src/z_mount_product_database/validation/research.py),
   check each listing's hostname against `MAJOR_RETAILER_HOSTS` and each image's
   hostname against `MAJOR_RETAILER_IMAGE_HOSTS`.
-  Use sources on unlisted retail hosts only as leads.
+  Use material from retailers on unlisted hosts only as leads.
 - Match the listing and its images to the exact model, generation, mount, and sales
   configuration. Cross-check the manufacturer's model number when available. If
   the manufacturer has not published one, verify the match from other evidence.

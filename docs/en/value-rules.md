@@ -289,6 +289,7 @@ Some fields within each array entry may still be omitted.
 
 For each official product page in the canonical record's `officialProductPages`, record the same URL in the research result's `sources` and include `officialProductPages` in that entry's `checked` array.
 Record other evidence, such as specifications, manuals, and retailer pages, only in `sources`.
+Record a marketplace listing URL only in `sources`, even for a [store operated by the manufacturer or brand](research.md#manufacturer-marketplace-listings).
 
 === "Product pages"
 

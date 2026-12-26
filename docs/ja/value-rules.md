@@ -289,6 +289,7 @@ NIKKOR Z 24-70mm f/2.8 S IIの`focus`を比較すると、レンズFull版には
 
 収録製品データの`officialProductPages`に登録する公式製品ページは、調査結果データの`sources`にも同じURLで記録し、その`checked`に`officialProductPages`を含めます。
 仕様書、マニュアル、販売店のページなど、公式製品ページ以外の根拠は`sources`にのみ記録します。
+モールの出品ページは、[メーカーやブランドの直営店](research.md#manufacturer-marketplace-listings)でもURLを`sources`にのみ記録します。
 
 === "製品ページ"
 
