@@ -66,6 +66,7 @@ Examples include:
 ## Sources {#sources}
 
 Official product pages, specifications, manuals, and similar sources from the manufacturer or brand are preferred for inclusion decisions and product information.
+You can also use marketplace listings as evidence from a manufacturer or brand if you [verify that it operates the store](research.md#manufacturer-marketplace-listings).
 
 When an official product page for the exact product is unavailable, a crowdfunding page operated by the manufacturer, corporate investor-relations material or a press release, or a product or announcement page from an authorized distributor may be used as evidence.
 If official sources and authorized distributors leave a field unresolved or a necessary view missing, check the product pages and images of the major retailers listed in the [research guide](research.md#check-product-sources).

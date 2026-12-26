@@ -55,7 +55,7 @@ flowchart LR
 
 The following example shows how the research result, canonical record, and distribution entry for the NIKKOR Z 24-70mm f/2.8 S II relate to one another.
 Each JSON example contains only the fields and array entries needed for the explanation and is not a complete file.
-The distribution examples are excerpts from the files for data version `2026.12.23` under `dist/`.
+The distribution examples are excerpts from the files for data version `2026.12.26` under `dist/`.
 Record counts and product information may differ in other versions.
 
 === "Research result"
@@ -129,7 +129,7 @@ Record counts and product information may differ in other versions.
 
     ```json
     {
-      "dataVersion": "2026.12.23",
+      "dataVersion": "2026.12.26",
       "datasetVariant": "full",
       "recordCount": 623,
       "referenceData": {
@@ -296,7 +296,7 @@ Their canonical record structure differs from the structure for lenses and relat
 
     ```json
     {
-      "dataVersion": "2026.12.23",
+      "dataVersion": "2026.12.26",
       "datasetVariant": "full",
       "recordCount": 447,
       "referenceData": {

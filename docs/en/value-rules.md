@@ -22,7 +22,10 @@ Field omission, `null`, an empty array, and `false` have different meanings.
 Omission alone does not establish whether a feature is present.
 For example, in Lens Full, you [may omit `electronicServices`](reference/schemas/lenses/product-full.md#electronic-services-condition) when `mount.electronicContacts` is `null` and no product-side connection service can be confirmed.
 
-Only a mount adapter's `electronics.electronicContacts` field allows a finding of absence based on the [research criteria](research.md#adapter-electronic-contacts) when the sources do not mention contacts.
+For the following two fields only, record absence even without an explicit statement of presence or absence when the field's criteria in the research guide are met.
+
+- [In-lens image stabilization](research.md#lens-stabilization) (`lens.stabilization.present`)
+- [Electronic contacts on mount adapters](research.md#adapter-electronic-contacts) (`electronics.electronicContacts`)
 
 !!! note "`officialDesignations: []` does not mean currently sold"
     `lifecycle.officialDesignations: []` means that no official status designation was confirmed in the sources checked.
@@ -286,6 +289,7 @@ Some fields within each array entry may still be omitted.
 
 For each official product page in the canonical record's `officialProductPages`, record the same URL in the research result's `sources` and include `officialProductPages` in that entry's `checked` array.
 Record other evidence, such as specifications, manuals, and retailer pages, only in `sources`.
+Record a marketplace listing URL only in `sources`, even for a [store operated by the manufacturer or brand](research.md#manufacturer-marketplace-listings).
 
 === "Product pages"
 
@@ -357,6 +361,7 @@ Record other evidence, such as specifications, manuals, and retailer pages, only
 
 When no eligible official product page remains, use an empty array for `officialProductPages` and retain the alternative evidence under `sources` in the research result.
 Remove tracking parameters and fragments from URLs. Record each URL only once within each array.
+When several research results use the same URL, follow the [rules for page types and publisher relationships](research.md#source-urls-and-checks).
 
 ## Related pages
 

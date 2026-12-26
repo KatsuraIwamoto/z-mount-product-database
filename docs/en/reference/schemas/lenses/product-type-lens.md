@@ -218,7 +218,7 @@ Prime lenses omit `lens.zoom`.
 | `lens.stabilization` | Permitted structure |
 | --- | --- |
 | `null` | Accepted published evidence does not establish whether in-lens image stabilization is present |
-| `{ "present": false }` | The lens is confirmed not to have in-lens image stabilization |
+| `{ "present": false }` | In-lens image stabilization is absent under the [research criteria](../../../research.md#lens-stabilization) |
 | `{ "present": true, "ratings": ... }` | In-lens image stabilization is confirmed. `ratings` is required |
 
 | Path | Type/value | Description |

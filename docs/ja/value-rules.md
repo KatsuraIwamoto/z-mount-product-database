@@ -22,7 +22,10 @@
 項目の省略だけでは、機能の有無は判断できません。
 たとえば、レンズFull版では、`mount.electronicContacts`が`null`で、製品側の接続サービスも確認できない場合、[`electronicServices`を省略できます](reference/schemas/lenses/product-full.md#electronic-services-condition)。
 
-マウントアダプターの`electronics.electronicContacts`に限り、[調査ガイドの条件](research.md#adapter-electronic-contacts)を満たせば、電子接点の記載がなくても非搭載と判定します。
+次の2項目に限り、搭載の有無が明記されていなくても、調査ガイドで定めた各項目の条件を満たせば非搭載と判定します。
+
+- [レンズ内手ぶれ補正](research.md#lens-stabilization)（`lens.stabilization.present`）
+- [マウントアダプターの電子接点](research.md#adapter-electronic-contacts)（`electronics.electronicContacts`）
 
 !!! note "`officialDesignations: []`は販売中を意味しません"
     `lifecycle.officialDesignations: []`は、確認した公式な状態表記が0件であることを示します。
@@ -286,6 +289,7 @@ NIKKOR Z 24-70mm f/2.8 S IIの`focus`を比較すると、レンズFull版には
 
 収録製品データの`officialProductPages`に登録する公式製品ページは、調査結果データの`sources`にも同じURLで記録し、その`checked`に`officialProductPages`を含めます。
 仕様書、マニュアル、販売店のページなど、公式製品ページ以外の根拠は`sources`にのみ記録します。
+モールの出品ページは、[メーカーやブランドの直営店](research.md#manufacturer-marketplace-listings)でもURLを`sources`にのみ記録します。
 
 === "製品ページ"
 
@@ -357,6 +361,7 @@ NIKKOR Z 24-70mm f/2.8 S IIの`focus`を比較すると、レンズFull版には
 
 該当する公式製品ページが残っていない場合は、`officialProductPages`を空配列にし、代わりに使った根拠を調査結果データの`sources`に残します。
 URLからは追跡用のパラメーターとページ内位置を示すフラグメントを除き、同じ配列内でURLを重複させません。
+複数の調査結果で同じURLを使う場合は、[ページ種別と発行者の関係を記録する規則](research.md#source-urls-and-checks)に従います。
 
 ## 関連ページ
 

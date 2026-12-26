@@ -216,12 +216,28 @@ You can report an issue without doing this research.
 
 If an image fails to load or no photograph shows the necessary angle, do not conclude from the images alone that a component is absent.
 
+### In-lens image stabilization {#lens-stabilization}
+
+Set `lens.stabilization.present` to `true` when [accepted sources](#record-sources) confirm in-lens image stabilization for the exact Nikon Z version.
+If only the published rating in stops is unknown, set `ratings` to `null`.
+If an accepted source explicitly states that the exact Nikon Z version lacks in-lens stabilization, record `{ "present": false }` in `lens.stabilization`.
+
+When the sources do not explicitly state whether the lens has stabilization, complete the [product page and image checks](#check-product-sources) and record `{ "present": false }` if both conditions hold.
+
+- You have identified the exact product, generation, mount, and sales configuration and verified the lens's functions and specifications in materials from the manufacturer, brand, or an authorized distributor.
+- The product description, specifications, published manuals, and images give no indication of in-lens image stabilization.
+
+Neither an omission from a retailer's specifications nor the lack of a visible stabilization switch is sufficient on its own to establish absence.
+Support for in-body stabilization alone does not establish whether the lens has stabilization.
+If evidence is insufficient, conflicts remain unresolved, or a reference to stabilization leaves it unclear whether the lens or the camera provides it, set `lens.stabilization` to `null` and record the open question in `unresolved`.
+Include `lens.stabilization` in `checked` for each source used to establish presence or absence.
+
 ### Electronic contacts on mount adapters {#adapter-electronic-contacts}
 
 Set `electronics.electronicContacts` to `true` if [accepted sources](#record-sources) confirm contacts on either the lens side or the camera side.
 Set it to `false` if an accepted source explicitly states that the adapter has no contacts or if images showing both complete mount faces confirm their absence.
 
-For this field alone, you can establish absence from the adapter's documented functions and operation even when the sources do not mention contacts and photos do not show both mount faces.
+For a mount adapter, you can establish the absence of contacts from its documented functions and operation even when the sources do not mention contacts and photos do not show both mount faces.
 After completing the [product page and image checks](#check-product-sources), set the value to `false` if both conditions hold.
 
 - You have identified the exact product, generation, mount, and sales configuration and verified the adapter's functions and operation from accepted sources.
@@ -260,7 +276,7 @@ B&H is the only major retailer currently listed. Check the hostname of each prod
 For product pages, use `MAJOR_RETAILER_HOSTS` (`bhphotovideo.com` and `www.bhphotovideo.com`).
 For images (`sourceType: image`), use `MAJOR_RETAILER_IMAGE_HOSTS`, which includes both hosts and `static.bhphoto.com`.
 Before adding a major retailer, verify that its operator is identifiable and that it consistently publishes specialist product information. Update both the host list and this guide.
-Marketplace sellers and automated aggregators are ineligible.
+Marketplace sellers and automated aggregators do not qualify as listed major retailers. For marketplace listings from a manufacturer or brand, [verify who operates the store](#manufacturer-marketplace-listings).
 The validator checks source types and field coverage. During research, identify gaps, determine which sources take priority, and check for conflicts.
 
 Confirming a sale through a major retailer
@@ -269,6 +285,12 @@ Confirming a sale through a major retailer
   Preorders, planned release dates, and product images alone do not establish availability.
   Once you confirm a sale or availability, mark the product as `included` if it meets the other [inclusion criteria](overview.md#inclusion-criteria).
   Record `availability` in that source's `decisionChecks`. Do not use the sale date as the official release announcement date (`lifecycle.announcementDate`).
+
+Verified purchase labels in B&H's reviews section
+: If official sources and authorized distributors do not confirm a sale, a label showing that B&H itself verified a purchase of the exact Nikon Z configuration can establish a past sale.
+  Exclude purchases of other mounts and shared reviews where the purchased configuration cannot be identified.
+  Reviewer statements, ratings, and review counts do not establish a sale. The label does not establish the release date or current availability.
+  Record the page displaying the label with `publisherRelationship: retailer` and `sourceType: retailer-listing`. Include `availability` in `decisionChecks`.
 
 Facts checked from product images
 : Use a listed major retailer's image only when you can identify the product and configuration and see the relevant area clearly.
@@ -287,14 +309,37 @@ Classifying a control requires evidence such as operating instructions from offi
 Rotation alone does not identify an aperture or focus ring. Do not classify a component with an unknown function as decorative either.
 
 Research leads
-: Treat unlisted retailers, reviews, news, and forums as leads for further research.
+: Treat unlisted retailers, review text, news, and forums as leads for further research.
   If you keep a lead in `sources`, its `checked` and `decisionChecks` entries show what you investigated on that page.
   Use only facts verified by an accepted source for inclusion decisions and product information.
 
-Store a `sources[].url` without tracking parameters or fragments, and do not duplicate the same URL.
+### Marketplace listings from manufacturers or brands {#manufacturer-marketplace-listings}
+
+When you verify that a manufacturer or brand directly operates a marketplace store, you may use the product information and images that seller published as evidence from the manufacturer or brand.
+Cross-check the seller's legal name or business details against sources such as official manufacturer or brand information or public business registers.
+A store name, brand logo, or claim to be an official store is insufficient on its own.
+When several sellers share a listing, also verify who published the product description and images.
+
+Record the listing and the sources used to verify the operator in `sources`.
+For example, if a business profile confirms the product's manufacturer, include `identity` in that source's `checked`.
+Use `sources[].note` for details needed to verify the operator, such as a legal name, when the structured fields cannot capture them.
+For the listing, use `publisherRelationship: manufacturer-or-brand` and `sourceType: retailer-listing`.
+For an image published by that seller and used separately as evidence, record its direct URL with the same `publisherRelationship` and `sourceType: image`.
+Exclude the listing from `officialProductPages` even when the manufacturer or brand operates the store. Use an empty array if no eligible official product page exists.
+
+### Source URLs and checks {#source-urls-and-checks}
+
+Store each `sources[].url` without tracking parameters or fragments. Use each URL only once in a research result's `sources` array.
 Keep every material source used for a decision or canonical value, even when another source checks the same element or publishes different information.
 
 For a lens or mount-adapter source, use `publisherRelationship` for the publisher's relationship to the manufacturer or brand, `sourceType` for the kind of page, and `checked` for the canonical-record fields checked on that page.
+When several research results use the same URL, apply the following rules across both the lens and mount adapter datasets.
+
+- Use the same `sourceType` for all products.
+- Use the same `publisherRelationship` within each brand. Treat all products with an unidentified brand as one group, `unattributed`.
+- Across brands, `publisherRelationship` may differ according to the publisher's role for each brand. For example, a catalog publisher may manufacture its own brand and serve as an authorized distributor for another.
+- Record only the checks you performed on that page for each product in `checked` and `decisionChecks`.
+
 Each source requires `checked`, `decisionChecks`, or both. Each array you include must contain at least one entry and no duplicates. Omit an inapplicable field instead of using `[]`.
 Use medium-grained product JSON Schema field paths such as `lens.focus`, `mountConfigurations`, `electronics`, or `physical.dimensionMeasurements` under `checked`.
 When the JSON Schema lists parent and child paths separately, record the path that matches the canonical destination actually checked.

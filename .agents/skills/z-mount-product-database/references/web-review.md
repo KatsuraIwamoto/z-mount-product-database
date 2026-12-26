@@ -30,21 +30,34 @@ If a section or image fails to load, try another official route or retrieval met
 Report what you could not inspect and which findings it affects. An access failure
 does not establish absence. Do not claim full coverage while material is inaccessible.
 
+## Verify the publisher of a marketplace listing
+
+Check the seller's business identity against the
+[marketplace criteria](../../../../docs/en/research.md#manufacturer-marketplace-listings)
+before treating a listing or its images as manufacturer or brand evidence.
+Keep the listing and evidence of who operates the store in `sources`.
+Exclude the listing from `officialProductPages` even if the manufacturer or
+brand operates the store.
+
 ## Check retailers for missing evidence
 
+Use `retailer` for retail sources. The published 1.0.0 research schemas still
+list `authorized-retailer`, but the repository validator rejects this retired value
+even for sources used only for `decisionChecks`.
 Use `authorized-distributor` for a verified distributor of the brand even if it
 also sells directly to customers. Permission to sell alone does not establish
 that role.
+
 If a fact such as sale or availability remains unconfirmed or a necessary view is
 missing after you check the manufacturer, brand, and authorized distributors, check
 the exact product at every major retailer listed in the
 [source rules](../../../../docs/en/research.md#record-sources).
 A failed search or a listing for another mount does not establish a negative fact.
 
-- Use `retailer` for retail sources. In [the validator](../../../../src/z_mount_product_database/validation/research.py),
+- In [the validator](../../../../src/z_mount_product_database/validation/research.py),
   check each listing's hostname against `MAJOR_RETAILER_HOSTS` and each image's
   hostname against `MAJOR_RETAILER_IMAGE_HOSTS`.
-  Use sources on unlisted retail hosts only as leads.
+  Use material from retailers on unlisted hosts only as leads.
 - Match the listing and its images to the exact model, generation, mount, and sales
   configuration. Cross-check the manufacturer's model number when available. If
   the manufacturer has not published one, verify the match from other evidence.
@@ -55,6 +68,9 @@ A failed search or a listing for another mount does not establish a negative fac
   Follow the [image evidence rules](image-review.md) and the validator's limits on
   which fields a retailer image may support.
 - For sale or availability, apply the source rules above to the listing text.
+  Within the reviews section, only B&H's verified purchase label for the
+  exact Nikon Z configuration can establish a past sale.
+  Treat the reviewer's claims as leads.
   Record `availability` in `decisionChecks`. Track canonical fields in `checked`.
   Keep retailer URLs out of `officialProductPages`.
 
@@ -87,6 +103,9 @@ If a fragment-based selector or session state is essential, look for a stable
 eligible URL or another accepted source and report any unresolved limitation. Do not
 store a normalized URL as configuration-specific evidence when it loses that context.
 
+- Search both datasets under `research/results/` for the normalized URL before
+  adding it. Apply the [shared URL rules](../../../../docs/en/research.md#source-urls-and-checks)
+  to the page type and publisher relationship. Verify the checks for each product.
 - List eligible main pages in `officialProductPages`. For each URL, include a matching
   entry in `sources` with `officialProductPages` in `checked`. Record separate
   specifications, manuals, announcements, and support pages in `sources`.

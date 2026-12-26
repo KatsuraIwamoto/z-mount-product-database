@@ -6,7 +6,7 @@
     "brandId": "shoten",
     "name": "SHOTEN OOM-NZ Mount Adapter"
   },
-  "reviewedOn": "2026-09-20",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "included",
     "recordId": "shoten-oom-nz"
@@ -20,13 +20,15 @@
         "identity",
         "identity.modelNumberOptions",
         "mountConfigurations",
+        "electronics",
         "conversionOptics",
         "officialProductPages",
         "physical.weightMeasurements"
       ],
       "decisionChecks": [
         "availability"
-      ]
+      ],
+      "note": "The feature list and specifications describe mount conversion without mentioning electronic contacts or communication between the camera and lens."
     },
     {
       "url": "https://stkb.co.jp/info/shoten-%e3%83%9f%e3%83%a9%e3%83%bc%e3%83%ac%e3%82%b9%e3%82%ab%e3%83%a1%e3%83%a9%e7%94%a8-%e3%83%9e%e3%82%a6%e3%83%b3%e3%83%88%e3%82%a2%e3%83%80%e3%83%97%e3%82%bf%e3%83%bc-18%e7%a8%ae-%e7%99%ba/",
@@ -35,7 +37,8 @@
       "checked": [
         "identity",
         "lifecycle",
-        "mountConfigurations"
+        "mountConfigurations",
+        "electronics"
       ],
       "decisionChecks": [
         "availability",
@@ -48,7 +51,8 @@
       "sourceType": "image",
       "checked": [
         "identity",
-        "mountConfigurations"
+        "mountConfigurations",
+        "electronics"
       ]
     },
     {
@@ -57,7 +61,8 @@
       "sourceType": "image",
       "checked": [
         "identity",
-        "mountConfigurations"
+        "mountConfigurations",
+        "electronics"
       ]
     },
     {
@@ -67,25 +72,52 @@
       "checked": [
         "identity",
         "mountConfigurations",
+        "electronics",
         "conversionOptics"
-      ]
+      ],
+      "note": "The photo shows the entire lens-side mount face. The camera-side mount face is out of view."
+    },
+    {
+      "url": "https://www.stkb.jp/html/page4.html",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "manual",
+      "checked": [
+        "electronics"
+      ],
+      "note": "The general mounting instructions linked from the product page describe how to align and lock the lens, adapter and camera together."
+    },
+    {
+      "url": "https://stkb.co.jp/file/news/230125_link.html",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "collection",
+      "checked": [
+        "identity",
+        "mountConfigurations"
+      ],
+      "note": "The Olympus OM entry for Nikon Z links to both the Shoten Kobo product page and the Amazon Japan listing."
+    },
+    {
+      "url": "https://www.stkb.co.jp/store.html",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "company-profile",
+      "checked": [
+        "identity"
+      ],
+      "note": "Shoten Kobo lists its Amazon Japan storefront among its own online stores."
     },
     {
       "url": "https://www.amazon.co.jp/dp/B0BSQR9HVK",
-      "publisherRelationship": "manufacturer-or-brand",
-      "sourceType": "product-page",
+      "publisherRelationship": "unknown",
+      "sourceType": "retailer-listing",
       "checked": [
         "identity",
         "mountConfigurations",
         "electronics"
       ],
-      "note": "The SHOTEN OOM-NZ listing, sold by Shoten Kobo, specifies manual focusing and states that electronic lens control is unavailable."
+      "note": "Amazon lists Shoten Kobo as a seller. The shared product description states that focusing is manual and electronic lens control is unavailable. It does not identify the author of the description."
     }
   ],
   "unresolved": [
     "Can complete exterior views or operating instructions establish whether OOM-NZ has additional mechanisms? The published gallery does not cover the full circumference."
-  ],
-  "notes": [
-    "Electronic contacts and the related contact-dependent electronic functions are recorded as absent based on the Amazon Japan OOM-NZ product description stating that electronic lens control is unavailable. This editorial conclusion was approved by the maintainer on 2026-09-20."
   ]
 }
