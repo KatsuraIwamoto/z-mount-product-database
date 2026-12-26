@@ -307,10 +307,19 @@ Research leads
   If you keep a lead in `sources`, its `checked` and `decisionChecks` entries show what you investigated on that page.
   Use only facts verified by an accepted source for inclusion decisions and product information.
 
-Store a `sources[].url` without tracking parameters or fragments, and do not duplicate the same URL.
+### Source URLs and checks {#source-urls-and-checks}
+
+Store each `sources[].url` without tracking parameters or fragments. Use each URL only once in a research result's `sources` array.
 Keep every material source used for a decision or canonical value, even when another source checks the same element or publishes different information.
 
 For a lens or mount-adapter source, use `publisherRelationship` for the publisher's relationship to the manufacturer or brand, `sourceType` for the kind of page, and `checked` for the canonical-record fields checked on that page.
+When several research results use the same URL, apply the following rules across both the lens and mount adapter datasets.
+
+- Use the same `sourceType` for all products.
+- Use the same `publisherRelationship` within each brand. Treat all products with an unidentified brand as one group, `unattributed`.
+- Across brands, `publisherRelationship` may differ according to the publisher's role for each brand. For example, a catalog publisher may manufacture its own brand and serve as an authorized distributor for another.
+- Record only the checks you performed on that page for each product in `checked` and `decisionChecks`.
+
 Each source requires `checked`, `decisionChecks`, or both. Each array you include must contain at least one entry and no duplicates. Omit an inapplicable field instead of using `[]`.
 Use medium-grained product JSON Schema field paths such as `lens.focus`, `mountConfigurations`, `electronics`, or `physical.dimensionMeasurements` under `checked`.
 When the JSON Schema lists parent and child paths separately, record the path that matches the canonical destination actually checked.

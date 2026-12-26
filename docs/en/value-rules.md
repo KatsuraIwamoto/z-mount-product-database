@@ -360,6 +360,7 @@ Record other evidence, such as specifications, manuals, and retailer pages, only
 
 When no eligible official product page remains, use an empty array for `officialProductPages` and retain the alternative evidence under `sources` in the research result.
 Remove tracking parameters and fragments from URLs. Record each URL only once within each array.
+When several research results use the same URL, follow the [rules for page types and publisher relationships](research.md#source-urls-and-checks).
 
 ## Related pages
 

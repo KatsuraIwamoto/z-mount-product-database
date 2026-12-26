@@ -87,6 +87,9 @@ If a fragment-based selector or session state is essential, look for a stable
 eligible URL or another accepted source and report any unresolved limitation. Do not
 store a normalized URL as configuration-specific evidence when it loses that context.
 
+- Search both datasets under `research/results/` for the normalized URL before
+  adding it. Apply the [shared URL rules](../../../../docs/en/research.md#source-urls-and-checks)
+  to the page type and publisher relationship. Verify the checks for each product.
 - List eligible main pages in `officialProductPages`. For each URL, include a matching
   entry in `sources` with `officialProductPages` in `checked`. Record separate
   specifications, manuals, announcements, and support pages in `sources`.
