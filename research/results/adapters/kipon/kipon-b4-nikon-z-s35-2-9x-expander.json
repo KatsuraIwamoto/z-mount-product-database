@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schemas/adapters/research-result.schema.json",
+  "id": "kipon-b4-nikon-z-s35-2-9x-expander",
+  "subject": {
+    "manufacturerId": "kipon",
+    "brandId": "kipon",
+    "name": "2/3\" B4-Nikon Z S35 2.9x Expander"
+  },
+  "reviewedOn": "2026-12-26",
+  "decision": {
+    "status": "included",
+    "recordId": "kipon-b4-nikon-z-s35-2-9x-expander"
+  },
+  "sources": [
+    {
+      "url": "https://www.kipon-global.com/product-page/23-b4-nikon-z-s35-29x-expander",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.alternateNames",
+        "lifecycle",
+        "officialProductPages",
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_d6accc2ade3f424ea36f12db591de790~mv2.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "identity.alternateNames",
+        "mountConfigurations",
+        "electronics"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_8c96323436514fe295a5f9b310a6ccfc~mv2.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations",
+        "electronics"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_5fade5186a534a4a94784985816986ad~mv2.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations",
+        "electronics"
+      ]
+    },
+    {
+      "url": "https://kipon.nl/product/b4-nikon-z-s35-expander-x2-9/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://kipon.nl/guides/b4-lenses-on-mirrorless/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "technical-page",
+      "checked": [
+        "conversionOptics",
+        "electronics"
+      ]
+    }
+  ],
+  "notes": [
+    "KIPON rates the enlarged image circle at up to 32.5 mm. KIPON Benelux gives an approximate three-stop light loss for the 2.9x expansion."
+  ],
+  "unresolved": [
+    "Does KIPON designate E20126 or B4>N/Z S35 as the manufacturer model number?",
+    "From which surface is the 19 mm maximum lens immersion measured?",
+    "What are the functions of the levers on the B4 mount, and how is the lens secured?",
+    "What are the dimensions, weight and tripod support provisions of the Nikon Z version?"
+  ]
+}

@@ -43,6 +43,18 @@
         "name": "Laowa"
       },
       "region": null
+    },
+    {
+      "url": "https://www.laowa.jp/cat1/24mmf2-ts.html",
+      "pageFamilies": [
+        "japan"
+      ],
+      "region": "JP",
+      "language": "ja",
+      "publisher": {
+        "type": "authorized-distributor",
+        "name": "LAOWA Japan"
+      }
     }
   ],
   "mount": {
@@ -85,7 +97,11 @@
           "type": "other",
           "relationship": "integrated",
           "removable": null,
-          "interfaces": null,
+          "interfaces": [
+            {
+              "type": "arca-compatible"
+            }
+          ],
           "modelNumberOptions": null,
           "quantity": 1,
           "conditions": {}

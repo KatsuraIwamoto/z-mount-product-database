@@ -4,13 +4,65 @@
   "subject": {
     "manufacturerId": "sg-image",
     "brandId": "sg-image",
-    "name": "SG-image AF 18mm F2.2 APS-C Lens"
+    "name": "SG-image AF 18mm F2.2",
+    "aliases": [
+      "SG-image AF18mm F2.2 Lens Black APS-C & MFT"
+    ]
   },
-  "reviewedOn": "2026-10-19",
+  "reviewedOn": "2026-12-26",
   "decision": {
-    "status": "needs-review"
+    "status": "included",
+    "recordId": "sg-image-af-18mm-f2-2-aps-c-lens"
   },
   "sources": [
+    {
+      "url": "https://www.sg-image.com/products/sg-image-af18mm-f2-2-mft-lens-black?variant=52328793178337",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "productType",
+        "identity",
+        "lifecycle",
+        "officialProductPages",
+        "mount",
+        "mount.electronicContacts",
+        "physical.officialEnvironmentalProtectionClaims",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.coverage",
+        "lens.opticalConstruction",
+        "lens.focus",
+        "lens.stabilization"
+      ],
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "The store offers the Z option for purchase."
+    },
+    {
+      "url": "https://www.sg-image.com/cdn/shop/files/6_b466ffd0-3fe8-4f1f-b3d8-0c76486496a2.png?v=1796040395",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mount"
+      ],
+      "note": "The rear mount in the shared product gallery is marked M43-Mount."
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/2019540-REG/sg_image_sgaa1822bze1_af_18mm_f_2_2_lens.html",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
+        "mount",
+        "lens.coverage"
+      ],
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "B&H lists the Nikon Z version for preorder."
+    },
     {
       "url": "https://www.sg-image.com/collections/all-lenses",
       "publisherRelationship": "manufacturer-or-brand",
@@ -61,7 +113,10 @@
     }
   ],
   "unresolved": [
-    "Has an official Nikon Z release announcement or confirmed Nikon Z sale or availability been published?",
-    "Can accepted-source images of the exact released Nikon Z configuration establish its production identity and exterior controls?"
+    "When did SG-image officially announce the release of the Nikon Z version?",
+    "What are the dimensions, weight, filter interface and supplied accessories of the Nikon Z version?",
+    "Which controls, mount hardware, tripod support and firmware connections are present on the Nikon Z version?",
+    "What are the minimum aperture, aperture control mechanism, angle of view and maximum reproduction magnification?",
+    "Does the Nikon Z version support manual focus, and does focusing change the external length?"
   ]
 }

@@ -152,7 +152,7 @@ The included example uses the Mount Adapter FTZ II, and the excluded and needs-r
         "brandId": "nikkor",
         "name": "NIKKOR Z CINEMA 50mm T1.9 VV"
       },
-      "reviewedOn": "2026-10-19",
+      "reviewedOn": "2026-12-26",
       "decision": {
         "status": "needs-review"
       },

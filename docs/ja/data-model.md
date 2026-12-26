@@ -131,7 +131,7 @@ NIKKOR Z 24-70mm f/2.8 S IIを例に、調査結果データ、収録製品デ�
     {
       "dataVersion": "2026.12.26",
       "datasetVariant": "full",
-      "recordCount": 623,
+      "recordCount": 626,
       "referenceData": {
         "manufacturers": {
           "nikon": { "name": "Nikon" }
@@ -298,7 +298,7 @@ NIKKOR Z 24-70mm f/2.8 S IIでは、`lens`ブロックがこれに当たりま�
     {
       "dataVersion": "2026.12.26",
       "datasetVariant": "full",
-      "recordCount": 447,
+      "recordCount": 450,
       "referenceData": {
         "manufacturers": {
           "nikon": { "name": "Nikon" }

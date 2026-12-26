@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-  "recordCount": 623,
-  "contentHash": "sha256:4f73961f39faed1fad4344eff58a5dda57178e9e9961eb5f89c2d296d0f85830",
+  "recordCount": 626,
+  "contentHash": "sha256:0f2a94c433023c8b35db9d9f6cb5d193e132f6ed8c0386e813a7d6eb01895c7f",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -21031,6 +21031,9 @@
         },
         {
           "url": "https://www.venuslens.net/product/laowa-24mm-f2-zero-d-tilt-shift/"
+        },
+        {
+          "url": "https://www.laowa.jp/cat1/24mmf2-ts.html"
         }
       ],
       "mount": {
@@ -30644,6 +30647,93 @@
       }
     },
     {
+      "id": "mitakon-speedmaster-35mm-f0-95-mark-ii",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "zhongyi-optics",
+        "brandId": "mitakon",
+        "productName": "Mitakon Speedmaster 35mm F0.95 Mark II"
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://zyoptics.net/product/mitakon-speedmaster-35mm-f-0-95/"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": null,
+        "mountOwnerRelationship": null,
+        "electronicContacts": null
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 63,
+            "lengthMm": 60,
+            "approximate": true,
+            "conditions": {
+              "variantId": "black"
+            }
+          }
+        ],
+        "weightMeasurements": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 55
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 35
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 0.95,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "aps-c"
+        },
+        "focus": {
+          "autofocus": {
+            "present": false
+          },
+          "manualFocus": {
+            "present": true
+          },
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.35,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.13,
+              "conditions": {}
+            }
+          ]
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
       "id": "mitakon-speedmaster-35mm-t1-0-s35-cine-lens",
       "productType": "lens",
       "identity": {
@@ -30909,6 +30999,87 @@
         "specialized": {
           "cinema": {}
         }
+      }
+    },
+    {
+      "id": "mitakon-speedmaster-85mm-f1-2",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "zhongyi-optics",
+        "brandId": "mitakon",
+        "productName": "Mitakon Speedmaster 85mm F1.2"
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://zyoptics.net/product/mitakon-speedmaster-85mm-f-1-2/"
+        },
+        {
+          "url": "https://www.stkb.jp/shopdetail/000000000702/"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": null,
+        "mountOwnerRelationship": null,
+        "electronicContacts": null
+      },
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 77
+          }
+        ]
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 85
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 1.2,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "full-frame"
+        },
+        "focus": {
+          "autofocus": {
+            "present": false
+          },
+          "manualFocus": {
+            "present": true
+          },
+          "minimumFocusDistances": [
+            {
+              "distanceM": 1,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.09,
+              "conditions": {}
+            }
+          ]
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
       }
     },
     {
@@ -39512,6 +39683,74 @@
               "conditions": {}
             }
           ]
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
+      "id": "sg-image-af-18mm-f2-2-aps-c-lens",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "sg-image",
+        "brandId": "sg-image",
+        "productName": "SG-image AF 18mm F2.2"
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://www.sg-image.com/products/sg-image-af18mm-f2-2-mft-lens-black?variant=52328793178337"
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": null,
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "filterInterfaces": null
+      },
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 18
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 2.2,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        "coverage": {
+          "format": "aps-c"
+        },
+        "focus": {
+          "autofocus": {
+            "present": true
+          },
+          "manualFocus": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.18,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null
         },
         "stabilization": {
           "present": false

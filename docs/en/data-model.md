@@ -131,7 +131,7 @@ Record counts and product information may differ in other versions.
     {
       "dataVersion": "2026.12.26",
       "datasetVariant": "full",
-      "recordCount": 623,
+      "recordCount": 626,
       "referenceData": {
         "manufacturers": {
           "nikon": { "name": "Nikon" }
@@ -298,7 +298,7 @@ Their canonical record structure differs from the structure for lenses and relat
     {
       "dataVersion": "2026.12.26",
       "datasetVariant": "full",
-      "recordCount": 447,
+      "recordCount": 450,
       "referenceData": {
         "manufacturers": {
           "nikon": { "name": "Nikon" }
