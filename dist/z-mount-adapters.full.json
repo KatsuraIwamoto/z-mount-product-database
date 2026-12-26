@@ -3,13 +3,13 @@
   "datasetName": "Z Mount Adapter Database",
   "datasetVariant": "full",
   "schemaVersion": "1.0.0",
-  "dataVersion": "2026.12.23",
+  "dataVersion": "2026.12.26",
   "creator": "Katsura Iwamoto",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
   "recordCount": 447,
-  "contentHash": "sha256:794c30d63fd5ed4ed6fc595509d4b1157f10b0f6cc51d13cc62ab0bc2d410ce1",
+  "contentHash": "sha256:6077cae81e85c14f0c41a89609f74066a174e23b8f52de8301fba61bf1b18324",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -21449,15 +21449,15 @@
       },
       "officialProductPages": [
         {
-          "url": "https://item.rakuten.co.jp/neewer-store/b0ct26lwcw/",
+          "url": "https://www.yunglien.com.tw/brand_product_detail.php?b=46&lang=tw&route=1361",
           "pageFamilies": [
-            "japan"
+            "global"
           ],
-          "region": "JP",
-          "language": "ja",
+          "region": "TW",
+          "language": "zh-TW",
           "publisher": {
-            "type": "manufacturer-or-brand",
-            "name": "NEEWER"
+            "type": "authorized-distributor",
+            "name": "湧蓮國際"
           }
         }
       ],

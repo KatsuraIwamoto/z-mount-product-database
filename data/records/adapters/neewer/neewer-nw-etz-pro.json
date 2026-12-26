@@ -17,15 +17,15 @@
   },
   "officialProductPages": [
     {
-      "url": "https://item.rakuten.co.jp/neewer-store/b0ct26lwcw/",
+      "url": "https://www.yunglien.com.tw/brand_product_detail.php?b=46&lang=tw&route=1361",
       "pageFamilies": [
-        "japan"
+        "global"
       ],
-      "region": "JP",
-      "language": "ja",
+      "region": "TW",
+      "language": "zh-TW",
       "publisher": {
-        "type": "manufacturer-or-brand",
-        "name": "NEEWER"
+        "type": "authorized-distributor",
+        "name": "湧蓮國際"
       }
     }
   ],

@@ -6,20 +6,42 @@
     "brandId": "neewer",
     "name": "NW-ETZ PRO"
   },
-  "reviewedOn": "2026-10-09",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "included",
     "recordId": "neewer-nw-etz-pro"
   },
   "sources": [
     {
-      "url": "https://item.rakuten.co.jp/neewer-store/b0ct26lwcw/",
-      "publisherRelationship": "manufacturer-or-brand",
+      "url": "https://www.yunglien.com.tw/brand_product_detail.php?b=46&lang=tw&route=1361",
+      "publisherRelationship": "authorized-distributor",
       "sourceType": "product-page",
       "checked": [
         "identity",
         "identity.modelNumberOptions",
         "officialProductPages",
+        "mountConfigurations",
+        "electronics",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements"
+      ]
+    },
+    {
+      "url": "https://www.yunglien.com.tw/brand.php?lang=tw",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "company-profile",
+      "checked": [
+        "identity"
+      ],
+      "note": "湧蓮國際 lists NEEWER among the brands it distributes in Taiwan."
+    },
+    {
+      "url": "https://item.rakuten.co.jp/neewer-store/b0ct26lwcw/",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
         "mountConfigurations",
         "electronics",
         "electronicServices",
@@ -36,9 +58,18 @@
       "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "company-profile",
       "checked": [
-        "officialProductPages"
+        "identity"
       ],
       "note": "The store operator is identified as Shenzhen Neewer Technology Co., Ltd."
+    },
+    {
+      "url": "https://au.neewer.com/pages/about-us",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "company-profile",
+      "checked": [
+        "identity"
+      ],
+      "note": "NEEWER identifies Shenzhen Neewer Technology Co., Ltd. as the manufacturer."
     },
     {
       "url": "https://tshop.r10s.jp/neewer-store/cabinet/neewer10/10103698.jpg?downsize=300:*",
