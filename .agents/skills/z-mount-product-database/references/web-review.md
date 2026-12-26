@@ -55,6 +55,9 @@ A failed search or a listing for another mount does not establish a negative fac
   Follow the [image evidence rules](image-review.md) and the validator's limits on
   which fields a retailer image may support.
 - For sale or availability, apply the source rules above to the listing text.
+  Within the reviews section, only B&H's verified purchase label for the
+  exact Nikon Z configuration can establish a past sale.
+  Treat the reviewer's claims as leads.
   Record `availability` in `decisionChecks`. Track canonical fields in `checked`.
   Keep retailer URLs out of `officialProductPages`.
 

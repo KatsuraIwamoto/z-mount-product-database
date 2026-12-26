@@ -286,6 +286,12 @@ Confirming a sale through a major retailer
   Once you confirm a sale or availability, mark the product as `included` if it meets the other [inclusion criteria](overview.md#inclusion-criteria).
   Record `availability` in that source's `decisionChecks`. Do not use the sale date as the official release announcement date (`lifecycle.announcementDate`).
 
+Verified purchase labels in B&H's reviews section
+: If official sources and authorized distributors do not confirm a sale, a label showing that B&H itself verified a purchase of the exact Nikon Z configuration can establish a past sale.
+  Exclude purchases of other mounts and shared reviews where the purchased configuration cannot be identified.
+  Reviewer statements, ratings, and review counts do not establish a sale. The label does not establish the release date or current availability.
+  Record the page displaying the label with `publisherRelationship: retailer` and `sourceType: retailer-listing`. Include `availability` in `decisionChecks`.
+
 Facts checked from product images
 : Use a listed major retailer's image only when you can identify the product and configuration and see the relevant area clearly.
   Record only what you can see directly, such as markings, mounts, electronic contacts, controls, external mechanisms, external interfaces, and tripod support.
@@ -303,7 +309,7 @@ Classifying a control requires evidence such as operating instructions from offi
 Rotation alone does not identify an aperture or focus ring. Do not classify a component with an unknown function as decorative either.
 
 Research leads
-: Treat unlisted retailers, reviews, news, and forums as leads for further research.
+: Treat unlisted retailers, review text, news, and forums as leads for further research.
   If you keep a lead in `sources`, its `checked` and `decisionChecks` entries show what you investigated on that page.
   Use only facts verified by an accepted source for inclusion decisions and product information.
 
