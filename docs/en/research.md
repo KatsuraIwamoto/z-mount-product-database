@@ -216,12 +216,28 @@ You can report an issue without doing this research.
 
 If an image fails to load or no photograph shows the necessary angle, do not conclude from the images alone that a component is absent.
 
+### In-lens image stabilization {#lens-stabilization}
+
+Set `lens.stabilization.present` to `true` when [accepted sources](#record-sources) confirm in-lens image stabilization for the exact Nikon Z version.
+If only the published rating in stops is unknown, set `ratings` to `null`.
+If an accepted source explicitly states that the exact Nikon Z version lacks in-lens stabilization, record `{ "present": false }` in `lens.stabilization`.
+
+When the sources do not explicitly state whether the lens has stabilization, complete the [product page and image checks](#check-product-sources) and record `{ "present": false }` if both conditions hold.
+
+- You have identified the exact product, generation, mount, and sales configuration and verified the lens's functions and specifications in materials from the manufacturer, brand, or an authorized distributor.
+- The product description, specifications, published manuals, and images give no indication of in-lens image stabilization.
+
+Neither an omission from a retailer's specifications nor the lack of a visible stabilization switch is sufficient on its own to establish absence.
+Support for in-body stabilization alone does not establish whether the lens has stabilization.
+If evidence is insufficient, conflicts remain unresolved, or a reference to stabilization leaves it unclear whether the lens or the camera provides it, set `lens.stabilization` to `null` and record the open question in `unresolved`.
+Include `lens.stabilization` in `checked` for each source used to establish presence or absence.
+
 ### Electronic contacts on mount adapters {#adapter-electronic-contacts}
 
 Set `electronics.electronicContacts` to `true` if [accepted sources](#record-sources) confirm contacts on either the lens side or the camera side.
 Set it to `false` if an accepted source explicitly states that the adapter has no contacts or if images showing both complete mount faces confirm their absence.
 
-For this field alone, you can establish absence from the adapter's documented functions and operation even when the sources do not mention contacts and photos do not show both mount faces.
+For a mount adapter, you can establish the absence of contacts from its documented functions and operation even when the sources do not mention contacts and photos do not show both mount faces.
 After completing the [product page and image checks](#check-product-sources), set the value to `false` if both conditions hold.
 
 - You have identified the exact product, generation, mount, and sales configuration and verified the adapter's functions and operation from accepted sources.

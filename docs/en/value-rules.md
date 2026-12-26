@@ -22,7 +22,10 @@ Field omission, `null`, an empty array, and `false` have different meanings.
 Omission alone does not establish whether a feature is present.
 For example, in Lens Full, you [may omit `electronicServices`](reference/schemas/lenses/product-full.md#electronic-services-condition) when `mount.electronicContacts` is `null` and no product-side connection service can be confirmed.
 
-Only a mount adapter's `electronics.electronicContacts` field allows a finding of absence based on the [research criteria](research.md#adapter-electronic-contacts) when the sources do not mention contacts.
+For the following two fields only, record absence even without an explicit statement of presence or absence when the field's criteria in the research guide are met.
+
+- [In-lens image stabilization](research.md#lens-stabilization) (`lens.stabilization.present`)
+- [Electronic contacts on mount adapters](research.md#adapter-electronic-contacts) (`electronics.electronicContacts`)
 
 !!! note "`officialDesignations: []` does not mean currently sold"
     `lifecycle.officialDesignations: []` means that no official status designation was confirmed in the sources checked.

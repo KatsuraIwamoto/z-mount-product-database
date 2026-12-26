@@ -24,6 +24,10 @@ teleconverters, pinholes, and their eligible adapter configurations.
 - Keep applicable zoom, external-length, and retractable-storage fields even when
   their values are unknown. Use the current schema to distinguish applicability from
   missing evidence. Prime lenses omit `lens.zoom`.
+- Apply the [in-lens stabilization criteria](../../../../docs/en/research.md#lens-stabilization)
+  before leaving `lens.stabilization` unknown. If the sources omit the feature
+  and both criteria are met after the required checks, record `{ "present": false }`.
+  Distinguish in-body stabilization from in-lens stabilization.
 - Put tripod components in the shared tripod-support structure, not `accessories`.
 
 ## Measurements and visual evidence

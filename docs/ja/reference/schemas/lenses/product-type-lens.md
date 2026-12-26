@@ -218,7 +218,7 @@ AFとMFは、それぞれ次の3状態を使います。
 | `lens.stabilization` | 許可される構造 |
 | --- | --- |
 | `null` | レンズ内手ぶれ補正の有無を採用できる公開情報で確認できない |
-| `{ "present": false }` | レンズ内手ぶれ補正を搭載していないことを確認した |
+| `{ "present": false }` | [調査ガイドの基準](../../../research.md#lens-stabilization)に従い、レンズ内手ぶれ補正を非搭載と判定した |
 | `{ "present": true, "ratings": ... }` | 搭載を確認した。`ratings`が必須 |
 
 | パス | 型・値 | 説明 |

@@ -22,7 +22,10 @@
 項目の省略だけでは、機能の有無は判断できません。
 たとえば、レンズFull版では、`mount.electronicContacts`が`null`で、製品側の接続サービスも確認できない場合、[`electronicServices`を省略できます](reference/schemas/lenses/product-full.md#electronic-services-condition)。
 
-マウントアダプターの`electronics.electronicContacts`に限り、[調査ガイドの条件](research.md#adapter-electronic-contacts)を満たせば、電子接点の記載がなくても非搭載と判定します。
+次の2項目に限り、搭載の有無が明記されていなくても、調査ガイドで定めた各項目の条件を満たせば非搭載と判定します。
+
+- [レンズ内手ぶれ補正](research.md#lens-stabilization)（`lens.stabilization.present`）
+- [マウントアダプターの電子接点](research.md#adapter-electronic-contacts)（`electronics.electronicContacts`）
 
 !!! note "`officialDesignations: []`は販売中を意味しません"
     `lifecycle.officialDesignations: []`は、確認した公式な状態表記が0件であることを示します。

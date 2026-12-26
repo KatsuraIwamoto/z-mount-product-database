@@ -586,10 +586,12 @@ When its presence or absence can be confirmed, `present` is set to `true` or `fa
 
     `present: true` means that the presence of in-lens stabilization was confirmed.
     `ratings` records the published stop rating together with its focal-length, measurement-standard, stabilization-mode, and measurement-format conditions.
+    When in-lens stabilization is confirmed but the published rating in stops is unknown, set `ratings` to `null`.
 
 === "Absent"
 
-    When accepted published evidence confirms that a product has no in-lens stabilization, it is recorded as follows.
+    Use the following structure when an accepted source explicitly states that the exact Nikon Z version lacks in-lens stabilization.
+    Use the same structure when the sources do not mention the feature and the [research criteria for absence](research.md#lens-stabilization) are met.
 
     ```json
     {
@@ -601,9 +603,7 @@ When its presence or absence can be confirmed, `present` is set to `true` or `fa
     }
     ```
 
-    `present: false` means that accepted published evidence confirmed the absence of in-lens stabilization.
-
-`stabilization` is `null` only when accepted published evidence does not establish whether stabilization is present.
+Set `stabilization` to `null` if the checks leave the presence of in-lens stabilization unresolved.
 See [Value states](value-rules.md#value-states) for how these states are used.
 
 ### Cinema-lens specifications
