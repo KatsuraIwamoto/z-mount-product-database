@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../../schemas/adapters/research-result.schema.json",
+  "id": "kipon-tilt-shift-nik-nik-z",
+  "subject": {
+    "manufacturerId": "kipon",
+    "brandId": "kipon",
+    "name": "Tilt Shift Nikon F-Nikon Z Camera Adapter"
+  },
+  "reviewedOn": "2026-12-26",
+  "decision": {
+    "status": "included",
+    "recordId": "kipon-tilt-shift-nik-nik-z"
+  },
+  "sources": [
+    {
+      "url": "https://www.kipon-global.com/product-page/tilt-shift-adapter-for-nikon-f-mount-lens-on-nikon-z-mount-camera",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.alternateNames",
+        "lifecycle",
+        "officialProductPages",
+        "mountConfigurations",
+        "electronics",
+        "mechanisms"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://kipon.com/product/tilt-shift-nikon-f-nikon-z-camera-adapter/",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.alternateNames",
+        "lifecycle",
+        "mountConfigurations",
+        "electronics",
+        "mechanisms"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_33af7386a3324ff0b9ea9eb946cfaf8c~mv2.jpeg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "identity.alternateNames",
+        "mountConfigurations",
+        "electronics",
+        "mechanisms"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_58dc68c96bc442ada9d1b6dfa1fc6f3d~mv2.jpeg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations",
+        "electronics",
+        "conversionOptics",
+        "mechanisms"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_727b8e300d2e4e33bfcb8f70da97d8d4~mv2.jpeg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mechanisms"
+      ]
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6c6353_7b4915bc21204425b3fc2c720027142b~mv2.jpeg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations"
+      ]
+    },
+    {
+      "url": "https://kipon.nl/product/tilt-shift-nikon-f-nikon-z-camera-adapter/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "mountConfigurations",
+        "electronics",
+        "mechanisms"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    }
+  ],
+  "notes": [
+    "KIPON specifies an approximate tilt angle of 12 degrees. The shift scale extends 15 mm on either side of the center mark."
+  ],
+  "unresolved": [
+    "Does KIPON identify E20145 or T&S NIK-N/Z as the manufacturer model number?",
+    "What is the maximum permitted rear lens protrusion for this adapter?",
+    "What are the dimensions, weight and tripod support provisions of the Nikon F to Nikon Z tilt-shift adapter?"
+  ]
+}

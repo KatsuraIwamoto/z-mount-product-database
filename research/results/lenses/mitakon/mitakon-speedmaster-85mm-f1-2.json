@@ -6,10 +6,10 @@
     "brandId": "mitakon",
     "name": "Mitakon Speedmaster 85mm F1.2"
   },
-  "reviewedOn": "2026-10-09",
+  "reviewedOn": "2026-12-26",
   "decision": {
-    "status": "excluded",
-    "reason": "The lens has no Nikon Z configuration. Zhongyi's separately sold Lens Turbo II is a broad Canon EF, M42, and Nikon F-to-Z optical adapter rather than a supplied or lens-dedicated adapter, so this lens remains excluded."
+    "status": "included",
+    "recordId": "mitakon-speedmaster-85mm-f1-2"
   },
   "sources": [
     {
@@ -17,18 +17,29 @@
       "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "product-page",
       "checked": [
+        "productType",
         "identity",
+        "identity.alternateNames",
+        "lifecycle",
+        "officialProductPages",
         "mount",
         "physical",
+        "physical.filterInterfaces",
+        "physical.officialEnvironmentalProtectionClaims",
         "controls",
+        "lens.focalLength",
         "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
         "lens.opticalConstruction",
+        "lens.specialElements",
         "lens.focus",
         "lens.specialized"
       ],
       "decisionChecks": [
         "availability"
-      ]
+      ],
+      "note": "Nikon Z is listed in the product highlights and can be selected with Black in the store."
     },
     {
       "url": "https://zyoptics.net/the-launch-of-mitakon-speedmaster-85mm-f-1-2-lens-the-dream/",
@@ -51,6 +62,71 @@
         "availability",
         "inclusion-criteria"
       ]
+    },
+    {
+      "url": "https://www.stkb.jp/shopdetail/000000000702/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.alternateNames",
+        "identity.modelNumberOptions",
+        "officialProductPages",
+        "mount",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.filterInterfaces",
+        "controls",
+        "accessories",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
+        "lens.opticalConstruction",
+        "lens.specialElements",
+        "lens.focus"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://makeshop-multi-images.akamaized.net/shotenkobo/shopimages/02/07/1_000000000702.jpg?1678209903",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "image",
+      "checked": [
+        "identity",
+        "mount",
+        "controls"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/1772562-REG/mitakon_zhongyi_mtk85mf12nz_speedmaster_85mm_f_1_2_lens.html",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity",
+        "mount",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.filterInterfaces",
+        "controls",
+        "accessories",
+        "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
+        "lens.opticalConstruction",
+        "lens.specialElements",
+        "lens.focus",
+        "lens.stabilization"
+      ]
     }
+  ],
+  "unresolved": [
+    "When did Zhongyi Optics announce the Nikon Z version?",
+    "Which views or operating documents establish the Nikon Z mount contacts, mount replaceability, tripod support, storage mechanism and any product-side electronic connections?",
+    "How are the focus and aperture controls coupled, and does the barrel extend during focusing?",
+    "What are the Nikon Z maximum diameter and length, and which components are included in the published weight of 921 g?",
+    "Is the dedicated hood supplied outside Japan?"
   ]
 }

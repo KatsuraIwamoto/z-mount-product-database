@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-  "recordCount": 623,
-  "contentHash": "sha256:72ee931591f293a1e0527d5bba17a39c6f753fce8ad0212b1a123afd199e9a01",
+  "recordCount": 626,
+  "contentHash": "sha256:71c4257fff53f99ae43d1e21ebd1e2ba6127bb258ddab8d28e811deda72a8733",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -43768,6 +43768,18 @@
             "name": "Laowa"
           },
           "region": null
+        },
+        {
+          "url": "https://www.laowa.jp/cat1/24mmf2-ts.html",
+          "pageFamilies": [
+            "japan"
+          ],
+          "region": "JP",
+          "language": "ja",
+          "publisher": {
+            "type": "authorized-distributor",
+            "name": "LAOWA Japan"
+          }
         }
       ],
       "mount": {
@@ -43810,7 +43822,11 @@
               "type": "other",
               "relationship": "integrated",
               "removable": null,
-              "interfaces": null,
+              "interfaces": [
+                {
+                  "type": "arca-compatible"
+                }
+              ],
               "modelNumberOptions": null,
               "quantity": 1,
               "conditions": {}
@@ -64002,6 +64018,221 @@
       }
     },
     {
+      "id": "mitakon-speedmaster-35mm-f0-95-mark-ii",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "zhongyi-optics",
+        "brandId": "mitakon",
+        "productName": "Mitakon Speedmaster 35mm F0.95 Mark II",
+        "modelNumberOptions": null,
+        "alternateNames": [
+          {
+            "name": "Zhong Yi Speedmaster 35mm f/0.95",
+            "language": "en"
+          }
+        ],
+        "variants": [
+          {
+            "variantId": "black",
+            "name": "Black",
+            "modelNumberOptions": [
+              "MTK35M95M2NZ"
+            ],
+            "color": "Black"
+          },
+          {
+            "variantId": "silver",
+            "name": "Silver",
+            "modelNumberOptions": null,
+            "color": "Silver"
+          }
+        ]
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://zyoptics.net/product/mitakon-speedmaster-35mm-f-0-95/",
+          "pageFamilies": [
+            "global",
+            "usa"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "Mitakon - ZY Optics"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": null,
+        "mountOwnerRelationship": null,
+        "electronicContacts": null
+      },
+      "physical": {
+        "dimensionMeasurements": [
+          {
+            "maximumDiameterMm": 63,
+            "lengthMm": 60,
+            "approximate": true,
+            "conditions": {
+              "variantId": "black"
+            }
+          }
+        ],
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": null,
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 55,
+            "host": {
+              "kind": "product"
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null
+      },
+      "controls": [
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "declicked"
+        },
+        {
+          "type": "focus-distance-scale",
+          "quantity": 1
+        },
+        {
+          "type": "depth-of-field-scale",
+          "quantity": 1
+        }
+      ],
+      "accessories": {
+        "lensHoods": null,
+        "frontCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "rearCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "electronicServices": null,
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 35
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 0.95,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 16,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 9,
+            "bladeShape": null
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "aps-c",
+            "orientation": null,
+            "degrees": 43.5,
+            "conditions": {}
+          }
+        ],
+        "coverage": {
+          "format": "aps-c"
+        },
+        "opticalConstruction": {
+          "groups": 8,
+          "elements": 11
+        },
+        "specialElements": [
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": 1,
+            "officialName": "Extra-Low Dispersion"
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 2,
+            "officialName": "Extra-High Refractive Index"
+          },
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": 1,
+            "officialName": "High Refractive Index"
+          }
+        ],
+        "coatings": null,
+        "focus": {
+          "autofocus": {
+            "present": false
+          },
+          "manualFocus": {
+            "present": true,
+            "mechanism": null
+          },
+          "opticalFocusingSystems": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.35,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.13,
+              "conditions": {}
+            }
+          ],
+          "officialFocusBehaviorClaims": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
       "id": "mitakon-speedmaster-35mm-t1-0-s35-cine-lens",
       "productType": "lens",
       "identity": {
@@ -64494,6 +64725,225 @@
         "specialized": {
           "cinema": {}
         }
+      }
+    },
+    {
+      "id": "mitakon-speedmaster-85mm-f1-2",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "zhongyi-optics",
+        "brandId": "mitakon",
+        "productName": "Mitakon Speedmaster 85mm F1.2",
+        "modelNumberOptions": [
+          "SPEEDMASTER 1.2/85mm (Z)"
+        ],
+        "alternateNames": [
+          {
+            "name": "Zhong Yi Speedmaster 85mm f/1.2",
+            "language": "en"
+          },
+          {
+            "name": "SPEEDMASTER 85mm F1.2",
+            "region": "JP",
+            "language": "ja"
+          }
+        ],
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://zyoptics.net/product/mitakon-speedmaster-85mm-f-1-2/",
+          "pageFamilies": [
+            "global",
+            "usa"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "Mitakon - ZY Optics"
+          }
+        },
+        {
+          "url": "https://www.stkb.jp/shopdetail/000000000702/",
+          "pageFamilies": [
+            "japan"
+          ],
+          "region": "JP",
+          "language": "ja",
+          "publisher": {
+            "type": "authorized-distributor",
+            "name": "焦点工房"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": null,
+        "mountOwnerRelationship": null,
+        "electronicContacts": null
+      },
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": [],
+        "filterInterfaces": [
+          {
+            "type": "front-thread",
+            "diameterMm": 77,
+            "host": {
+              "kind": "product"
+            }
+          }
+        ],
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null
+      },
+      "controls": [
+        {
+          "type": "focus-ring",
+          "quantity": 1
+        },
+        {
+          "type": "aperture-ring",
+          "quantity": 1,
+          "clickBehavior": "declicked"
+        },
+        {
+          "type": "focus-distance-scale",
+          "quantity": 1
+        },
+        {
+          "type": "depth-of-field-scale",
+          "quantity": 1
+        }
+      ],
+      "accessories": {
+        "lensHoods": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "frontCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "rearCaps": [
+          {
+            "relationship": "supplied",
+            "modelNumberOptions": null,
+            "quantity": 1
+          }
+        ],
+        "lensCases": null,
+        "lensStraps": null,
+        "protectiveWraps": null
+      },
+      "electronicServices": null,
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 85
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 1.2,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": [
+              {
+                "value": 16,
+                "conditions": {}
+              }
+            ],
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 11,
+            "bladeShape": "rounded"
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": [
+          {
+            "format": "full-frame",
+            "orientation": null,
+            "degrees": 29,
+            "conditions": {}
+          }
+        ],
+        "coverage": {
+          "format": "full-frame"
+        },
+        "opticalConstruction": {
+          "groups": 6,
+          "elements": 9
+        },
+        "specialElements": [
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": 2,
+            "officialName": "Extra-Low Dispersion"
+          },
+          {
+            "types": [
+              "high-refractive-index",
+              "low-dispersion"
+            ],
+            "quantity": 4,
+            "officialName": "High Refractive Index"
+          }
+        ],
+        "coatings": null,
+        "focus": {
+          "autofocus": {
+            "present": false
+          },
+          "manualFocus": {
+            "present": true,
+            "mechanism": null
+          },
+          "opticalFocusingSystems": [
+            {
+              "type": "floating",
+              "officialName": "Floating Elements Design"
+            }
+          ],
+          "minimumFocusDistances": [
+            {
+              "distanceM": 1,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": [
+            {
+              "kind": "maximum",
+              "value": 0.09,
+              "conditions": {}
+            }
+          ],
+          "officialFocusBehaviorClaims": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
       }
     },
     {
@@ -88646,6 +89096,120 @@
             }
           ],
           "officialFocusBehaviorClaims": null
+        },
+        "stabilization": {
+          "present": false
+        },
+        "specialized": {}
+      }
+    },
+    {
+      "id": "sg-image-af-18mm-f2-2-aps-c-lens",
+      "productType": "lens",
+      "identity": {
+        "manufacturerId": "sg-image",
+        "brandId": "sg-image",
+        "productName": "SG-image AF 18mm F2.2",
+        "modelNumberOptions": [
+          "SGAA1822BZE1"
+        ],
+        "alternateNames": null,
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://www.sg-image.com/products/sg-image-af18mm-f2-2-mft-lens-black?variant=52328793178337",
+          "pageFamilies": [
+            "global",
+            "usa"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "SG-image"
+          }
+        }
+      ],
+      "mount": {
+        "systemId": "nikon-z",
+        "replaceability": null,
+        "mountOwnerRelationship": null,
+        "electronicContacts": {
+          "present": true,
+          "metadataTransmission": null
+        }
+      },
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": [],
+        "filterInterfaces": null,
+        "tripodSupport": null,
+        "externalLengthDuringFocus": null,
+        "isRetractableForStorage": null
+      },
+      "controls": null,
+      "accessories": null,
+      "electronicServices": null,
+      "lens": {
+        "focalLength": {
+          "kind": "prime",
+          "millimeters": 18
+        },
+        "aperture": {
+          "fNumber": {
+            "maximumAperture": [
+              {
+                "value": 2.2,
+                "conditions": {}
+              }
+            ],
+            "minimumAperture": null,
+            "effective": null
+          },
+          "diaphragm": {
+            "present": true,
+            "bladeCount": 9,
+            "bladeShape": "rounded"
+          },
+          "controlMechanism": null
+        },
+        "anglesOfView": null,
+        "coverage": {
+          "format": "aps-c"
+        },
+        "opticalConstruction": {
+          "groups": 6,
+          "elements": 8
+        },
+        "specialElements": null,
+        "coatings": null,
+        "focus": {
+          "autofocus": {
+            "present": true,
+            "motors": [
+              {
+                "type": "stepping-motor",
+                "quantity": null,
+                "officialName": "STM"
+              }
+            ]
+          },
+          "manualFocus": null,
+          "opticalFocusingSystems": null,
+          "minimumFocusDistances": [
+            {
+              "distanceM": 0.18,
+              "conditions": {}
+            }
+          ],
+          "reproductionMagnifications": null,
+          "officialFocusBehaviorClaims": []
         },
         "stabilization": {
           "present": false

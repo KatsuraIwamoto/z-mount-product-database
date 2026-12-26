@@ -6,7 +6,7 @@
     "brandId": "laowa",
     "name": "FFⅡ TS 24mm F2 C-Dreamer"
   },
-  "reviewedOn": "2026-11-14",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "included",
     "recordId": "laowa-ffii-ts-24mm-f2-c-dreamer"
@@ -211,6 +211,42 @@
         "release-status"
       ],
       "note": "Focus Nordic explicitly specifies the angle of view on full-frame cameras. The release does not specify the angular orientation, focus distance or tilt/shift position."
+    },
+    {
+      "url": "https://www.laowa.jp/news/2026/12/laowa-24mm-f2-zero-d-tilt-shift.html",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "announcement",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "release-status",
+        "availability"
+      ],
+      "note": "The Japanese announcement lists Nikon Z among the mounts available to order."
+    },
+    {
+      "url": "https://www.laowa.jp/cat1/24mmf2-ts.html",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "officialProductPages",
+        "mount",
+        "physical.tripodSupport",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.filterInterfaces",
+        "lens.focalLength",
+        "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
+        "lens.opticalConstruction",
+        "lens.focus",
+        "lens.specialized"
+      ],
+      "note": "LAOWA Japan specifies an Arca-Swiss compatible tripod support and states that dimensions and weight may vary by mount."
     }
   ],
   "unresolved": [

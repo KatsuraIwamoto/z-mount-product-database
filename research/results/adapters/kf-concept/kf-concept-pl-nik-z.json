@@ -4,13 +4,90 @@
   "subject": {
     "manufacturerId": "kf-concept",
     "brandId": "kf-concept",
-    "name": "PL-NIK Z"
+    "name": "PL to Nikon Z Mount Lens Adapter, Manual Focus, Infinity Focus"
   },
-  "reviewedOn": "2026-11-28",
+  "reviewedOn": "2026-12-26",
   "decision": {
-    "status": "needs-review"
+    "status": "included",
+    "recordId": "kf-concept-pl-nik-z"
   },
   "sources": [
+    {
+      "url": "https://www.kfconcept.com/KF0601.0101.0020_pl-to-nikon-z-mount-lens-adapter-manual-focus-infinity-focus",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.modelNumberOptions",
+        "lifecycle",
+        "officialProductPages",
+        "mountConfigurations",
+        "electronics"
+      ],
+      "decisionChecks": [
+        "availability"
+      ]
+    },
+    {
+      "url": "https://img.kfconcept.com/cache/catalog/products/us/KF0601.0101.0020/KF0601.0101.0020-1-1200x1200.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "identity.alternateNames",
+        "mountConfigurations",
+        "electronics"
+      ]
+    },
+    {
+      "url": "https://img.kfconcept.com/cache/catalog/products/us/KF0601.0101.0020/KF0601.0101.0020-2-1200x1200.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations",
+        "electronics"
+      ]
+    },
+    {
+      "url": "https://img.kfconcept.com/cache/catalog/products/us/KF0601.0101.0020/KF0601.0101.0020-6-1200x1200.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "mountConfigurations"
+      ]
+    },
+    {
+      "url": "https://img.kfconcept.com/cache/catalog/products/us/KF0601.0101.0020/KF0601.0101.0020-8-1200x1200.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "identity.alternateNames",
+        "mountConfigurations"
+      ]
+    },
+    {
+      "url": "https://img.kfconcept.com/catalog/prod/KF0601.0101.0020/KF0601.0101.0020-us/KF0601.0101.0020_4.jpg",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "image",
+      "checked": [
+        "conversionOptics"
+      ]
+    },
+    {
+      "url": "https://www.kfconcept.com/faq_42143",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "faq",
+      "checked": [
+        "electronics"
+      ]
+    },
+    {
+      "url": "https://www.kfconcept.com/faq_42144",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "faq",
+      "checked": [
+        "mountConfigurations"
+      ]
+    },
     {
       "url": "https://www.syntex.tv/k-f-concept-pl-nik-z-pl-lens-to-nikon-z-mount-adapter-kf0601-0101-0020",
       "publisherRelationship": "retailer",
@@ -25,7 +102,8 @@
     }
   ],
   "unresolved": [
-    "Can a manufacturer or authorized-distributor source confirm the PL-to-Nikon Z product identity and release or sale?",
-    "Is KF0601.0101.0020 a manufacturer-published model number or a retailer identifier?"
+    "What is the maximum permitted protrusion behind the PL lens mount?",
+    "What are the dimensions and weight of KF0601.0101.0020?",
+    "Can complete side and bottom views establish whether this adapter has any additional mechanical controls or tripod support?"
   ]
 }

@@ -147,7 +147,7 @@ Gitブランチ上の`dist/`とリポジトリ直下の`PRODUCTS.md`は、配布
 ```json
 {
   "dataVersion": "2026.12.26",
-  "recordCount": 623,
+  "recordCount": 626,
   "firstProduct": {
     "id": "7artisans-24mm-f1-4",
     "identity": {
@@ -252,8 +252,8 @@ print(json.dumps(matches, ensure_ascii=False, indent=2))
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-      "recordCount": 623,
-      "contentHash": "sha256:72ee931591f293a1e0527d5bba17a39c6f753fce8ad0212b1a123afd199e9a01"
+      "recordCount": 626,
+      "contentHash": "sha256:71c4257fff53f99ae43d1e21ebd1e2ba6127bb258ddab8d28e811deda72a8733"
     }
     ```
 
@@ -270,8 +270,8 @@ print(json.dumps(matches, ensure_ascii=False, indent=2))
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-      "recordCount": 623,
-      "contentHash": "sha256:4f73961f39faed1fad4344eff58a5dda57178e9e9961eb5f89c2d296d0f85830"
+      "recordCount": 626,
+      "contentHash": "sha256:0f2a94c433023c8b35db9d9f6cb5d193e132f6ed8c0386e813a7d6eb01895c7f"
     }
     ```
 
@@ -288,8 +288,8 @@ print(json.dumps(matches, ensure_ascii=False, indent=2))
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-      "recordCount": 447,
-      "contentHash": "sha256:6077cae81e85c14f0c41a89609f74066a174e23b8f52de8301fba61bf1b18324"
+      "recordCount": 450,
+      "contentHash": "sha256:d24fd7b324a0e4be0d26252eb0bf349d1124faeed700edad3871d7c44d6decdb"
     }
     ```
 

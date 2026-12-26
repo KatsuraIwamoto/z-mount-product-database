@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../../schemas/lenses/research-result.schema.json",
+  "id": "7artisans-mf-23mm-t2p9-pl-cine",
+  "subject": {
+    "manufacturerId": "7artisans",
+    "brandId": "7artisans",
+    "name": "Floral Bloom 23mm T2.9",
+    "aliases": [
+      "Floral Bloom 23mm T2.9 Art Bokeh"
+    ]
+  },
+  "reviewedOn": "2026-12-26",
+  "decision": {
+    "status": "excluded",
+    "reason": "The 23mm lens has a PL mount. The optional kit offered with the lens provides Nikon Z attachment through a general-purpose PL adapter with interchangeable camera mounts. This adapter serves PL lenses across series and falls under the exclusion for general-purpose adapters."
+  },
+  "sources": [
+    {
+      "url": "https://www.7artisans.com/prod_view.aspx?id=637&nid=3&typeid=129",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "mount"
+      ]
+    },
+    {
+      "url": "https://www.7artisans.com/Admin/Others/DownloadsPage.aspx?nid=28&id=611&tag=0&ref=cpsms&pre=0&t=d22f2f1b4fb3d0b6",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "manual",
+      "checked": [
+        "identity",
+        "mount"
+      ]
+    },
+    {
+      "url": "https://7artisans.store/products/mf-t2-9-full-frame-cine-lens-for-pl?variant=45549291274448",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "identity",
+        "identity.variants",
+        "mount",
+        "mount.adapter"
+      ],
+      "decisionChecks": [
+        "availability",
+        "inclusion-criteria"
+      ],
+      "note": "The store offers the 23mm PL lens alone or with the PL-E/Z/RF/L adapter kit."
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5376705722057088.html",
+      "publisherRelationship": "independent-publication",
+      "sourceType": "announcement",
+      "checked": [
+        "identity",
+        "mount",
+        "mount.adapter"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ],
+      "note": "Sina reproduces the launch announcement from the verified 7Artisans Weibo account. It identifies PL as the native mount and lists PL-Z among the adapter options."
+    },
+    {
+      "url": "https://www.7artisans.com/prod_view.aspx?id=531&nid=3&typeid=95",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "mount.adapter"
+      ],
+      "decisionChecks": [
+        "inclusion-criteria"
+      ]
+    },
+    {
+      "url": "https://www.7artisans.com/Admin/Others/DownloadsPage.aspx?nid=28&id=530&tag=0&ref=cpsms&pre=0&t=20995c21edb8c7f9",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "manual",
+      "checked": [
+        "mount.adapter"
+      ],
+      "decisionChecks": [
+        "inclusion-criteria"
+      ]
+    },
+    {
+      "url": "https://7artisans.store/products/pl-lens-adapter-kit-pl-e-pl-z-pl-rf-pl-l",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "product-page",
+      "checked": [
+        "mount.adapter"
+      ],
+      "decisionChecks": [
+        "inclusion-criteria"
+      ]
+    },
+    {
+      "url": "https://www.stkb.jp/shopdetail/000000003766/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "distributor-page",
+      "checked": [
+        "identity",
+        "mount",
+        "accessories"
+      ]
+    },
+    {
+      "url": "https://www.stkb.jp/shopdetail/000000002427/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "distributor-page",
+      "checked": [
+        "mount.adapter"
+      ],
+      "decisionChecks": [
+        "inclusion-criteria"
+      ]
+    }
+  ]
+}

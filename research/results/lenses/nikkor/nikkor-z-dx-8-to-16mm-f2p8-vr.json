@@ -14,9 +14,51 @@
       "decisionChecks": [
         "release-status"
       ]
+    },
+    {
+      "url": "https://www.jp.nikon.com/company/news/2026/1203_02/",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "announcement",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://www.nikonusa.com/press-room/z70-da-dx-8-16mm",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "announcement",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "release-status"
+      ],
+      "note": "Nikon describes the lens as in development and says further details will be announced later."
+    },
+    {
+      "url": "https://www.nikon.com/company/news/2026/",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "catalog",
+      "decisionChecks": [
+        "release-status"
+      ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/2017645-REG/nikon_nikkor_z_8_16mm_f_2_8.html",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "The overview identifies the DX lens as in development. B&H lists it as coming soon."
     }
   ],
-  "reviewedOn": "2026-12-12",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "needs-review"
   },

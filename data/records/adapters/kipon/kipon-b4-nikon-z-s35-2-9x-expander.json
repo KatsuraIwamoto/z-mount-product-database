@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../../schemas/adapters/adapter-record.schema.json",
+  "id": "kipon-b4-nikon-z-s35-2-9x-expander",
+  "identity": {
+    "manufacturerId": "kipon",
+    "brandId": "kipon",
+    "productName": "2/3\" B4-Nikon Z S35 2.9x Expander",
+    "modelNumberOptions": null,
+    "alternateNames": [
+      {
+        "name": "B4>N/Z S35"
+      },
+      {
+        "name": "B4-N/Z S35 converter",
+        "language": "en"
+      }
+    ],
+    "variants": null
+  },
+  "lifecycle": {
+    "announcementDate": null,
+    "officialDesignations": []
+  },
+  "officialProductPages": [
+    {
+      "url": "https://www.kipon-global.com/product-page/23-b4-nikon-z-s35-29x-expander",
+      "pageFamilies": [
+        "global"
+      ],
+      "region": null,
+      "language": "en",
+      "publisher": {
+        "type": "manufacturer-or-brand",
+        "name": "KIPON"
+      }
+    }
+  ],
+  "mountConfigurations": [
+    {
+      "lensSideMountSystemId": "b4-2-3-inch",
+      "cameraSideMountSystemId": "nikon-z",
+      "lensRetention": null,
+      "lensRearProtrusionLimits": [
+        {
+          "maximumMm": 19,
+          "referencePlane": null,
+          "conditions": {}
+        }
+      ]
+    }
+  ],
+  "electronics": {
+    "electronicContacts": false,
+    "autofocus": false,
+    "cameraControlledAperture": false,
+    "lensStabilizationCommunication": false,
+    "manualFocusAssistance": false,
+    "metadataTransmission": {
+      "present": false
+    },
+    "lensPowerTransmission": false,
+    "recordingTriggerTransmission": false
+  },
+  "mechanisms": null,
+  "physical": {
+    "dimensionMeasurements": null,
+    "weightMeasurements": null,
+    "officialEnvironmentalProtectionClaims": null,
+    "tripodSupport": null
+  },
+  "electronicServices": null,
+  "conversionOptics": {
+    "present": true,
+    "focalLengthMultiplier": 2.9,
+    "apertureChange": {
+      "direction": "darker",
+      "stops": 3,
+      "relation": "approximately"
+    },
+    "opticalConstruction": {
+      "groups": 4,
+      "elements": 7
+    },
+    "specialElements": [
+      {
+        "types": [
+          "high-refractive-index"
+        ],
+        "quantity": null
+      },
+      {
+        "types": [
+          "low-dispersion"
+        ],
+        "quantity": null
+      }
+    ],
+    "coatings": null,
+    "supportedImageCircleDiameterMm": {
+      "kind": "value",
+      "diameterMm": 32.5
+    },
+    "maximumSupportedAperture": {
+      "scale": "f-number",
+      "value": 1.8
+    }
+  }
+}

@@ -6,10 +6,10 @@
     "brandId": "mitakon",
     "name": "Mitakon Speedmaster 35mm F0.95 Mark II"
   },
-  "reviewedOn": "2026-10-09",
+  "reviewedOn": "2026-12-26",
   "decision": {
-    "status": "excluded",
-    "reason": "The current official Zhongyi Optics product page and release material list Fuji X, Sony E, and EOS-M mounts and no native Nikon Z version, so it is excluded."
+    "status": "included",
+    "recordId": "mitakon-speedmaster-35mm-f0-95-mark-ii"
   },
   "sources": [
     {
@@ -17,18 +17,31 @@
       "publisherRelationship": "manufacturer-or-brand",
       "sourceType": "product-page",
       "checked": [
+        "productType",
         "identity",
+        "identity.alternateNames",
+        "lifecycle",
+        "officialProductPages",
         "mount",
         "physical",
+        "physical.filterInterfaces",
+        "physical.officialEnvironmentalProtectionClaims",
         "controls",
+        "lens.focalLength",
         "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
         "lens.opticalConstruction",
+        "lens.specialElements",
         "lens.focus",
-        "lens.specialized"
+        "lens.specialized",
+        "identity.variants",
+        "physical.dimensionMeasurements"
       ],
       "decisionChecks": [
         "availability"
-      ]
+      ],
+      "note": "The store offers Nikon Z in both Black and Silver. The mount list in the specifications covers Fuji X, Sony E, EOS-M and MFT."
     },
     {
       "url": "https://zyoptics.net/version-2-of-the-zhongyi-mitakon-speedmaster-35mm-f-0-95-lens-released/",
@@ -42,6 +55,38 @@
         "availability",
         "release-status"
       ]
+    },
+    {
+      "url": "https://www.bhphotovideo.com/c/product/1875495-REG/mitakon_zhongyi_mtk35m95m2nz_speedmaster_35mm_f_0_95_mark.html",
+      "publisherRelationship": "retailer",
+      "sourceType": "retailer-listing",
+      "checked": [
+        "identity",
+        "mount",
+        "physical.dimensionMeasurements",
+        "physical.weightMeasurements",
+        "physical.filterInterfaces",
+        "controls",
+        "accessories",
+        "lens.aperture",
+        "lens.anglesOfView",
+        "lens.coverage",
+        "lens.opticalConstruction",
+        "lens.specialElements",
+        "lens.focus",
+        "lens.stabilization",
+        "identity.variants"
+      ],
+      "note": "The listing covers the black Nikon Z version and includes a lens case without identifying its construction."
     }
+  ],
+  "unresolved": [
+    "When did Zhongyi Optics announce the Nikon Z version?",
+    "Which views or operating documents establish the Nikon Z mount contacts, mount replaceability, tripod support, storage mechanism and any product-side electronic connections?",
+    "How are the focus and aperture controls coupled, and does the barrel extend during focusing?",
+    "Which components are included in the published 460 g for the black Nikon Z version, and what are the dimensions and weight of the silver version?",
+    "Does the weather sealing described in the general FAQ apply to the Nikon Z version?",
+    "Which source identifies the focus control and the blade shape on the Nikon Z version?",
+    "Is the supplied case soft or hard, and are the accessories the same for both colors?"
   ]
 }

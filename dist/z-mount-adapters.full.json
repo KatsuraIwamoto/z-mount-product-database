@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "repositoryUrl": "https://github.com/KatsuraIwamoto/z-mount-product-database",
-  "recordCount": 447,
-  "contentHash": "sha256:6077cae81e85c14f0c41a89609f74066a174e23b8f52de8301fba61bf1b18324",
+  "recordCount": 450,
+  "contentHash": "sha256:d24fd7b324a0e4be0d26252eb0bf349d1124faeed700edad3871d7c44d6decdb",
   "referenceData": {
     "manufacturers": {
       "7artisans": {
@@ -14069,6 +14069,78 @@
       }
     },
     {
+      "id": "kf-concept-pl-nik-z",
+      "identity": {
+        "manufacturerId": "kf-concept",
+        "brandId": "kf-concept",
+        "productName": "PL to Nikon Z Mount Lens Adapter, Manual Focus, Infinity Focus",
+        "modelNumberOptions": [
+          "KF0601.0101.0020"
+        ],
+        "alternateNames": [
+          {
+            "name": "PL-NIK Z"
+          },
+          {
+            "name": "PL-Z Lens Mount Adapter",
+            "language": "en"
+          }
+        ],
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://www.kfconcept.com/KF0601.0101.0020_pl-to-nikon-z-mount-lens-adapter-manual-focus-infinity-focus",
+          "pageFamilies": [
+            "global"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "K&F CONCEPT"
+          }
+        }
+      ],
+      "mountConfigurations": [
+        {
+          "lensSideMountSystemId": "arri-pl",
+          "cameraSideMountSystemId": "nikon-z",
+          "lensRetention": {
+            "type": "locking-ring"
+          },
+          "lensRearProtrusionLimits": null
+        }
+      ],
+      "electronics": {
+        "electronicContacts": false,
+        "autofocus": false,
+        "cameraControlledAperture": false,
+        "lensStabilizationCommunication": false,
+        "manualFocusAssistance": false,
+        "metadataTransmission": {
+          "present": false
+        },
+        "lensPowerTransmission": false,
+        "recordingTriggerTransmission": false
+      },
+      "mechanisms": null,
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": null,
+        "tripodSupport": null
+      },
+      "electronicServices": null,
+      "conversionOptics": {
+        "present": false
+      }
+    },
+    {
       "id": "kipon-alpa-nik-z",
       "identity": {
         "manufacturerId": "kipon",
@@ -14128,6 +14200,113 @@
       "electronicServices": null,
       "conversionOptics": {
         "present": false
+      }
+    },
+    {
+      "id": "kipon-b4-nikon-z-s35-2-9x-expander",
+      "identity": {
+        "manufacturerId": "kipon",
+        "brandId": "kipon",
+        "productName": "2/3\" B4-Nikon Z S35 2.9x Expander",
+        "modelNumberOptions": null,
+        "alternateNames": [
+          {
+            "name": "B4>N/Z S35"
+          },
+          {
+            "name": "B4-N/Z S35 converter",
+            "language": "en"
+          }
+        ],
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://www.kipon-global.com/product-page/23-b4-nikon-z-s35-29x-expander",
+          "pageFamilies": [
+            "global"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "KIPON"
+          }
+        }
+      ],
+      "mountConfigurations": [
+        {
+          "lensSideMountSystemId": "b4-2-3-inch",
+          "cameraSideMountSystemId": "nikon-z",
+          "lensRetention": null,
+          "lensRearProtrusionLimits": [
+            {
+              "maximumMm": 19,
+              "referencePlane": null,
+              "conditions": {}
+            }
+          ]
+        }
+      ],
+      "electronics": {
+        "electronicContacts": false,
+        "autofocus": false,
+        "cameraControlledAperture": false,
+        "lensStabilizationCommunication": false,
+        "manualFocusAssistance": false,
+        "metadataTransmission": {
+          "present": false
+        },
+        "lensPowerTransmission": false,
+        "recordingTriggerTransmission": false
+      },
+      "mechanisms": null,
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": null,
+        "tripodSupport": null
+      },
+      "electronicServices": null,
+      "conversionOptics": {
+        "present": true,
+        "focalLengthMultiplier": 2.9,
+        "apertureChange": {
+          "direction": "darker",
+          "stops": 3,
+          "relation": "approximately"
+        },
+        "opticalConstruction": {
+          "groups": 4,
+          "elements": 7
+        },
+        "specialElements": [
+          {
+            "types": [
+              "high-refractive-index"
+            ],
+            "quantity": null
+          },
+          {
+            "types": [
+              "low-dispersion"
+            ],
+            "quantity": null
+          }
+        ],
+        "coatings": null,
+        "supportedImageCircleDiameterMm": {
+          "kind": "value",
+          "diameterMm": 32.5
+        },
+        "maximumSupportedAperture": {
+          "scale": "f-number",
+          "value": 1.8
+        }
       }
     },
     {
@@ -16916,6 +17095,120 @@
                 "maximumFromNeutralDegrees": 10,
                 "totalRangeDegrees": null,
                 "directionality": null,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        {
+          "type": "rotation",
+          "movements": {
+            "rotationMeasurements": [
+              {
+                "scope": "movement-assembly",
+                "maximumFromNeutralDegrees": null,
+                "totalRangeDegrees": 360,
+                "directionality": null,
+                "conditions": {}
+              }
+            ]
+          },
+          "conditions": {}
+        }
+      ],
+      "physical": {
+        "dimensionMeasurements": null,
+        "weightMeasurements": null,
+        "officialEnvironmentalProtectionClaims": null,
+        "tripodSupport": null
+      },
+      "electronicServices": null,
+      "conversionOptics": {
+        "present": false
+      }
+    },
+    {
+      "id": "kipon-tilt-shift-nik-nik-z",
+      "identity": {
+        "manufacturerId": "kipon",
+        "brandId": "kipon",
+        "productName": "Tilt Shift Nikon F-Nikon Z Camera Adapter",
+        "modelNumberOptions": null,
+        "alternateNames": [
+          {
+            "name": "T&S NIK-N/Z"
+          },
+          {
+            "name": "Tilt Shift Adapter for Nikon F Mount Lens on Nikon Z Mount Camera",
+            "language": "en"
+          }
+        ],
+        "variants": null
+      },
+      "lifecycle": {
+        "announcementDate": null,
+        "officialDesignations": []
+      },
+      "officialProductPages": [
+        {
+          "url": "https://www.kipon-global.com/product-page/tilt-shift-adapter-for-nikon-f-mount-lens-on-nikon-z-mount-camera",
+          "pageFamilies": [
+            "global"
+          ],
+          "region": null,
+          "language": "en",
+          "publisher": {
+            "type": "manufacturer-or-brand",
+            "name": "KIPON"
+          }
+        }
+      ],
+      "mountConfigurations": [
+        {
+          "lensSideMountSystemId": "nikon-f",
+          "cameraSideMountSystemId": "nikon-z",
+          "lensRetention": {
+            "type": "mount-defined"
+          },
+          "lensRearProtrusionLimits": null
+        }
+      ],
+      "electronics": {
+        "electronicContacts": false,
+        "autofocus": false,
+        "cameraControlledAperture": false,
+        "lensStabilizationCommunication": false,
+        "manualFocusAssistance": false,
+        "metadataTransmission": {
+          "present": false
+        },
+        "lensPowerTransmission": false,
+        "recordingTriggerTransmission": false
+      },
+      "mechanisms": [
+        {
+          "type": "tilt",
+          "conditions": {},
+          "movements": {
+            "tiltMeasurements": [
+              {
+                "maximumFromNeutralDegrees": 12,
+                "totalRangeDegrees": null,
+                "directionality": null,
+                "conditions": {}
+              }
+            ]
+          }
+        },
+        {
+          "type": "shift",
+          "conditions": {},
+          "movements": {
+            "shiftMeasurements": [
+              {
+                "maximumFromNeutralMm": 15,
+                "totalRangeMm": null,
+                "directionality": "bidirectional",
                 "conditions": {}
               }
             ]

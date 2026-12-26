@@ -6,7 +6,7 @@
     "brandId": "sirui",
     "name": "SIRUI Aurora 15mm F1.6"
   },
-  "reviewedOn": "2026-11-14",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "needs-review"
   },
@@ -48,7 +48,7 @@
         "release-status",
         "availability"
       ],
-      "note": "The official product page offers E and L preorders and publishes specifications for these mounts."
+      "note": "The store offers only Sony E and L mount versions and lists specifications for both."
     },
     {
       "url": "https://store.sirui.com/cdn/shop/files/AURORA_15-1.jpg?v=1794219405&width=1500",
@@ -59,11 +59,24 @@
         "controls"
       ],
       "note": "The barrel inscription identifies Aurora 15mm F1.6. An IRIS LOCK switch and aperture scale with A and F16 positions are visible. This shared gallery image does not establish a Nikon Z exterior."
+    },
+    {
+      "url": "https://store.sirui.com/blogs/guides/sirui-aurora-15mm-f1-6-24mm-f1-4-launch",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "announcement",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "release-status",
+        "availability"
+      ],
+      "note": "SIRUI announced the Sony E and L versions and described the Nikon Z version as planned for the first quarter of 2027."
     }
   ],
   "unresolved": [
     "Has SIRUI formally released the Nikon Z configuration, beyond the future-mount preview accompanying the E/L launch?",
-    "Which accepted official release source confirms the Nikon Z version and its release schedule?",
     "What are the Nikon Z-specific dimensions, weight conditions, controls and electronic services, and can accepted-source images establish the released Z exterior?"
   ]
 }

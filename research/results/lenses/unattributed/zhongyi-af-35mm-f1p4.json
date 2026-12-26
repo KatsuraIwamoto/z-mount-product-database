@@ -6,7 +6,7 @@
     "brandId": null,
     "name": "Zhongyi AF 35mm F1.4"
   },
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "needs-review"
   },
@@ -22,6 +22,19 @@
       "decisionChecks": [
         "release-status"
       ]
+    },
+    {
+      "url": "https://www.stkb.jp/shopdetail/000000003735/",
+      "publisherRelationship": "authorized-distributor",
+      "sourceType": "distributor-page",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "availability"
+      ],
+      "note": "The AF 35mm F1.4 Z+ preorder is for Sony E mount."
     }
   ],
   "unresolved": [

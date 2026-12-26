@@ -6,7 +6,7 @@
     "brandId": "sirui",
     "name": "SIRUI Swift 40mm F2.2"
   },
-  "reviewedOn": "2026-11-28",
+  "reviewedOn": "2026-12-26",
   "decision": {
     "status": "needs-review"
   },
@@ -70,6 +70,20 @@
         "controls"
       ],
       "note": "The front-oblique product image shows the focal-length/aperture inscription, FN button and aperture scale with an A position. The image does not identify a Nikon Z configuration."
+    },
+    {
+      "url": "https://store.sirui.com/blogs/guides/best-lenses-for-the-nikon-z70-sirui-sniper-and-swift-autofocus-primes",
+      "publisherRelationship": "manufacturer-or-brand",
+      "sourceType": "technical-page",
+      "checked": [
+        "identity",
+        "mount"
+      ],
+      "decisionChecks": [
+        "availability",
+        "release-status"
+      ],
+      "note": "SIRUI states that the Nikon Z versions of both Swift primes are not yet on sale and are expected in the first quarter of 2027."
     }
   ],
   "unresolved": [
